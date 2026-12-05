@@ -10,6 +10,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { ES_FILES as FILES, isEnglishDominant } from "./translate-lib";
+import { stripAllTags } from "./sanitize-strings.ts";
 
 const BASE = "./docs";
 
@@ -38,7 +39,7 @@ function extractTranslatableText(html: string): {lineNum: number, text: string}[
     if (inCodeBlock) continue;
 
     // Skip pure HTML, comments, empty lines
-    const stripped = line.replace(/<[^>]*>/g, "").trim();
+    const stripped = stripAllTags(line).trim();
     if (stripped.length < 15) continue;
 
     // Skip HTML comments

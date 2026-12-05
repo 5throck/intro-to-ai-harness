@@ -10,6 +10,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { ES_FILES as FILES, splitCodeSegments } from "./translate-lib";
+import { stripAllTags } from "./sanitize-strings.ts";
 
 const BASE = "./docs";
 
@@ -34,7 +35,7 @@ function extractTranslatableLines(segment: string): string[] {
     if (/^\s*<!--/.test(line)) continue;
 
     // Skip lines that are only HTML tags or whitespace
-    const stripped = line.replace(/<[^>]+>/g, "").trim();
+    const stripped = stripAllTags(line).trim();
     if (stripped.length === 0) continue;
 
     // Skip lines with only CSS/JS attributes

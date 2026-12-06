@@ -3,6 +3,11 @@
 ### Added
 - Added `SECURITY.md` so GitHub reports a configured security policy under the **Security and quality** tab. It documents supported versions, private vulnerability reporting through GitHub Security Advisories, in-scope and out-of-scope report types, the disclosure policy, safe harbor, and the repository's existing security controls.
 
+### Fixed
+- **Chapter 11 agent-file diagram**: the body area used the undefined `--bg-success-light` token, so the SVG fell back to a black fill and the "internal guidance" caption was unreadable. Switched to the defined `--bg-success` (ko/en/es/ja).
+- **Chapter 4 gateway diagram**: the prohibition arrow and its label used the undefined `--warn` token, so the stroke and marker disappeared and the label lost its warning color. Switched to the defined `--accent-red` (ko/en/es/ja).
+- **Chapter 6 difficulty badges**: `--badge-red-border` was missing while every sibling badge color defined a `-border` token. Added it to the light and dark themes, matching the existing badge border treatment.
+
 ### Changed
 - CI: the `deploy-pages` checks job and the `validate-handbook` workflow now run `bun run check-generated-content`, so generated-content defects block publishing and PR validation.
 - Re-vendored the handbook toolkit scripts from the ai-workspace-standards template (ai-workspace-standards main at b71b42ec0, which includes #2135; the template is the canonical source); translation scripts are unchanged. `check-generated-content.ts` is now the generalized version that reads `<html lang>`, and the `doctor` / `apply-theme` npm scripts use `--project .` per the template CLI. No page, CSS, or JS output changed.

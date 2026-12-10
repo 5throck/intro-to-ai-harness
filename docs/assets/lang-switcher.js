@@ -1,16 +1,15 @@
 /**
- * lang-switcher.js — Language switcher for the Intro to AI Harness Handbook
+ * lang-switcher.js — Language switcher for handbook sites
  *
- * Provides a dropdown that lets users switch between Korean (default)
- * and English translations of each page.
+ * Provides a dropdown that lets users switch between the Korean canonical
+ * page (suffix-less file) and its _en / _ja / _es translations.
  *
  * Behaviour:
  * - On load: reads localStorage('lang') and sets the matching option.
- * - Detects the current page language from the URL suffix (_en).
- * - Uses fetch(url, { method: 'HEAD' }) to check whether _en.html
- *   variants exist; caches results and disables options for unavailable
- *   languages.
- * - On change: strips any existing _en suffix from the current URL,
+ * - Detects the current page language from the URL suffix (_en, _ja, _es).
+ * - Uses fetch(url, { method: 'HEAD' }) to check whether each variant
+ *   exists; caches results and disables options for unavailable languages.
+ * - On change: strips any existing language suffix from the current URL,
  *   appends the new suffix (empty for Korean), saves to localStorage('lang'),
  *   and navigates to the new URL.
  *
@@ -19,6 +18,8 @@
  *     <select id="lang-select">
  *       <option value="">한국어</option>
  *       <option value="en">English</option>
+ *       <option value="ja">日本語</option>
+ *       <option value="es">Español</option>
  *     </select>
  *   </div>
  */
@@ -37,7 +38,7 @@
     { value: '',  label: '한국어',  suffix: ''    },
     { value: 'en', label: 'English', suffix: '_en' },
     { value: 'ja', label: '日本語',  suffix: '_ja' },
-    { value: 'es', label: 'Español',  suffix: '_es' }
+    { value: 'es', label: 'Español', suffix: '_es' }
   ];
 
   /* -----------------------------------------------------------------------

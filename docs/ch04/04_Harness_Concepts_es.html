@@ -499,8 +499,8 @@ dispatch_triggers:
       </tr>
       <tr>
         <td style="padding:8px 12px;border-bottom:1px solid var(--border);">Agentes asignados</td>
-        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">PM</td>
-        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">La mayoría de los agentes especialistas</td>
+        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">Arquitecto</td>
+        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">PM y la mayoría de los especialistas</td>
         <td style="padding:8px 12px;border-bottom:1px solid var(--border);">Trabajos ligeros como version</td>
       </tr>
       <tr>
@@ -520,7 +520,7 @@ dispatch_triggers:
 
   <ul>
     <li><strong>El tier puede bajarse, pero jamás subirse.</strong> El PM puede asignar un modelo de un tier inferior para ahorrar coste en tareas simples, pero no puede asignar un modelo superior al tier base definido para un agente. Si una tarea con el tier reducido falla, al reintentarla debe restaurarse siempre el tier base del agente.</li>
-    <li><strong>El orquestador usa siempre el tier High.</strong> Como el PM toma las decisiones más críticas &mdash;a qué agentes despachar, en qué orden ejecutarlos&mdash;, opera siempre al máximo nivel de razonamiento.</li>
+    <li><strong>El tier del PM es un mínimo de capacidad Medium.</strong> El usuario selecciona el modelo de la sesión; Medium o superior cumple el mínimo.</li>
     <li><strong>Quien revisa debe ser independiente.</strong> El agente que realizó el trabajo nunca revisa su propio resultado. Esta separación sigue el mismo principio que contar con un equipo de QA aparte y garantiza un control de calidad real.</li>
   </ul>
 
@@ -931,7 +931,7 @@ dispatch_triggers:
 
       <!-- PM -->
       <rect x="210" y="76" width="240" height="48" rx="12" fill="var(--accent-purple)" stroke="none" opacity="0.9"/>
-      <text x="330" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--text-inverse)">Agente PM (3-Tier: High)</text>
+      <text x="330" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--text-inverse)">Agente PM (mínimo Medium)</text>
       <text x="330" y="115" text-anchor="middle" font-size="10" style="fill:rgba(255,255,255,0.8)">Orquestación · Aplicación del Gateway · Control de calidad</text>
 
       <!-- PM → especialistas (despacho) -->

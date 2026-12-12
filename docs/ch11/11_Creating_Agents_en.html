@@ -327,7 +327,7 @@ lifecycle:
   <h4>tier</h4>
   <p>Assigns an appropriate AI model based on the agent's complexity. This setting balances cost against quality. tier is a <strong>single scalar value</strong>, and its value must be lowercase. Which concrete model a tier maps to on each platform is not declared in the agent file &mdash; the <code>models</code> registry in <code>docs/workspace-schema.json</code> resolves tier&rarr;model at dispatch time (ADR-0102).</p>
   <ul>
-    <li><code>high</code> &mdash; agents needing complex reasoning, architecture design, or strategic planning (e.g., PM)</li>
+    <li><code>high</code> &mdash; agents needing complex reasoning, architecture design, or strategic planning (e.g., architect)</li>
     <li><code>medium</code> &mdash; agents needing code review, quality checks, or general specialist work (e.g., research, design)</li>
     <li><code>low</code> &mdash; agents doing simple repetitive tasks and fast typing (e.g., version)</li>
   </ul>

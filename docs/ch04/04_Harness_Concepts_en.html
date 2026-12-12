@@ -499,8 +499,8 @@ dispatch_triggers:
       </tr>
       <tr>
         <td style="padding:8px 12px;border-bottom:1px solid var(--border);">Assigned agents</td>
-        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">PM</td>
-        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">Most specialist agents</td>
+        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">Architect</td>
+        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">PM and most specialist agents</td>
         <td style="padding:8px 12px;border-bottom:1px solid var(--border);">Lightweight work such as version</td>
       </tr>
       <tr>
@@ -520,7 +520,7 @@ dispatch_triggers:
 
   <ul>
     <li><strong>Tiers can be lowered but never raised.</strong> The PM may assign a lower-tier model to save cost on simple tasks, but it cannot assign a model above an agent's defined baseline tier. If a downgraded task fails, the agent's baseline tier must always be restored on retry.</li>
-    <li><strong>The orchestrator always uses the High tier.</strong> Because the PM makes the most critical decisions &mdash; which agents to dispatch, in what order to run them &mdash; it always operates at the highest level of reasoning.</li>
+    <li><strong>The PM tier is a Medium capability floor.</strong> The user selects the session model; Medium or higher satisfies the floor.</li>
     <li><strong>Reviewers must be independent.</strong> The agent that performed the work never reviews its own output. This separation follows the same principle as having a dedicated QA team, guaranteeing genuine quality control.</li>
   </ul>
 
@@ -931,7 +931,7 @@ dispatch_triggers:
 
       <!-- PM -->
       <rect x="210" y="76" width="240" height="48" rx="12" fill="var(--accent-purple)" stroke="none" opacity="0.9"/>
-      <text x="330" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--text-inverse)">PM Agent (3-Tier: High)</text>
+      <text x="330" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--text-inverse)">PM Agent (Medium floor)</text>
       <text x="330" y="115" text-anchor="middle" font-size="10" style="fill:rgba(255,255,255,0.8)">Orchestration &middot; Gateway enforcement &middot; Quality control</text>
 
       <!-- PM to specialists (dispatch) -->

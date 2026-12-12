@@ -327,7 +327,7 @@ lifecycle:
   <h4>tier (계층)</h4>
   <p>에이전트의 복잡도에 따라 적절한 AI 모델을 할당합니다. 이는 비용과 품질의 균형을 위한 설정입니다. tier는 <strong>단일 스칼라 값</strong>이며, 값은 반드시 소문자로 작성합니다. 티어가 플랫폼별로 어떤 모델에 매핑되는지는 에이전트 파일에 선언하지 않습니다 &mdash; <code>docs/workspace-schema.json</code>의 <code>models</code> 레지스트리가 디스패치 시점에 tier&rarr;모델을 결정합니다(ADR-0102).</p>
   <ul>
-    <li><code>high</code> — 복잡한 추론, 아키텍처 설계, 전략 기획이 필요한 에이전트 (예: PM)</li>
+    <li><code>high</code> — 복잡한 추론, 아키텍처 설계, 전략 기획이 필요한 에이전트 (예: 설계 담당 에이전트)</li>
     <li><code>medium</code> — 코드 리뷰, 품질 검사, 일반적인 전문 작업이 필요한 에이전트 (예: research, design)</li>
     <li><code>low</code> — 단순 반복 작업, 빠른 타이핑이 필요한 에이전트 (예: version)</li>
   </ul>

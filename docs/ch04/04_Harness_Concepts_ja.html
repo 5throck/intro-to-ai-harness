@@ -499,8 +499,8 @@ dispatch_triggers:
       </tr>
       <tr>
         <td style="padding:8px 12px;border-bottom:1px solid var(--border);">対象エージェント</td>
-        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">PM</td>
-        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">ほとんどのスペシャリストエージェント</td>
+        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">アーキテクト</td>
+        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">PMと大半の専門エージェント</td>
         <td style="padding:8px 12px;border-bottom:1px solid var(--border);">versionなど軽量作業</td>
       </tr>
       <tr>
@@ -520,7 +520,7 @@ dispatch_triggers:
 
   <ul>
     <li><strong>ティアは下げられても上げられることはない。</strong>PMは単純な作業のコストを節約するため、より低いティアのモデルを割り当てられますが、エージェントに定義された基本ティアより高いモデルを割り当てることはできません。下げたティアで作業が失敗した場合は、再試行時に必ずエージェントの基本ティアを復元します。</li>
-    <li><strong>オーケストレーターは常にHighティアを使う。</strong>PMはどのエージェントをディスパッチするか、どんな順序で実行するかといった最も重要な決定を下すため、常に最高レベルの推論で動作します。</li>
+    <li><strong>PMのティアはMediumの能力下限です。</strong>セッションモデルはユーザーが選択し、Medium以上であれば要件を満たします。</li>
     <li><strong>レビューアーは独立していなければならない。</strong>作業を遂行したエージェントがその成果物をレビューすることはありません。この分離は専任のQAチームを置くのと同じ原理で、実質的な品質管理を保証します。</li>
   </ul>
 
@@ -931,7 +931,7 @@ dispatch_triggers:
 
       <!-- PM -->
       <rect x="210" y="76" width="240" height="48" rx="12" fill="var(--accent-purple)" stroke="none" opacity="0.9"/>
-      <text x="330" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--text-inverse)">PMエージェント（3ティア：High）</text>
+      <text x="330" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--text-inverse)">PMエージェント（Medium下限）</text>
       <text x="330" y="115" text-anchor="middle" font-size="10" style="fill:rgba(255,255,255,0.8)">オーケストレーション · Gateway強制 · 品質管理</text>
 
       <!-- PM → 専門家群（ディスパッチ） -->

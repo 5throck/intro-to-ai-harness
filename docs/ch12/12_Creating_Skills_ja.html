@@ -2,10 +2,10 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="Ch 10 &middot; スキルの作成と変更 - Claude Code & Multi-Agent Harness 入門">
+  <meta name="description" content="Ch 12 &middot; スキルの作成と変更 - Claude Code & Multi-Agent Harness 入門">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
-  <title>Ch 10 &middot; スキルの作成と変更</title>
+  <title>Ch 12 &middot; スキルの作成と変更</title>
   <link rel="stylesheet" href="../assets/css/handbook-variables.css">
   <link rel="stylesheet" href="../assets/css/handbook-components.css">
   <script src="../assets/sidebar-toggle.js"></script>
@@ -14,7 +14,7 @@
 <div class="layout">
 <nav>
   <a href="../index_ja.html" class="nav-home">&larr; ハンドブック ホーム</a>
-  <div class="nav-title">Ch 10 &middot; スキルの作成と変更</div>
+  <div class="nav-title">Ch 12 &middot; スキルの作成と変更</div>
   <a href="#skill-revisited">スキルを再考する</a>
   <a href="#file-format">スキルファイル形式</a>
   <a href="#frontmatter">フロントマターの記述</a>
@@ -24,8 +24,8 @@
   <a href="#register">登録とデプロイ</a>
   <a href="#practice">演習: 独自のカスタムスキルを作る</a>
   <div class="nav-section">その他の章</div>
-  <a href="../ch11/11_Creating_Agents_ja.html">Ch 9 &middot; エージェントの作成と変更</a>
-  <a href="../ch13/13_Building_Agent_Team_ja.html">Ch 11 &middot; 独自のエージェントチームを構築する</a>
+  <a href="../ch11/11_Creating_Agents_ja.html">Ch 11 &middot; エージェントの作成と変更</a>
+  <a href="../ch13/13_Building_Agent_Team_ja.html">Ch 13 &middot; 独自のエージェントチームを構築する</a>
 </nav>
 <main>
  <article class="reading">
@@ -102,8 +102,8 @@
       <h4>L0 — ワークスペース（Workspace）</h4>
       <ul>
         <li>場所: <code>skills/&lt;name&gt;/SKILL.md</code></li>
-        <li>範囲: すべてのプロジェクトで使用可能</li>
-        <li>優先度: 最も高い（優先度1）</li>
+        <li>範囲: workspaceルートが所有する資産</li>
+        <li>所有・配布範囲であり実行時の優先順位ではない</li>
         <li>例: <code>sync</code>、<code>security-scan</code></li>
       </ul>
     </div>
@@ -112,7 +112,7 @@
       <ul>
         <li>場所: <code>templates/common/skills/</code></li>
         <li>範囲: そのテンプレートから派生したプロジェクト</li>
-        <li>優先度: L0の次（優先度2）</li>
+        <li>所有・配布範囲であり実行時の優先順位ではない</li>
         <li>例: テンプレート共通の検証スキル</li>
       </ul>
     </div>
@@ -124,16 +124,16 @@
       <ul>
         <li>場所: <code>templates/co-*/skills/</code></li>
         <li>範囲: そのvariantからスキャフォールディングされたすべてのプロジェクト</li>
-        <li>優先度: L1の次（優先度3）</li>
+        <li>所有・配布範囲であり実行時の優先順位ではない</li>
         <li>例: co-deck専用スキル</li>
       </ul>
     </div>
     <div class="col">
       <h4>L3 — プロジェクト（Project）</h4>
       <ul>
-        <li>場所: <code>.claude/skills/</code>、<code>.gemini/skills/</code>、または<code>.codex/skills/</code></li>
+        <li>場所: プロジェクトの<code>skills/&lt;name&gt;/SKILL.md</code>とプラットフォームミラー</li>
         <li>範囲: そのプロジェクトのみ</li>
-        <li>優先度: 最も低い（優先度4）</li>
+        <li>所有・配布範囲であり実行時の優先順位ではない</li>
         <li>例: プロジェクト専用フック</li>
       </ul>
     </div>
@@ -143,8 +143,8 @@
     <div class="col">
       <h4>核心ルール</h4>
       <ul>
-        <li>同じスキルが複数の場所にあれば優先度1が使われる</li>
-        <li>L0スキルはグローバルに共有される</li>
+        <li>該当するworkspace、プラットフォーム、プラグインのスキルを順に確認します。</li>
+        <li>L0スキルはすべてのプロジェクトに自動配布されるわけではありません。</li>
         <li>L2スキルはvariant専用、L3スキルはプロジェクト専用</li>
         <li>重複定義は避けるのが原則</li>
       </ul>
@@ -510,7 +510,7 @@ metadata:
   <ul>
     <li>新しいスキル作成時に必要なステップを案内</li>
     <li>フロントマターフィールドの正しい記述の確認</li>
-    <li>システム登録（AGENTS.md、VERSION_MANIFEST.md）手順の案内</li>
+      <li>所有範囲に応じてスキルファイルとlifecycle登録を更新し、全レジストリを検証します。</li>
     <li>検証スクリプト実行の手順提供</li>
   </ul>
 
@@ -554,7 +554,7 @@ metadata:
       <rect x="460" y="140" width="175" height="58" rx="10" fill="var(--bg-note)" stroke="var(--accent-purple)" stroke-width="2"/>
       <text x="462" y="157" font-size="11" font-weight="bold" style="fill:var(--accent-purple)">Step 4</text>
       <text x="547" y="174" text-anchor="middle" font-size="12" font-weight="bold" style="fill:var(--text)">システム登録</text>
-      <text x="547" y="190" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">AGENTS.md + VERSION_MANIFEST</text>
+      <text x="547" y="190" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">lifecycle手順とレジストリを確認</text>
 
       <!-- 矢印 4→5（左へ） -->
       <line x1="460" y1="169" x2="425" y2="169" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrowSlm)"/>
@@ -588,7 +588,7 @@ metadata:
       <text x="100" y="314" font-size="11" style="fill:var(--text)">Overview、When to Use、Steps、Expected Outputs、Examplesセクションを順に書きます。</text>
 
       <text x="50" y="338" font-size="11" style="fill:var(--accent-purple)">Step 4:</text>
-      <text x="100" y="338" font-size="11" style="fill:var(--text)">AGENTS.mdのSkillsテーブルとdocs/VERSION_MANIFEST.mdにスキルを登録します。</text>
+      <text x="100" y="338" font-size="11" style="fill:var(--text)">所有範囲に応じてスキルファイルとlifecycle登録を更新し、全レジストリを検証します。</text>
 
       <text x="50" y="362" font-size="11" style="fill:var(--accent)">Step 5:</text>
       <text x="100" y="362" font-size="11" style="fill:var(--text)">bun scripts/skill-lifecycle-audit.tsを実行し、フロントマターと構造を検証します。</text>
@@ -620,7 +620,7 @@ metadata:
         <strong>ボディの記述</strong> &mdash; Overview、When to Use、Steps、Expected Outputs、Examplesセクションを書きます。Stepsセクションは特に明確に、番号付きの順序で書いてください。
       </li>
       <li>
-        <strong>システム登録</strong> &mdash; AGENTS.mdのSkillsテーブル（&sect;6）にスキルを追加し、<code>docs/VERSION_MANIFEST.md</code>にバージョン情報を記録します。このステップを経て初めてシステムがスキルを認識します。
+        <strong>lifecycle手順とレジストリを確認</strong> &mdash; 所有範囲に応じてスキルファイルとlifecycle登録を更新し、全レジストリを検証します。
       </li>
       <li>
         検証 — <code>bun scripts/skill-lifecycle-audit.ts</code>スクリプトを実行し、フロントマターのフィールド漏れ、ファイル構造エラー、必須セクション欠落などを自動検査します。エラーがあれば修正して再検証します。
@@ -709,51 +709,13 @@ metadata:
   <!-- ============================================================ -->
   <!-- SECTION 7: 登録とデプロイ                                      -->
   <!-- ============================================================ -->
-  <h2 id="register">登録とデプロイ</h2>
-
-  <h3>登録場所</h3>
-
-  <p>スキルの執筆が終わったら、システムがスキルを認識できるよう<strong>2か所に登録</strong>する必要があります。このステップを省略すると、PMはスキルを見つけられずディスパッチしません。</p>
-
-  <div class="step-list">
-    <ol>
-      <li>
-        <strong>AGENTS.md Skillsテーブル（&sect;6）</strong> &mdash; ワークスペースルートのAGENTS.mdファイルにあるSkillsテーブルに、スキル名・ファイルの場所・バージョン・状態を追加します。このテーブルがスキルのレジストリ役を果たします。
-      </li>
-      <li>
-        <strong>docs/VERSION_MANIFEST.md</strong> &mdash; スキルのバージョン情報と状態を記録します。バージョンの変更履歴を追跡し、どのスキルが有効か一目でわかります。VERSION_MANIFEST.mdはスキルバージョンの<strong>SSOT（Single Source of Truth）</strong>です。
-      </li>
-    </ol>
-  </div>
-
-  <h3>AGENTS.md登録例</h3>
-
-  <p>AGENTS.mdのSkillsテーブルに次のように追加します。</p>
-
-  
-    
-    <div class="code-block">
-<pre><code>| my-reviewer | `skills/my-reviewer/SKILL.md` | quality | Checks readability, consistency, completeness | active | 1.0.0 |</code></pre>
-<button type="button" class="copy-btn">コピー</button>
-</div>
-
-  <h3>VERSION_MANIFEST.md登録例</h3>
-
-  
-    
-    <div class="code-block">
-<pre><code>- **name:** my-reviewer
-  **path:** skills/my-reviewer/SKILL.md
-  **version:** 1.0.0
-  **status:** active
-  **owner:** pm
-  **type:** quality</code></pre>
-<button type="button" class="copy-btn">コピー</button>
-</div>
+  <h2 id="register">登録と配布</h2>
+  <p>skill-lifecycle-managerに従い、適切な所有範囲にskills/&lt;name&gt;/SKILL.mdとlifecycle記録を作成します。workspaceのAGENTS.md §6は参照先と抜粋であり、docs/VERSION_MANIFEST.mdが完全なバージョンレジストリです。必要な生成・検証コマンドとプロジェクトの配布規則を確認します。検索とディスパッチはトリガーと利用可能なツールに依存します。</p>
+  <div class="code-block"><pre><code>bun scripts/skill-lifecycle-audit.ts</code></pre><button type="button" class="copy-btn">コピー</button></div>
 
   <h3>デプロイ: sync-skills.ts</h3>
 
-  <p>L0（ワークスペース）スキルは<code>sync-skills.ts</code>スクリプトを通じてL1/L2テンプレート（<code>templates/common/</code>、<code>templates/co-*/</code>）に同期されます。すでに作成済みのL3プロジェクトは自動複製の対象ではなく、upgrade手順で更新します。</p>
+  <p>sync-skills.tsはworkspaceスキルのプラットフォームミラーを更新します。L0→L1公開と明示的なL1→L2同期は別の手順です。L3はupgradeで更新します。</p>
 
   
     
@@ -763,9 +725,7 @@ bun scripts/sync-skills.ts</code></pre>
 <button type="button" class="copy-btn">コピー</button>
 </div>
 
-  <div class="note">
-    L0（ワークスペース）スキルはすべてのプロジェクトで使えます。一方、L2（プロジェクト）スキルはそのプロジェクトでのみ使われます。最初にスキルを作るときはL0に登録して、すべてのプロジェクトで活用できるようにするのがおすすめです。
-  </div>
+  <div class="note">スキルは適切な所有範囲に作成します。L1専用の共通スキルもあり、すべてをL0に登録する必要はありません。</div>
 
   <!-- ============================================================ -->
   <!-- SECTION 8: 演習                                               -->
@@ -793,7 +753,7 @@ bun scripts/sync-skills.ts</code></pre>
         <strong>ボディの記述</strong> &mdash; フロントマターの下にOverview、When to Use、Steps、Expected Outputs、Examplesセクションを書きます。
       </li>
       <li>
-        <strong>AGENTS.mdへの登録</strong> &mdash; AGENTS.mdのSkillsテーブルに<code>my-reviewer</code>スキルを追加します。
+        <strong>lifecycle手順とレジストリを確認</strong> &mdash; 所有範囲に応じてスキルファイルとlifecycle登録を更新し、全レジストリを検証します。
       </li>
       <li>
         <strong>検証スクリプトの実行</strong> &mdash; <code>bun scripts/skill-lifecycle-audit.ts</code>を実行してスキル構造を検証します。エラーがあれば修正します。
@@ -940,7 +900,7 @@ Activate this skill when:
       <li>ボディはOverview、When to Use、Steps、Expected Outputs、Examplesセクション構成が推奨されます。</li>
       <li><strong>skill-lifecycle-manager</strong>は、ディレクトリ作成 → フロントマター → ボディ → 登録 → 検証 → テストの6ステッププロセスを案内します。</li>
       <li><strong>skill-creator</strong>は、Claude Code CLI環境でテスト駆動反復執筆を支援する高度なツールです。</li>
-      <li>登録はAGENTS.md SkillsテーブルとVERSION_MANIFEST.mdの2か所で行います。</li>
+      <li>所有範囲に応じてスキルファイルとlifecycle登録を更新し、全レジストリを検証します。</li>
     </ul>
   </div>
 

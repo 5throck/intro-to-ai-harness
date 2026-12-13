@@ -64,7 +64,7 @@
   <p>co-consultが生成する主要な成果物は<code>deliverables/reports/</code>以下のレポートファイル群です。そこには、Web検索で収集した資料、重要なファクト、出典情報が整理されています。co-deckもリサーチ結果をマークダウン文書として生成するため、マークダウン文書という形式が両システム間の<strong>共通インターフェース</strong>として機能します。</p>
 
   <ul>
-    <li><strong>co-consultの成果物</strong> &mdash; research_notes.md、分析レポート、市場インサイト</li>
+    <li><strong>co-consult</strong> &mdash; 分析レポートと市場インサイト</li>
     <li><strong>co-deckの入力</strong> &mdash; research_notes.mdをもとにスライドを構成</li>
     <li><strong>co-deckの成果物</strong> &mdash; slide_deck.md、design_spec.md、HTMLスライド、PDF</li>
   </ul>
@@ -100,7 +100,7 @@
 
       <!-- research_notes.md -->
       <rect x="50" y="212" width="200" height="22" rx="6" fill="var(--bg-success)" stroke="var(--accent-green)" stroke-width="1.5"/>
-      <text x="150" y="228" text-anchor="middle" font-size="11" font-weight="bold" style="fill:var(--text)">research_notes.md</text>
+      <text x="150" y="228" text-anchor="middle" font-size="11" font-weight="bold" style="fill:var(--text)">コンサルティング報告書</text>
 
       <!-- ===== Handoff arrow ===== -->
       <line x1="250" y1="223" x2="350" y2="223" stroke="var(--accent-amber)" stroke-width="2.5" marker-end="url(#arrowAmberInt)" stroke-dasharray="8,4"/>
@@ -163,7 +163,7 @@
     </svg>
   </div>
 
-  <p>上の図のように、co-consultで<code>research_notes.md</code>を生成したら、それをco-deckプロジェクトへ<strong>ハンドオフ（Handoff）</strong>します。ハンドオフが完了すると、co-deckのPMエージェントが残りのプロセスを自動的に進めます。</p>
+  <p>co-consultのdeliverables/reports/の報告書を確認し、内容をco-deckのresearch_notes.md入力に整理します。PMは残りの段階と必要なゲートを調整します。</p>
 
   <div class="note">
     全体の所要時間は<strong>30〜45分</strong>程度です。co-consultの分析フェーズに約15〜20分、co-deckの発表資料作成に約15〜25分かかります。並列エージェント実行のおかげで、これほど短時間で完了します。
@@ -185,8 +185,8 @@
   <p>ハンドオフは次の三つのステップで進みます。</p>
 
   <div class="flow-box">
-    <div class="step"><strong>1. co-consultでresearch_notes.mdを確認</strong> &mdash; co-consultプロジェクトフォルダに生成されたresearch_notes.mdを開きます。内容が十分か、重要な情報がきちんと整理されているかを確認します。</div>
-    <div class="step"><strong>2. co-deckプロジェクトのresearchフォルダへコピー</strong> &mdash; research_notes.mdファイルをco-deckプロジェクトの<code>presentations/&lt;プロジェクト名&gt;/</code>フォルダにコピーします。</div>
+    <div class="step"><strong>1. co-consult報告書を確認</strong> &mdash; deliverables/reports/の報告書で重要情報と出典を確認します。</div>
+    <div class="step"><strong>2. co-deck入力を準備</strong> &mdash; 報告書を確認しco-deckのdeliverables/&lt;project&gt;/research_notes.mdに整理します。</div>
     <div class="step"><strong>3. co-deckのPMに依頼</strong> &mdash; co-deckプロジェクトのClaude Desktop Appで、PMに「このリサーチをもとに発表資料を作ってください」と依頼します。</div>
   </div>
 
@@ -201,7 +201,7 @@
         <strong>レポートのパスを確認</strong> &mdash; <code>Projects/co-consult/deliverables/reports/</code>のパス以下に生成されます。
       </li>
       <li>
-        <strong>ファイルの内容を確認</strong> &mdash; research_notes.mdを開いて、次の内容が含まれているか確認します:
+        <strong>報告書を開き次を確認します:</strong>
         <ul>
           <li>トピックに関する重要なファクトと統計</li>
           <li>市場動向とインサイト</li>
@@ -213,7 +213,7 @@
         <strong>co-deckプロジェクトを開く</strong> &mdash; 別のClaude Desktop Appウィンドウでco-deckプロジェクトフォルダを開きます。
       </li>
       <li>
-        <strong>research_notes.mdをコピー</strong> &mdash; co-consultのresearch_notes.mdの内容を、co-deckプロジェクトの<code>presentations/&lt;プロジェクト名&gt;/</code>フォルダに<code>research_notes.md</code>というファイル名のまま保存します。
+        <strong>報告書を確認しco-deckのdeliverables/&lt;project&gt;/research_notes.mdに入力として整理します。</strong>
       </li>
       <li>
         <strong>PMに依頼</strong> &mdash; co-deckのClaudeに次のように入力します:<br>
@@ -263,12 +263,12 @@
         <code>「韓国のデリバリーアプリ市場について市場分析をしてください。Baedal Minjok、Yogiyo、Coupang Eatsの競争構造と最近のトレンドを中心に。」</code>
       </li>
       <li>
-        <strong>research_notes.mdとレポートの内容を確認</strong>（約3〜5分）<br>
-        co-consultのリサーチエージェントと分析エージェントが作業を終えたら、<code>research_notes.md</code>と最終レポートを確認します。重要な統計、市場規模、競合比較の内容が含まれているか見直しましょう。
+        <strong>報告書を確認</strong><br>
+        co-consultのindustry-expertとstrategy-analystによる最終報告書の統計、市場規模、競合比較を確認します。
       </li>
       <li>
-        <strong>co-deckプロジェクトへハンドオフ（ファイルコピー）</strong>（約2分）<br>
-        research_notes.mdファイルをco-deckプロジェクトの<code>presentations/&lt;プロジェクト名&gt;/</code>フォルダにコピーします。ファイル名は<code>research_notes.md</code>のまま使います。
+        <strong>co-deckの入力を作成</strong><br>
+        報告書と出典を確認し、自分で、またはPMに依頼して<code>deliverables/&lt;プロジェクト名&gt;/research_notes.md</code>を新規作成します。講義概要（テーマ・対象者・目的・スライド数・プロファイル設定）、核心メッセージ、主要概念、出典URL付きデータ・統計、事例、参考資料を含めます。
       </li>
       <li>
         <strong>co-deckのPMに依頼</strong>（約1分）<br>
@@ -293,7 +293,7 @@
       </li>
       <li>
         <strong>最終成果物の確認</strong>（約2分）<br>
-        全ページのPDFが生成されたら、最終ファイルを開いて確認します。co-deckの<code>presentations/&lt;プロジェクト名&gt;/</code>フォルダにHTMLファイルとPDFファイルが一緒に保存されます。
+        全ページのPDFが生成されたら、最終ファイルを開いて確認します。co-deckの<code>deliverables/&lt;プロジェクト名&gt;/</code>フォルダにHTMLファイルとPDFファイルが一緒に保存されます。
       </li>
     </ol>
   </div>
@@ -388,7 +388,7 @@
   <h3>各ステップで確認すること</h3>
 
   <ul>
-    <li><strong>co-consultの分析ステップ</strong> &mdash; research_notes.mdの出典が明確か、重要な統計数値があるかを確認します。信頼できない出典が含まれている場合は、この段階で修正しておくのがおすすめです。</li>
+    <li>co-consult報告書の出典と重要な統計を確認し、信頼できない内容を修正します。</li>
     <li><strong>ハンドオフステップ</strong> &mdash; ファイルパスが正確か、ファイルの内容が完全にコピーされているかを確認します。ファイルが壊れていると、co-deckのPMが内容を読めません。</li>
     <li><strong>Gate 2</strong> &mdash; slide_deck.mdのスライド順序が論理的か、各スライドの核となるメッセージが明確かを確認します。ここで修正を求めると、storylineエージェントが内容を再構成します。</li>
     <li><strong>Gate 5</strong> &mdash; サンプルPDFのレイアウト、フォントサイズ、色のコントラストを確認します。テキストが切れていたり読みにくかったりする場合は、ここでフィードバックします。</li>
@@ -417,7 +417,7 @@
   </ul>
 
   <div class="note">
-    co-consultにはco-deckのような固定パイプラインがありません。PM（Engagement Leader）がエンゲージメントの要求に応じて、上記の専門家たちをその都度ディスパッチします。
+    co-consultにはドメイン段階があり、PMは案件に応じて専門家を選びます。
   </div>
 
   <h3>co-deck専用エージェント</h3>
@@ -431,13 +431,13 @@
     <li><strong>measure</strong> &mdash; HTMLスライドのレイアウト測定。PDF変換用のピクセル座標を抽出します。</li>
   </ul>
 
-  <h3>共通エージェント</h3>
+  <h3>co-deckエージェントの例</h3>
 
-  <p>どちらのシステムも、次のエージェントを共有しているか、似た役割のエージェントを擁しています。</p>
+  <p>以下はco-deckの役割例です。co-consultとエージェント名が必ずしも一致するわけではありません。</p>
 
   <ul>
     <li><strong>PM</strong> &mdash; プロジェクト全体をオーケストレーション。エージェントの配置、ゲート管理、進捗管理を担当します。</li>
-    <li><strong>research</strong> &mdash; Web検索と資料収集。research_notes.mdを生成します。</li>
+    <li>researchはco-deckでresearch_notes.mdを作成するエージェントです。</li>
     <li><strong>source-verifier</strong> &mdash; 出典URLの検証と信頼性評価。</li>
     <li><strong>storyline</strong> &mdash; 内容構造の設計。slide_deck.mdまたはレポート構造を作成します。</li>
     <li><strong>html-build</strong> &mdash; HTMLファイルの生成（co-deck専用ですが、構造は似ています）。</li>
@@ -461,7 +461,7 @@
         <li><strong>workstream-lead</strong> &mdash; ワークストリーム調整</li>
         <li><strong>delivery-manager</strong> &mdash; デリバリー調整</li>
         <li><strong>technology-specialist</strong> &mdash; 技術導入支援</li>
-        <li><strong>PM (Engagement Leader)</strong> &mdash; オーケストレーション（固定パイプラインなし）</li>
+        <li><strong>PM (Engagement Leader)</strong> &mdash; 調整（ドメイン段階と承認ゲート）</li>
       </ul>
     </div>
     <div class="col">
@@ -483,7 +483,7 @@
   </div>
 
   <div class="note">
-    共通エージェントは役割が似ていますが、各システムの文脈に合わせて設定が異なります。たとえばco-consultのresearchエージェントはコンサルティングの質問に焦点を当て、co-deckのresearchエージェントはプレゼンテーションに必要な情報を中心に収集します。
+    co-consultはindustry-expertとstrategy-analyst、co-deckはresearchを使用します。
   </div>
 
   <!-- ============================================================ -->
@@ -495,7 +495,7 @@
 
   <h3>ハンドオフ前：co-consultレポートの品質確認</h3>
 
-  <p>ハンドオフの前に、co-consultが生成したresearch_notes.mdの<strong>品質を確認</strong>することが大切です。co-deckはこのファイルをもとにスライドの内容を構成するため、入力の品質が出力の品質を決めます。</p>
+  <p>引き継ぐ前にco-consult報告書の出典と品質を確認し、必要な内容をco-deck入力に整理します。</p>
 
   <ul>
     <li>重要なファクトと統計数値が正確か確認する</li>
@@ -539,7 +539,7 @@
   </div>
 
   <div class="warn">
-    <strong>注意:</strong> ハンドオフの際は<strong>ファイルパスを正確に確認</strong>してください。co-deckのPMは<code>presentations/&lt;プロジェクト名&gt;/research_notes.md</code>というパスからファイルを読みます。間違ったパスにファイルを保存すると、PMはファイルを見つけられず、リサーチエージェントを新しく実行し直すことになります。
+    <strong>注意:</strong> ハンドオフの際は<strong>ファイルパスを正確に確認</strong>してください。co-deckのPMは<code>deliverables/&lt;プロジェクト名&gt;/research_notes.md</code>というパスからファイルを読みます。間違ったパスにファイルを保存すると、PMはファイルを見つけられず、リサーチエージェントを新しく実行し直すことになります。
   </div>
 
   <h3>トラブルシューティング</h3>
@@ -557,7 +557,7 @@
     <div class="kp-title">本章のまとめ</div>
     <ul>
       <li>co-consult（分析）+ co-deck（発表）= 調査からプレゼンテーションまでの自動化</li>
-      <li>ハンドオフはresearch_notes.mdのファイルコピーだけで簡単に完了</li>
+      <li>引き継ぎでは報告書と出典を確認し、co-deckの入力ファイルを新しく作成する</li>
       <li>PMに核となるメッセージと対象聴衆を明確に伝えると結果の品質が向上</li>
       <li>Gate 2（内容）とGate 5（デザイン）での入念な確認がポイント</li>
       <li>最初は簡単なテーマで練習し、徐々に複雑なテーマに挑戦しましょう</li>

@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="Ch 10 &middot; Creating &amp; Modifying Skills - Introduction to Claude Code and Multi-Agent Harness">
+  <meta name="description" content="Ch 12 &middot; Creating &amp; Modifying Skills - Introduction to Claude Code and Multi-Agent Harness">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
-  <title>Ch 10 &middot; Creating &amp; Modifying Skills</title>
+  <title>Ch 12 &middot; Creating &amp; Modifying Skills</title>
   <link rel="stylesheet" href="../assets/css/handbook-variables.css">
   <link rel="stylesheet" href="../assets/css/handbook-components.css">
   <script src="../assets/sidebar-toggle.js"></script>
@@ -14,7 +14,7 @@
 <div class="layout">
 <nav>
   <a href="../index_en.html" class="nav-home">&larr; Handbook Home</a>
-  <div class="nav-title">Ch 10 &middot; Creating &amp; Modifying Skills</div>
+  <div class="nav-title">Ch 12 &middot; Creating &amp; Modifying Skills</div>
   <a href="#skill-revisited">Rethinking Skills</a>
   <a href="#file-format">Skill File Format</a>
   <a href="#frontmatter">Writing Frontmatter</a>
@@ -24,8 +24,8 @@
   <a href="#register">Registration &amp; Deployment</a>
   <a href="#practice">Practice: Build Your Own Custom Skill</a>
   <div class="nav-section">Other Chapters</div>
-  <a href="../ch11/11_Creating_Agents_en.html">Ch 9 &middot; Creating &amp; Modifying Agents</a>
-  <a href="../ch13/13_Building_Agent_Team_en.html">Ch 11 &middot; Building Your Own Agent Team</a>
+  <a href="../ch11/11_Creating_Agents_en.html">Ch 11 &middot; Creating &amp; Modifying Agents</a>
+  <a href="../ch13/13_Building_Agent_Team_en.html">Ch 13 &middot; Building Your Own Agent Team</a>
 </nav>
 <main>
  <article class="reading">
@@ -102,8 +102,8 @@
       <h4>L0 — Workspace</h4>
       <ul>
         <li>Location: <code>skills/&lt;name&gt;/SKILL.md</code></li>
-        <li>Scope: available in every project</li>
-        <li>Priority: highest (priority 1)</li>
+        <li>Scope: workspace-root-owned assets</li>
+        <li>Ownership and delivery scope; not runtime priority</li>
         <li>Examples: <code>sync</code>, <code>security-scan</code></li>
       </ul>
     </div>
@@ -112,7 +112,7 @@
       <ul>
         <li>Location: <code>templates/common/skills/</code></li>
         <li>Scope: projects derived from that template</li>
-        <li>Priority: after L0 (priority 2)</li>
+        <li>Ownership and delivery scope; not runtime priority</li>
         <li>Examples: template-wide validation skills</li>
       </ul>
     </div>
@@ -124,16 +124,16 @@
       <ul>
         <li>Location: <code>templates/co-*/skills/</code></li>
         <li>Scope: all projects scaffolded from that variant</li>
-        <li>Priority: after L1 (priority 3)</li>
+        <li>Ownership and delivery scope; not runtime priority</li>
         <li>Examples: co-deck-only skills</li>
       </ul>
     </div>
     <div class="col">
       <h4>L3 — Project</h4>
       <ul>
-        <li>Location: <code>.claude/skills/</code>, <code>.gemini/skills/</code>, or <code>.codex/skills/</code></li>
+        <li>Location: the project’s <code>skills/&lt;name&gt;/SKILL.md</code> and platform mirrors</li>
         <li>Scope: that project only</li>
-        <li>Priority: lowest (priority 4)</li>
+        <li>Ownership and delivery scope; not runtime priority</li>
         <li>Examples: project-specific hooks</li>
       </ul>
     </div>
@@ -143,8 +143,8 @@
     <div class="col">
       <h4>Core Rules</h4>
       <ul>
-        <li>If the same skill exists in several locations, priority 1 wins</li>
-        <li>L0 skills are shared globally</li>
+        <li>Resolve matching workspace, platform, then plugin skills.</li>
+        <li>L0 skills are not automatically delivered to every project.</li>
         <li>L2 skills belong to a variant only; L3 skills to a project only</li>
         <li>Avoid duplicate definitions as a principle</li>
       </ul>
@@ -511,7 +511,7 @@ finishing a document.</code></pre>
   <ul>
     <li>Guiding the steps needed when creating a new skill</li>
     <li>Checking that frontmatter fields are written correctly</li>
-    <li>Guiding system registration (AGENTS.md, VERSION_MANIFEST.md)</li>
+      <li>Update the skill file and lifecycle registration for its ownership scope and validate the complete registry.</li>
     <li>Providing instructions for running validation scripts</li>
   </ul>
 
@@ -555,7 +555,7 @@ finishing a document.</code></pre>
       <rect x="460" y="140" width="175" height="58" rx="10" fill="var(--bg-note)" stroke="var(--accent-purple)" stroke-width="2"/>
       <text x="462" y="157" font-size="11" font-weight="bold" style="fill:var(--accent-purple)">Step 4</text>
       <text x="547" y="174" text-anchor="middle" font-size="12" font-weight="bold" style="fill:var(--text)">Register in system</text>
-      <text x="547" y="190" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">AGENTS.md + VERSION_MANIFEST</text>
+      <text x="547" y="190" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">Follow lifecycle procedure and registry</text>
 
       <!-- Arrow 4→5 (left) -->
       <line x1="460" y1="169" x2="425" y2="169" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrowSlm)"/>
@@ -589,7 +589,7 @@ finishing a document.</code></pre>
       <text x="100" y="314" font-size="11" style="fill:var(--text)">Write Overview, When to Use, Steps, Expected Outputs, Examples sections in order.</text>
 
       <text x="50" y="338" font-size="11" style="fill:var(--accent-purple)">Step 4:</text>
-      <text x="100" y="338" font-size="11" style="fill:var(--text)">Register the skill in the AGENTS.md Skills table and in docs/VERSION_MANIFEST.md.</text>
+      <text x="100" y="338" font-size="11" style="fill:var(--text)">Update the skill file and lifecycle registration for its ownership scope and validate the complete registry.</text>
 
       <text x="50" y="362" font-size="11" style="fill:var(--accent)">Step 5:</text>
       <text x="100" y="362" font-size="11" style="fill:var(--text)">Run bun scripts/skill-lifecycle-audit.ts to validate frontmatter and structure.</text>
@@ -621,7 +621,7 @@ finishing a document.</code></pre>
         <strong>Write the body</strong> &mdash; compose the Overview, When to Use, Steps, Expected Outputs, and Examples sections. Make Steps especially clear and numbered.
       </li>
       <li>
-        <strong>Register in the system</strong> &mdash; add the skill to the AGENTS.md Skills table (&sect;6) and record its version information in <code>docs/VERSION_MANIFEST.md</code>. Only after this step does the system recognize the skill.
+        <strong>Follow lifecycle procedure and registry</strong> &mdash; Update the skill file and lifecycle registration for its ownership scope and validate the complete registry.
       </li>
       <li>
         Validate &mdash; run <code>bun scripts/skill-lifecycle-audit.ts</code> to automatically check for missing frontmatter fields, file structure errors, missing required sections, etc. Fix any errors and re-validate.
@@ -710,51 +710,13 @@ finishing a document.</code></pre>
   <!-- ============================================================ -->
   <!-- SECTION 7: Registration & Deployment                          -->
   <!-- ============================================================ -->
-  <h2 id="register">Registration &amp; Deployment</h2>
-
-  <h3>Where to Register</h3>
-
-  <p>Once the skill is written, you must <strong>register it in two places</strong> so the system can recognize it. Skip this and the PM will not find the skill, so it will never be dispatched.</p>
-
-  <div class="step-list">
-    <ol>
-      <li>
-        <strong>AGENTS.md Skills table (&sect;6)</strong> &mdash; add the skill's name, file location, version, and status to the Skills table in the workspace-root AGENTS.md. This table acts as the skill registry.
-      </li>
-      <li>
-        <strong>docs/VERSION_MANIFEST.md</strong> &mdash; record the skill's version information and status. It tracks version history and shows at a glance which skills are active. VERSION_MANIFEST.md is the <strong>SSOT (Single Source of Truth)</strong> for skill versions.
-      </li>
-    </ol>
-  </div>
-
-  <h3>AGENTS.md Registration Example</h3>
-
-  <p>Add a row like this to the AGENTS.md Skills table.</p>
-
-  
-    
-    <div class="code-block">
-<pre><code>| my-reviewer | `skills/my-reviewer/SKILL.md` | quality | Checks readability, consistency, completeness | active | 1.0.0 |</code></pre>
-<button type="button" class="copy-btn">Copy</button>
-</div>
-
-  <h3>VERSION_MANIFEST.md Registration Example</h3>
-
-  
-    
-    <div class="code-block">
-<pre><code>- **name:** my-reviewer
-  **path:** skills/my-reviewer/SKILL.md
-  **version:** 1.0.0
-  **status:** active
-  **owner:** pm
-  **type:** quality</code></pre>
-<button type="button" class="copy-btn">Copy</button>
-</div>
+  <h2 id="register">Registration & Deployment</h2>
+  <p>Follow skill-lifecycle-manager to create skills/&lt;name&gt;/SKILL.md and lifecycle records in the correct ownership scope. Workspace AGENTS.md §6 is a pointer and curated subset, while docs/VERSION_MANIFEST.md is the complete version registry. Run the required generation and validation commands and check project delivery rules. Discovery and dispatch depend on matching triggers and available platform tools.</p>
+  <div class="code-block"><pre><code>bun scripts/skill-lifecycle-audit.ts</code></pre><button type="button" class="copy-btn">Copy</button></div>
 
   <h3>Deployment: sync-skills.ts</h3>
 
-  <p>L0 (workspace) skills are synced via the <code>sync-skills.ts</code> script to the L1/L2 templates (<code>templates/common/</code>, <code>templates/co-*/</code>). Already-created L3 projects are not auto-sync targets; they are refreshed through the upgrade procedure.</p>
+  <p>sync-skills.ts updates platform mirrors of workspace skills. L0-to-L1 publishing and explicitly requested L1-to-L2 synchronization follow separate procedures. L3 is refreshed through upgrade.</p>
 
   
     
@@ -764,9 +726,7 @@ bun scripts/sync-skills.ts</code></pre>
 <button type="button" class="copy-btn">Copy</button>
 </div>
 
-  <div class="note">
-    L0 (workspace) skills are available in every project. L2 (project) skills, by contrast, are used only within their project. When you first create a skill, registering it at L0 is recommended so every project can benefit.
-  </div>
+  <div class="note">Create skills at their proper ownership scope. Some common skills are L1-only; not all new skills belong at L0.</div>
 
   <!-- ============================================================ -->
   <!-- SECTION 8: Practice                                           -->
@@ -794,7 +754,7 @@ bun scripts/sync-skills.ts</code></pre>
         <strong>Write the body</strong> &mdash; below the frontmatter, write the Overview, When to Use, Steps, Expected Outputs, and Examples sections.
       </li>
       <li>
-        <strong>Register in AGENTS.md</strong> &mdash; add the <code>my-reviewer</code> skill to the AGENTS.md Skills table.
+        <strong>Follow lifecycle procedure and registry</strong> &mdash; Update the skill file and lifecycle registration for its ownership scope and validate the complete registry.
       </li>
       <li>
         <strong>Run the validation script</strong> &mdash; run <code>bun scripts/skill-lifecycle-audit.ts</code> to validate the skill structure. Fix any errors.
@@ -941,7 +901,7 @@ Activate this skill when:
       <li>The body is recommended to consist of Overview, When to Use, Steps, Expected Outputs, and Examples sections.</li>
       <li><strong>skill-lifecycle-manager</strong> guides the 6-step process: create directory → frontmatter → body → register → validate → test.</li>
       <li><strong>skill-creator</strong> is an advanced tool supporting test-driven iterative authoring in the Claude Code CLI environment.</li>
-      <li>Registration happens in two places: the AGENTS.md Skills table and VERSION_MANIFEST.md.</li>
+      <li>Update the skill file and lifecycle registration for its ownership scope and validate the complete registry.</li>
     </ul>
   </div>
 

@@ -121,7 +121,7 @@
     <li><strong>セットアップが簡単</strong> &mdash; 数分でインストールと有効化が完了</li>
     <li><strong>NAT越え</strong> &mdash; ルーター設定の変更は不要</li>
     <li><strong>自動暗号化</strong> &mdash; WireGuardプロトコルによるエンドツーエンド暗号化</li>
-    <li>無料 &mdash; 個人用途なら最大100台まで無料</li>
+    <li>無料プランのユーザー数と端末数の上限は最新の料金表を確認してください。</li>
     <li><strong>クロスプラットフォーム</strong> &mdash; Windows、macOS、Linux、iOS、Android対応</li>
   </ul>
 
@@ -130,7 +130,7 @@
   <div class="step-list">
     <div class="step">
       <span class="step-label">1. Tailscaleにサインアップ</span>
-      &mdash; <a href="https://tailscale.com" target="_blank" rel="noopener noreferrer">tailscale.com</a> にアクセスし、Google、Microsoft、GitHubまたはメールアカウントで登録します。無料プランで<strong>最大100台</strong>まで接続でき、個人利用には十分です。
+      &mdash; Tailscaleに登録し、プランのユーザー数と端末数の上限を確認してください。 <a href="https://tailscale.com/pricing" target="_blank" rel="noopener noreferrer">Tailscale pricing</a>
     </div>
     <div class="step">
       <span class="step-label">2. ホストPCにTailscaleをインストール</span>
@@ -164,7 +164,7 @@
       <span class="step-label">6. ホストIPを確認</span>
       &mdash; クライアントデバイスでターミナルまたはコマンドプロンプトを開き、次のコマンドでホストIPを確認します:
       <div class="code-block">
-<pre><code>tailscale ip</code></pre>
+<pre><code>tailscale ip &lt;host-name&gt;</code></pre>
 <button class="copy-btn">コピー</button>
 </div>
       <p>または、ホストPCで直接確認することもできます:</p>
@@ -189,7 +189,7 @@
   </div>
 
   <div class="tip-box">
-    Tailscaleの無料プランはとても寛大です。最大100台まで接続でき、サブネットルーティングやMagicDNS（自動名前解決）も含まれます。個人用のリモートアクセスに費用を払う必要はありません。詳しくは<a href="https://tailscale.com/pricing" target="_blank" rel="noopener noreferrer">tailscale.com/pricing</a>を参照してください。
+    ユーザー数・端末数の上限と機能はプランや時期によって異なります。 <a href="https://tailscale.com/pricing" target="_blank" rel="noopener noreferrer">Tailscale pricing</a>
   </div>
 
   <!-- ============================================================
@@ -245,13 +245,9 @@
     </div>
     <div class="step">
       <span class="step-label">4. ホストIPを確認</span>
-      &mdash; NoMachineのメインウィンドウで、ホストコンピュータのローカルIPアドレスを確認します（例: <code>192.168.1.100</code>）。インターネット経由で接続するには<strong>グローバルIPアドレス</strong>が必要か、Tailscale IPアドレスを使用します。
+      &mdash; ホストとクライアントをプライベートVPNに接続し、ホストで次のコマンドを実行し、Tailscale IPを確認します。
       <div class="code-block">
-<pre><code># ローカルIPの確認 (Windows)
-ipconfig
-
-# ローカルIPの確認 (macOS / Linux)
-ifconfig</code></pre>
+<pre><code>tailscale ip -4</code></pre>
 <button class="copy-btn">コピー</button>
 </div>
     </div>
@@ -296,46 +292,24 @@ ifconfig</code></pre>
       &mdash; リモートデスクトップを有効にすると、Windowsはポート<strong>3389</strong>へのRDP接続を許可するファイアウォール規則を自動的に作成します。<strong>Windows Defenderファイアウォール &rarr; アプリまたは機能をWindows Defenderファイアウォール経由で許可</strong>で、<strong>リモートデスクトップ</strong>にチェックが入っているか確認します。
     </div>
     <div class="step">
-      <span class="step-label">3. ユーザーアカウントを確認</span>
-      &mdash; リモートログインに使うWindowsユーザーアカウントとパスワードを確認します。管理者権限のあるアカウントが望ましいです。
+      <span class="step-label">3. リモート接続用アカウント</span>
+      &mdash; 必要最小限の権限を持つ接続用アカウント、強力なパスワード、ネットワークレベル認証（NLA）を使用します。
+    </div>
+    <div class="step">
+      <span class="step-label">4. プライベートVPNに接続</span>
+      &mdash; 両方の端末をTailscaleに接続します。RDPポート3389をインターネットに公開または転送しないでください。
+    </div>
+    <div class="step">
+      <span class="step-label">5. ホストのプライベートアドレス</span>
+      &mdash; 管理コンソールでホストのTailscaleアドレスを確認するか、クライアントからホスト名を指定します。
       <div class="code-block">
-<pre><code># 現在のユーザー名を確認
-whoami
-
-# システム情報を確認
-systeminfo | findstr /B /C:"ホスト名" /C:"OS名"</code></pre>
+<pre><code>tailscale ip &lt;host-name&gt;</code></pre>
 <button class="copy-btn">コピー</button>
 </div>
-    </div>
-    <div class="step">
-      <span class="step-label">4. RDPポートフォワーディング設定（インターネット接続時）</span>
-      &mdash; ローカルネットワークの外から接続するには、ルーターでポート<strong>3389</strong>をホストマシンのローカルIPへ転送する必要があります。
-      <ol style="margin-top:8px;">
-        <li>ルーターの管理パネルにログインします（通常は <code>192.168.1.1</code> または <code>192.168.0.1</code>）。</li>
-        <li><strong>ポートフォワーディング</strong>（または<strong>NAT</strong>）セクションを探します。</li>
-        <li>新しい規則を作成します: 外部ポート <strong>3389</strong>、内部ポート <strong>3389</strong>、内部IP ＝ デスクトップのローカルIP（例: <code>192.168.1.100</code>）、プロトコル ＝ <strong>TCP</strong>。</li>
-        <li>規則を保存して適用します。</li>
-      </ol>
-    </div>
-    <div class="step">
-      <span class="step-label">5. ホストのグローバルIPを確認</span>
-      &mdash; ホストコンピュータでブラウザを開き、<a href="https://whatismyipaddress.com" target="_blank" rel="noopener noreferrer">whatismyipaddress.com</a> にアクセスするか、<strong>「自分のIPアドレス」</strong>を検索します。このアドレスをメモしておいてください &mdash; クライアントから接続するときに使います。
     </div>
     <div class="step">
       <span class="step-label">6. クライアントから接続</span>
-      &mdash; リモートデバイスでリモートデスクトップ接続ツールを開きます。
-      <div class="platform-block claude">
-        <div class="platform-block-title">Windowsクライアント</div>
-        <p><code>Win + R</code> を押し、<code>mstsc</code> と入力してEnterを押します。ホストのグローバルIPアドレスを入力し、<strong>「接続」</strong>をクリックします。</p>
-        <div class="code-block">
-<pre><code>mstsc</code></pre>
-<button class="copy-btn">コピー</button>
-</div>
-      </div>
-      <div class="platform-block claude">
-        <div class="platform-block-title">Mac / iOS / Android</div>
-        <p>App StoreまたはGoogle Playから無料の<strong>Microsoft Remote Desktop</strong>アプリをダウンロードします。ホストのグローバルIPアドレスで新しい接続を追加します。</p>
-      </div>
+      &mdash; リモートデスクトップアプリにホストのTailscaleアドレスを入力します。
     </div>
   </div>
 
@@ -369,7 +343,7 @@ systeminfo | findstr /B /C:"ホスト名" /C:"OS名"</code></pre>
         </tr>
         <tr>
           <td>費用</td>
-          <td>無料（100台）</td>
+          <td>プラン料金を確認</td>
           <td>無料</td>
           <td>無料</td>
         </tr>
@@ -420,7 +394,7 @@ systeminfo | findstr /B /C:"ホスト名" /C:"OS名"</code></pre>
         <li>WireGuardベースの暗号化</li>
         <li>ポートフォワーディング不要</li>
         <li>NAT / ファイアウォール越え</li>
-        <li>最大100台まで無料</li>
+    <li>無料プランのユーザー数と端末数の上限は最新の料金表を確認してください。</li>
         <li>コマンドライン接続に最適</li>
         <li>帯域オーバーヘッド最小</li>
         <li>最も安全な方法</li>
@@ -444,7 +418,7 @@ systeminfo | findstr /B /C:"ホスト名" /C:"OS名"</code></pre>
         <li>Windows Pro+に内蔵</li>
         <li>ホスト側の追加ソフトウェア不要</li>
         <li>完全なデスクトップ環境</li>
-        <li>インターネット接続にはポートフォワーディングが必要</li>
+        <li>インターネット経由ではプライベートVPNを使用</li>
         <li>直接公開時はセキュリティリスク</li>
         <li>純粋なWindows環境に最適</li>
         <li>Microsoft Remote Desktopクライアント</li>
@@ -504,7 +478,7 @@ systeminfo | findstr /B /C:"ホスト名" /C:"OS名"</code></pre>
       <ul style="margin-top:8px;margin-left:20px;">
         <li><strong>Tailscale</strong>: 両方のデバイスがTailscale管理コンソールでオンライン表示になっている必要があります。Tailscaleサービスの再起動を試してください。</li>
         <li><strong>NoMachine</strong>: ホストでNoMachineが実行中であり、サーバー設定の「接続を許可」が有効になっているか確認してください。</li>
-        <li><strong>RDP</strong>: Windows設定でリモートデスクトップが有効になっているか、ポート3389がルーターやISPによってブロックされていないか確認してください。</li>
+        <li><strong>RDP</strong>: WindowsファイアウォールとVPNのアクセス設定を確認し、RDPをインターネットに公開しないでください。</li>
       </ul>
     </div>
     <div class="step">
@@ -533,7 +507,7 @@ systeminfo | findstr /B /C:"ホスト名" /C:"OS名"</code></pre>
       &mdash; 接続がファイアウォールによってブロックされる場合:
       <ul style="margin-top:8px;margin-left:20px;">
         <li>Windows Defenderファイアウォールで、Tailscale、NoMachine、リモートデスクトップが<strong>「許可」</strong>になっているか確認してください。</li>
-        <li>ルーターのファイアウォールで必要なポートが開いているか確認します: Tailscale（自動処理）、NoMachine（ポート4000）、RDP（ポート3389）。</li>
+        <li>WindowsファイアウォールとVPNのアクセス設定を確認し、RDPをインターネットに公開しないでください。</li>
         <li>会社や学校のネットワークを使っている場合、ネットワーク管理者がVPNトラフィックをブロックしている可能性があります。管理者に問い合わせるか、別のネットワークを試してください。</li>
       </ul>
     </div>

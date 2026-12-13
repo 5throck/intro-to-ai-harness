@@ -168,7 +168,7 @@
   <h3>前提条件</h3>
   <ul>
     <li><strong>Node.js 18以降</strong> &mdash; Claude Code CLIはNode.js環境で動作します</li>
-    <li><strong>Claude ProまたはMaxサブスクリプション</strong> &mdash; Anthropic Claudeの有料サブスクリプションアカウントが必要です</li>
+    <li><strong>対応する認証</strong> &mdash; 対応する有料プラン、組織アカウント、Console、または対応クラウド提供元を使用します。 <a href="https://code.claude.com/docs/en/setup#authenticate" target="_blank" rel="noopener noreferrer">Claude Code authentication</a></li>
     <li><strong>ターミナルアプリ</strong> &mdash; macOS Terminal、Windows PowerShell、Linux Bashなど</li>
   </ul>
 
@@ -217,7 +217,7 @@
 <pre><code>claude</code></pre>
 <button type="button" class="copy-btn">コピー</button>
 </div>
-        <p>ブラウザが開き、Anthropicのログインページに移動します。Claude ProまたはMaxサブスクリプションのアカウントでログインしてください。認証が完了すると、ターミナルからClaude Codeを使えるようになります。</p>
+        <p>ブラウザ認証または他の対応する認証方法を使用してください。</p>
       </div>
     </div>
   </div>
@@ -248,7 +248,7 @@
   </div>
 
   <div class="warn">
-    Claude ProまたはMaxサブスクリプションがない場合、CLIは使えません。無料のClaudeアカウントはClaude.aiのWebインターフェースでのみ利用できます。サブスクリプションは<a href="https://claude.ai" target="_blank">claude.ai</a>で申し込めます。
+    FreeのDesktopチャットとClaude Codeの利用条件は異なります。対応プランと認証方法を公式案内で確認してください。 <a href="https://code.claude.com/docs/en/setup#authenticate" target="_blank" rel="noopener noreferrer">Claude Code authentication</a>
   </div>
 
   <!-- ============================================================
@@ -287,7 +287,7 @@
     <div class="prompt-text">hello.pyファイルを作成して、「Hello, World!」と出力するPythonコードを書いて</div>
   </div>
 
-  <p>Claude Codeはファイルを直接作成・修正できます。作業の前に、必ずどんな変更をするのか説明し、承認を求めます。</p>
+  <p>承認の要求はpermission modeと設定によって異なります。自動承認設定では事前確認なしで編集される場合があります。</p>
 
   <h3>終了方法</h3>
   <p>Claude Codeの終了方法は2つあります:</p>
@@ -528,7 +528,7 @@ Ctrl + C</code></pre>
     <div class="step">
       <div class="step-content">
         <div class="step-label">ステップ4: エージェントのディスパッチ</div>
-        <p>AGENTS.mdがあるプロジェクトでは、Claude Codeがエージェントを認識し、専門作業を適切なエージェントに委譲（ディスパッチ）します:</p>
+        <p>このworkspaceではCLAUDE.mdのbootstrapがAGENTS.mdとエージェント定義を参照します。ほかのプロジェクトでは設定が異なります。</p>
         <div class="prompt-box">
           <div class="prompt-text">このプロジェクトのdesign_spec.mdを作成して</div>
         </div>
@@ -538,13 +538,13 @@ Ctrl + C</code></pre>
   </div>
 
   <div class="note">
-    プロジェクトモードでは、Claude Codeが<strong>AGENTS.md</strong>を読んでエージェントを認識します。AGENTS.mdに定義されたエージェントのルール・権限・ワークフローに従って、作業が自動的に割り当てられます。これこそClaude Code CLIを使う最大の理由の一つです。
+    エージェントへの委譲はこのworkspaceのPM gateway、設定、権限に従います。すべてのプロジェクトで自動的に行われるわけではありません。
   </div>
 
   <h3>プロジェクトモードのメリット</h3>
   <ul>
     <li><strong>ファイルコンテキストの理解</strong> &mdash; プロジェクトのファイル構造、依存関係、設定ファイルを自動的に分析します</li>
-    <li><strong>エージェントワークフロー</strong> &mdash; AGENTS.mdに定義されたマルチエージェントシステムをClaudeが自動的に活用します</li>
+    <li><strong>エージェントのワークフロー</strong> &mdash; 設定されたPM gatewayとエージェント定義を確認してください。</li>
     <li><strong>スクリプト統合</strong> &mdash; CI/CDパイプラインや自動化スクリプトにClaude Codeを組み込めます</li>
     <li><strong>サードパーティバックエンド</strong> &mdash; DeepSeek、GLMなど別のAIバックエンドに切り替えてコストを削減できます（<a href="C_Low_Cost_Backends_ja.html">付録C</a>参照）</li>
   </ul>
@@ -680,7 +680,7 @@ claude</code></pre>
     <div class="step">
       <div class="step-content">
         <div class="step-label">ヒント4: AGENTS.mdを最新に保つ</div>
-        <p>プロジェクトの<strong>AGENTS.md</strong>ファイルはClaude Codeの「取扱説明書」です。エージェントの定義、権限、ワークフローがこのファイルに定義されています。AGENTS.mdが古いままだと、Claudeが誤ったエージェントを呼び出す可能性があります:</p>
+        <p>CLAUDE.mdと参照先のAGENTS.md、エージェント定義を最新に保ちます。</p>
         <div class="code-block">
 <pre><code># AGENTS.mdの確認
 claude

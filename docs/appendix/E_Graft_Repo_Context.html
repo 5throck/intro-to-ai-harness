@@ -253,7 +253,7 @@ trail callers formatCurrency --depth all</code></pre>
 </div>
 
   <div class="warn">
-    작은 수정 하나마다 build를 실행할 필요는 없습니다. 그래프는 git과 함께 버전 관리되며, 의미 있는 단위의 변경이 끝난 뒤 한 번 갱신하는 것으로 충분합니다. 함께 알아 둘 명령: <code>trail check</code>는 인덱스 신선도를 보여주고, <code>trail init</code>으로 마이그레이션된 저장소에서는 <code>trail build</code>에 <code>--dir .trail/cache</code>를 넘겨야 합니다 — 바이너리는 여전히 graft 시절 기본값 <code>&lt;repo&gt;/graft</code>를 그래프 디렉토리로 사용합니다.
+    작은 수정 하나마다 build를 실행할 필요는 없습니다. 그래프는 git과 함께 버전 관리되며, 의미 있는 단위의 변경이 끝난 뒤 한 번 갱신하는 것으로 충분합니다. 함께 알아 둘 명령: <code>trail check</code>는 브랜치 변경과 저장된 학습의 충돌을 검사하고, <code>trail init</code>으로 마이그레이션된 저장소에서는 <code>trail build</code>에 <code>--dir .trail/cache</code>를 넘겨야 합니다 — 바이너리는 여전히 graft 시절 기본값 <code>&lt;repo&gt;/graft</code>를 그래프 디렉토리로 사용합니다.
   </div>
 
   <div class="note">

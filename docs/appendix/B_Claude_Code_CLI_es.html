@@ -168,7 +168,7 @@
   <h3>Requisitos previos</h3>
   <ul>
     <li><strong>Node.js 18 o superior</strong> &mdash; el Claude Code CLI funciona sobre Node.js</li>
-    <li><strong>Suscripción Claude Pro o Max</strong> &mdash; se necesita una cuenta de pago de Anthropic Claude</li>
+    <li><strong>Autenticación compatible</strong> &mdash; Usa un plan de pago compatible, una cuenta de organización, Console o un proveedor de nube compatible. <a href="https://code.claude.com/docs/en/setup#authenticate" target="_blank" rel="noopener noreferrer">Claude Code authentication</a></li>
     <li><strong>Una app de terminal</strong> &mdash; macOS Terminal, Windows PowerShell, Linux Bash, etc.</li>
   </ul>
 
@@ -217,7 +217,7 @@
 <pre><code>claude</code></pre>
 <button type="button" class="copy-btn">Copiar</button>
 </div>
-        <p>Se abre el navegador y te lleva a la página de inicio de sesión de Anthropic. Inicia sesión con tu cuenta de suscripción Claude Pro o Max. Tras completar la autenticación, podrás usar Claude Code desde la terminal.</p>
+        <p>Inicia sesión en el navegador o utiliza otro método de autenticación compatible.</p>
       </div>
     </div>
   </div>
@@ -248,7 +248,7 @@
   </div>
 
   <div class="warn">
-    Sin una suscripción Claude Pro o Max no podrás usar la CLI. Las cuentas gratuitas de Claude solo funcionan en la interfaz web de Claude.ai. Puedes suscribirte en <a href="https://claude.ai" target="_blank">claude.ai</a>.
+    El chat de escritorio Free y el acceso a Claude Code tienen requisitos distintos. Consulta los planes y métodos de autenticación oficiales. <a href="https://code.claude.com/docs/en/setup#authenticate" target="_blank" rel="noopener noreferrer">Claude Code authentication</a>
   </div>
 
   <!-- ============================================================
@@ -287,7 +287,7 @@
     <div class="prompt-text">Crea el archivo hello.py y escribe código Python que imprima "Hello, World!"</div>
   </div>
 
-  <p>Claude Code puede crear y modificar archivos directamente. Antes de hacerlo, siempre explica qué cambios va a realizar y solicita tu aprobación.</p>
+  <p>La solicitud de aprobación depende del modo de permisos y la configuración. Un modo de aprobación automática puede permitir ediciones sin aviso.</p>
 
   <h3>Salir</h3>
   <p>Hay dos formas de salir de Claude Code:</p>
@@ -528,7 +528,7 @@ Ctrl + C</code></pre>
     <div class="step">
       <div class="step-content">
         <div class="step-label">Paso 4: Despacho de agentes</div>
-        <p>En los proyectos que tienen un AGENTS.md, Claude Code reconoce los agentes y delega las tareas especializadas al agente adecuado (despacho):</p>
+        <p>En este workspace, CLAUDE.md carga instrucciones que remiten a AGENTS.md y a las definiciones de agentes. Otros proyectos pueden configurarse de otra manera.</p>
         <div class="prompt-box">
           <div class="prompt-text">Genera el design_spec.md de este proyecto</div>
         </div>
@@ -538,13 +538,13 @@ Ctrl + C</code></pre>
   </div>
 
   <div class="note">
-    En modo proyecto, Claude Code lee el <strong>AGENTS.md</strong> y reconoce los agentes. El trabajo se distribuye automáticamente según las reglas de agentes, permisos y flujos de trabajo definidos en el AGENTS.md. Esta es una de las mayores razones para usar el Claude Code CLI.
+    La asignación de agentes sigue el PM gateway, la configuración y los permisos de este workspace. No es automática en todos los proyectos.
   </div>
 
   <h3>Ventajas del modo proyecto</h3>
   <ul>
     <li><strong>Comprensión del contexto de archivos</strong> &mdash; analiza automáticamente la estructura de archivos, dependencias y configuraciones del proyecto</li>
-    <li><strong>Flujos de trabajo de agentes</strong> &mdash; Claude aprovecha automáticamente el sistema multiagente definido en AGENTS.md</li>
+    <li><strong>Flujos de agentes</strong> &mdash; Consulta el PM gateway configurado y las definiciones de agentes.</li>
     <li><strong>Integración con scripts</strong> &mdash; puedes incluir Claude Code en pipelines de CI/CD y scripts de automatización</li>
     <li><strong>Backends de terceros</strong> &mdash; cambia a DeepSeek, GLM u otros backends de IA para reducir costos (ver <a href="C_Low_Cost_Backends_es.html">Apéndice C</a>)</li>
   </ul>
@@ -680,7 +680,7 @@ claude</code></pre>
     <div class="step">
       <div class="step-content">
         <div class="step-label">Consejo 4: Mantén el AGENTS.md actualizado</div>
-        <p>El archivo <strong>AGENTS.md</strong> del proyecto es el "manual de instrucciones" de Claude Code. En él se definen los agentes, sus permisos y los flujos de trabajo. Si el AGENTS.md está desactualizado, Claude puede invocar a los agentes equivocados:</p>
+        <p>Mantén actualizados CLAUDE.md, el AGENTS.md al que remite y las definiciones de agentes.</p>
         <div class="code-block">
 <pre><code># Verificar el AGENTS.md
 claude

@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="Ch 12 · Understanding Workflows &amp; Automation - Introduction to Claude Code and Multi-Agent Harness">
+  <meta name="description" content="Ch 14 · Understanding Workflows &amp; Automation - Introduction to Claude Code and Multi-Agent Harness">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
-  <title>Ch 12 · Understanding Workflows &amp; Automation</title>
+  <title>Ch 14 · Understanding Workflows &amp; Automation</title>
   <link rel="stylesheet" href="../assets/css/handbook-variables.css">
   <link rel="stylesheet" href="../assets/css/handbook-components.css">
   <script src="../assets/sidebar-toggle.js"></script>
@@ -14,7 +14,7 @@
 <div class="layout">
 <nav>
   <a href="../index_en.html" class="nav-home">&larr; Handbook Home</a>
-  <div class="nav-title">Ch 12 &middot; Understanding Workflows &amp; Automation</div>
+  <div class="nav-title">Ch 14 &middot; Understanding Workflows &amp; Automation</div>
   <a href="#what-is-automation">What Is Automation</a>
   <a href="#sync-command">Understanding the /sync Command</a>
   <a href="#git-github">Git &amp; GitHub PR</a>
@@ -23,8 +23,8 @@
   <a href="#dev-sync">How dev-sync.ts Works</a>
   <a href="#practice">Practice: Walk Through a Workflow</a>
   <div class="nav-section">Other Chapters</div>
-  <a href="../ch13/13_Building_Agent_Team_en.html">Ch 11 &middot; Building Your Own Agent Team</a>
-  <a href="../ch15/15_Next_Steps_en.html">Ch 13 &middot; Next Steps</a>
+  <a href="../ch13/13_Building_Agent_Team_en.html">Ch 13 &middot; Building Your Own Agent Team</a>
+  <a href="../ch15/15_Next_Steps_en.html">Ch 15 &middot; Next Steps</a>
 </nav>
 <main>
  <article class="reading">
@@ -187,10 +187,10 @@
         <strong>Audit</strong> &mdash; The <code>scripts/audit.ts</code> script runs a comprehensive check on the workspace. It validates file structure, naming conventions, frontmatter completeness, cross-references, and contract compliance. Any errors are reported and must be fixed before proceeding.
       </li>
       <li>
-        <strong>Publish (L0&rarr;L1)</strong> &mdash; If changes were made at the L0 workspace root level, those changes are published downward to the L1 common template. This ensures all variants inherit the latest standards.
+        <strong>Publish</strong> &mdash; Publish applicable L0 assets to L1. L1-to-L2 synchronization is explicitly requested and scoped.
       </li>
       <li>
-        <strong>Commit</strong> &mdash; All changes are committed to git with a conventional commit message. The message includes a type prefix (feat, fix, docs, etc.), a scope, and a description of what changed.
+        <strong>Scoped commit</strong> &mdash; Stage only the intended files; sync commits that scope without including other sessions’ changes.
       </li>
       <li>
         <strong>Push + PR</strong> &mdash; The commit is pushed to the remote repository, and a Pull Request is automatically created (or an existing one is updated) for review.
@@ -310,9 +310,7 @@
     <li>After any change to <code>common-contract.json</code> or template files</li>
   </ul>
 
-  <div class="note">
-    <strong>You do not need to run /sync for every tiny change.</strong> For documentation-only changes (body text updates, memory log entries) that do not affect lifecycle-tracked artifacts, you can simply commit and push manually. The /sync pipeline is designed for changes that affect the project's structural integrity.
-  </div>
+  <div class="note">Documentation-only changes still follow repository branch, validation, and PR procedures. The automation engineer uses sync to commit only the intended files without including other work.</div>
 
   <h3 id="worktree-convention">Per-session worktree convention (2026-11)</h3>
 
@@ -352,7 +350,9 @@
 
   <p>Here are the essential Git commands you will encounter in the AI harness workflow.</p>
 
-  <div class="code-block">
+  <div class="note">The commands below illustrate general Git concepts. In this workspace, do not commit or push directly; the automation engineer follows the sync procedure.</div>
+
+<div class="code-block">
 <div class="code-title">Essential Git Commands</div>
 <pre><code># Check what files have changed
 git status
@@ -754,152 +754,24 @@ jobs:
   <!-- SECTION 6: How dev-sync.ts Works                              -->
   <!-- ============================================================ -->
   <h2 id="dev-sync">How dev-sync.ts Works</h2>
+  <p>dev-sync.ts runs audit, lifecycle, and publishing steps. L0-to-L1 publishing and L1-to-L2 synchronization follow separate policies; changes do not automatically propagate to every L2 or L3. Refresh L3 projects explicitly. <a href="https://github.com/5throck/ai-workspace-standards/blob/main/skills/sync/SKILL.md" target="_blank" rel="noopener noreferrer">sync</a></p>
 
-  <p>The <code>scripts/dev-sync.ts</code> script is the TypeScript implementation that powers the sync pipeline. It is the engine behind the <code>/sync</code> command. Let us look at what it does internally.</p>
+  <h3>Pipeline steps</h3>
+  <p>Inspect the change scope, run audits and the design gate, then update required lifecycle records and publish L0 to L1 as applicable. L1 to L2 synchronization occurs only when explicitly requested. Do not edit delivered common scripts directly in a project; use the designated extension hook.</p>
 
-  <h3>Purpose</h3>
-
-  <p><code>dev-sync.ts</code> synchronizes changes across the 3-level inheritance hierarchy. When you modify files at the L0 workspace root or the L1 common template, <code>dev-sync.ts</code> ensures those changes propagate correctly to all downstream variant projects (L2). This is critical because the L2 variants inherit their base structure from L0 and L1 &mdash; without sync, changes at the top would never reach the variants that depend on them.</p>
-
-  <h3>The 4-Step Process</h3>
-
-  <div class="step-list">
-    <ol>
-      <li>
-        <strong>Detect changes</strong> &mdash; The script compares the current state of L0 and L1 files against the last known state. It identifies which files were added, modified, or deleted since the last sync.
-      </li>
-      <li>
-        <strong>Validate contracts</strong> &mdash; Before propagating anything, the script checks that the changes comply with the common contracts. If a change would break a contract (for example, renaming a file that other projects depend on), the script reports the violation and halts.
-      </li>
-      <li>
-        <strong>Publish changes</strong> &mdash; Validated changes are copied from L0 to L1 (or from L1 to L2 variants). The script preserves variant-specific customizations while applying shared updates.
-      </li>
-      <li>
-        <strong>Verify integrity</strong> &mdash; After publishing, the script runs a final verification to ensure every downstream project is in a valid state. This includes checking that all inherited files are present and that no conflicts exist.
-      </li>
-    </ol>
-  </div>
-
-  <div class="note">
-    <strong>Think of it like headquarters sending updates to branch offices.</strong> When the corporate headquarters (L0) updates its employee handbook, it does not expect every branch office (L1, L2) to manually copy the new handbook. Instead, the update is published through a distribution system (dev-sync.ts) that sends the changes to every branch automatically. Each branch receives the updates while keeping its own local customizations intact.
-  </div>
-
-  <div class="tip-box">
-    <strong>Always commit your work before running dev-sync.ts.</strong> The sync script operates on the committed state of the repository. If you have uncommitted changes, the script may produce unexpected results or fail to detect the correct diff. Run <code>git status</code> first to confirm your working directory is clean, or commit all pending changes before starting the sync.
-  </div>
-
-  <h3>Running dev-sync.ts Manually</h3>
-
-  <p>While <code>/sync</code> runs the full pipeline automatically, you can also run <code>dev-sync.ts</code> directly when you need more control.</p>
-
-  <div class="code-block">
-<div class="code-title">Running dev-sync.ts</div>
-<pre><code># Run the sync script directly
-bun scripts/dev-sync.ts
-
-# The script will:
-# 1. Detect changes at L0 and L1
-# 2. Validate against common contracts
-# 3. Publish changes to downstream variants
-# 4. Verify integrity of all projects
-
-# Check for help and available options
-bun scripts/dev-sync.ts --help</code></pre>
-<button type="button" class="copy-btn">Copy</button>
-</div>
-
-  <div class="warn">
-    <strong>Warning:</strong> The <code>dev-sync.ts</code> script is a core synchronization tool &mdash; it must remain standardized and identical across all templates and variants. Direct modification of this core script in L3 projects is strictly forbidden. If a variant needs custom verification checks, it should implement them in a separate pluggable hook script at <code>scripts/audit-variant.ts</code> instead.
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- SECTION 7: Practice: Walk Through a Workflow                   -->
-  <!-- ============================================================ -->
   <h2 id="practice">Practice: Walk Through a Workflow</h2>
-
-  <p>Now let us put everything together by walking through a realistic workflow from start to finish. The goal: make a file change, commit it, and run <code>/sync</code> to complete the full automation pipeline.</p>
-
-  <div class="warn">
-    <strong>Before you start:</strong> Always check which branch you are on with <code>git branch</code>. Make sure you are on a feature branch (not directly on <code>main</code>) before making changes. Working directly on <code>main</code> bypasses the PR review process, which can introduce instability.
-  </div>
-
-  <div class="step-list">
-    <ol>
-      <li>
-        <strong>Create a feature branch.</strong> Start by creating a new branch for your work. This isolates your changes from the main branch and allows for review before merging.
-<div class="code-block">
-<pre><code>git checkout -b pr/20260926-120000-update-agent-tier</code></pre>
+  <p>On a work branch, edit files and review the scope with git status and git diff. Stage only intended files, then have the automation engineer run sync for checks, a scoped commit, push, and PR. A separate commit before sync is not required. Merge according to repository policy and authorization.</p>
+  <h3>Practice steps</h3>
+  <p>Create a work branch → edit the target → review the diff → stage intended files → have the automation engineer run sync → inspect the PR and CI.</p>
+  <div class="code-block">
+<pre><code>git status
+git diff
+git add agents/my-agent.md
+/sync "feat(agent): update configuration"</code></pre>
 <button type="button" class="copy-btn">Copy</button>
 </div>
-      </li>
-      <li>
-        <strong>Make your changes.</strong> Edit the files you need to modify. For example, you might update an agent's tier in its markdown file, add a new skill, or fix a documentation error. Use the Version Agent to snapshot files before editing.
-      </li>
-      <li>
-        <strong>Review your changes.</strong> Before committing, review what you changed to make sure everything looks correct.
-<div class="code-block">
-<pre><code>git status          # See which files changed
-git diff            # See the actual differences</code></pre>
-<button type="button" class="copy-btn">Copy</button>
-</div>
-      </li>
-      <li>
-        <strong>Commit your changes.</strong> Stage and commit with a clear conventional commit message.
-<div class="code-block">
-<pre><code>git add agents/my-agent.md
-git commit -m "feat(agent): update tier from low to medium"</code></pre>
-<button type="button" class="copy-btn">Copy</button>
-</div>
-      </li>
-      <li>
-        <strong>Run /sync.</strong> Execute the sync command with a descriptive message. The pipeline will run the audit, update lifecycle records, push the commit, and create a PR.
-<div class="code-block">
-<pre><code>/sync "feat(agent): update tier from low to medium"</code></pre>
-<button type="button" class="copy-btn">Copy</button>
-</div>
-      </li>
-      <li>
-        <strong>Review and merge the PR.</strong> Once the PR is created, review it on GitHub. If automated checks pass and the changes look correct, merge the PR into the main branch.
-      </li>
-    </ol>
-  </div>
 
-  <h3>What Happens Behind the Scenes</h3>
-
-  <p>When you follow this workflow, here is what the system does at each step:</p>
-
-  <div class="flow-box">
-    <div class="flow-step">
-      <strong>You:</strong> Create branch &rarr; Edit files &rarr; Review &rarr; Commit &rarr; /sync
-    </div>
-    <div class="flow-step">
-      <strong>System (Step 1 &mdash; Lifecycle):</strong> Detects that an agent file changed &rarr; Updates the agent lifecycle record in <code>docs/lifecycle/agents/</code>
-    </div>
-    <div class="flow-step">
-      <strong>System (Step 2 &mdash; Audit):</strong> Runs <code>audit.ts</code> &rarr; Validates file structure, frontmatter, naming conventions &rarr; All checks pass
-    </div>
-    <div class="flow-step">
-      <strong>System (Step 3 &mdash; Publish):</strong> Checks if the change affects L0 shared files &rarr; If so, propagates to L1 template
-    </div>
-    <div class="flow-step">
-      <strong>System (Step 4 &mdash; Commit):</strong> Your commit is already recorded &rarr; Lifecycle files are committed with the sync message
-    </div>
-    <div class="flow-step">
-      <strong>System (Step 5 &mdash; Push + PR):</strong> Pushes to GitHub &rarr; Creates a PR titled "feat(agent): update tier from low to medium" &rarr; CI runs automatically on the PR
-    </div>
-    <div class="flow-step">
-      <strong>Result:</strong> Your change is reviewed, tested, and ready to merge &mdash; all from a single <code>/sync</code> command
-    </div>
-  </div>
-
-  <div class="tip-box">
-    <strong>Practice makes perfect.</strong> Try this workflow with a small, low-risk change first &mdash; like updating a typo in documentation. Once you are comfortable with the full cycle (branch, edit, commit, /sync, review PR), you can tackle larger changes like adding new agents or creating new skills with confidence. The automation handles the routine steps; you focus on the creative work.
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- CHAPTER NAVIGATION                                            -->
-  <!-- ============================================================ -->
-  <h2 id="standards-operations">Operating standards: thin instructions, clear ownership, PR-based change</h2><p>AGENTS.md is a thin dispatcher, not a duplicate of every rule. Keep only essential boundaries and pointers; keep detailed governance in its single-source documents. Separate skill ownership across L0 standards, L1 templates, and L2 projects, and treat L3 runtime snapshots as deployment outputs that do not synchronize automatically.</p><p>Create branches as <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code>. Changes produced by <code>/sync</code> still require PR review, CI verification, and merge.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → pointers → L0/L1/L2 ownership → L3 snapshot → PR"><title>AGENTS.md → pointers → L0/L1/L2 ownership → L3 snapshot → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → pointers → L0/L1/L2 ownership → L3 snapshot → PR</text></svg></div><div class="keypoints"><div class="kp-title">Checklist</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
+  <h2 id="standards-operations">Operating standards: thin instructions, clear ownership, PR-based change</h2><p>AGENTS.md is a thin dispatcher, not a duplicate of every rule. Keep only essential boundaries and pointers; keep detailed governance in its single-source documents. Separate skill ownership across L0 standards, L1 templates, and L2 variants, and treat L3 project delivery snapshots as deployment outputs that do not synchronize automatically.</p><p>Create branches as <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code>. Changes produced by <code>/sync</code> still require PR review, CI verification, and merge.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → pointers → L0/L1/L2 ownership → L3 project snapshot → PR"><title>AGENTS.md → pointers → L0/L1/L2 ownership → L3 project snapshot → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → pointers → L0/L1/L2 ownership → L3 project snapshot → PR</text></svg></div><div class="keypoints"><div class="kp-title">Checklist</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 project snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
   <div class="chapter-nav">
     <a href="../ch13/13_Building_Agent_Team_en.html" class="prev">
       <div class="dir">&larr; Previous Chapter</div>

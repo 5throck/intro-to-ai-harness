@@ -641,7 +641,7 @@
         <strong>Eliminación de agentes</strong> &mdash; antes de borrar los archivos de los agentes de la lista <code>agentsToDelete</code>, transfiere sus skills al nuevo propietario.
       </li>
       <li>
-        <strong>Registro en AGENTS.md</strong> &mdash; da de alta los agentes creados en la tabla Agent Roster y en la tabla Subagent Roster de AGENTS.md.
+        El generador intenta añadir filas a AGENTS.md, pero no garantiza el registro correcto en ambos rosters. Tras ejecutarlo, revisa y corrige los rosters y metadatos en sus documentos responsables.
       </li>
       <li>
         <strong>Instalación de skills</strong> &mdash; crea el directorio de skills y los archivos SKILL.md de la lista <code>skillsToCreate</code>, y los registra en VERSION_MANIFEST.md.
@@ -656,7 +656,8 @@
   </div>
 
     
-    <div class="code-block">
+    <div class="warn">Advertencia: agentsToDelete elimina archivos reales. Revisa la lista antes de ejecutar. Sin una solicitud explícita del usuario de eliminación definitiva, la opción predeterminada es deprecated, no borrar.</div>
+  <div class="code-block">
 <pre><code># Comando de ejecución de la capa de script
 bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code></pre>
 <button type="button" class="copy-btn">Copiar</button>
@@ -664,24 +665,8 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
 
   <h3 id="how-script-works">Cómo funciona el script</h3>
 
-  <p>Al ejecutar el script con el comando anterior, este lee el JSON de propuesta y aplica los cambios siguiendo un <strong>orden seguro predeterminado</strong>, registrando un log de checkpoint en cada paso:</p>
+  <p>El script valida el JSON de la propuesta aprobada y aplica cambios a agentes, skills y fases. Consulta el script actual para el orden de ejecución y los elementos que se eliminarán; revisa la propuesta y la autorización antes de ejecutarlo. Después comprueba rosters, metadatos y resultados de validación.</p>
 
-  <div class="step-list">
-    <ol>
-      <li><strong>Validación en dry-run</strong> &mdash; analiza el JSON sin hacer cambios y comprueba todos los campos obligatorios.</li>
-      <li><strong>Eliminación de agentes</strong> &mdash; elimina los archivos de agentes marcados para borrado (tras completar las transferencias de skills).</li>
-      <li><strong>Conversión de agentes</strong> &mdash; renombra los agentes existentes y cambia su propósito.</li>
-      <li><strong>Creación de agentes</strong> &mdash; genera nuevos archivos <code>agents/&lt;name&gt;.md</code> a partir de plantillas.</li>
-      <li><strong>Creación de skills</strong> &mdash; genera nuevos archivos stub <code>skills/&lt;name&gt;/SKILL.md</code>.</li>
-      <li><strong>Modificación de skills</strong> &mdash; aplica los cambios indicados a los archivos de skills existentes.</li>
-      <li><strong>Reasignación de skills</strong> &mdash; actualiza el campo <code>owner</code> del frontmatter de cada skill.</li>
-      <li><strong>Registro en AGENTS.md</strong> &mdash; añade los nuevos agentes a la tabla Agent Roster y a la tabla Subagent Roster.</li>
-      <li><strong>Actualización de las tablas de fases</strong> &mdash; ajusta los disparadores de despacho y los mapeos de puertas de fase.</li>
-      <li><strong>Registro del historial de cambios</strong> &mdash; escribe el resumen en <code>memory/YYYY-MM-DD.md</code>.</li>
-    </ol>
-  </div>
-
-  <!-- SVG en línea: diagrama de flujo de la capa de IA a la capa de script -->
   <div class="diagram-frame" style="max-width:700px;margin:24px auto;">
     <svg width="100%" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de flujo de la capa de IA a la capa de script">
       <defs>

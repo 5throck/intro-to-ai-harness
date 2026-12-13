@@ -187,10 +187,10 @@
         <strong>Auditoría (Audit)</strong> — El script <code>scripts/audit.ts</code> ejecuta una verificación exhaustiva del workspace. Valida la estructura de archivos, las convenciones de nomenclatura, la integridad del frontmatter, las referencias cruzadas y el cumplimiento contractual. Cualquier error se informa y debe corregirse antes de continuar.
       </li>
       <li>
-        <strong>Publicar (L0&rarr;L1)</strong> — Si se realizaron cambios en la raíz del workspace L0, esos cambios se publican hacia abajo en la plantilla común L1. Esto asegura que todas las variantes hereden los últimos estándares.
+        <strong>Publicar</strong> &mdash; Publica los activos L0 aplicables en L1. La sincronización de L1 a L2 se solicita y delimita explícitamente.
       </li>
       <li>
-        <strong>Commit</strong> — Todos los cambios se confirman en git con un mensaje de commit convencional. El mensaje incluye un prefijo de tipo (feat, fix, docs, etc.), un alcance y una descripción de lo que cambió.
+        <strong>Commit delimitado</strong> &mdash; Prepara solo los archivos previstos; sync confirma ese alcance sin incluir cambios de otras sesiones.
       </li>
       <li>
         <strong>Push + PR</strong> — El commit se envía al repositorio remoto y se crea automáticamente un Pull Request (o se actualiza uno existente) para revisión.
@@ -310,9 +310,7 @@
     <li>Después de cualquier cambio en <code>common-contract.json</code> o en archivos de plantilla</li>
   </ul>
 
-  <div class="note">
-    <strong>No necesitas ejecutar /sync por cada pequeño cambio.</strong> Para los cambios solo de documentación (actualizaciones del cuerpo del texto, entradas de registro de memoria) que no afectan a los artefactos rastreados por el ciclo de vida, simplemente puedes hacer commit y push manualmente. La tubería /sync está diseñada para cambios que afectan la integridad estructural del proyecto.
-  </div>
+  <div class="note">Los cambios solo de documentación también siguen los procedimientos de rama, validación y PR. El automation-engineer usa sync para confirmar solo los archivos previstos, sin incluir otros trabajos.</div>
 
   <h3 id="worktree-convention">Convención de worktree por sesión (2026-11)</h3>
 
@@ -352,7 +350,9 @@
 
   <p>Aquí están los comandos esenciales de Git que encontrarás en el flujo de trabajo del harness de IA.</p>
 
-  <div class="code-block">
+  <div class="note">Los siguientes comandos ilustran conceptos generales de Git. En este workspace no hagas commit ni push directamente; el automation-engineer sigue el procedimiento sync.</div>
+
+<div class="code-block">
 <div class="code-title">Essential Git Commands</div>
 <pre><code># Check what files have changed
 git status
@@ -754,152 +754,24 @@ jobs:
   <!-- SECTION 6: How dev-sync.ts Works                              -->
   <!-- ============================================================ -->
   <h2 id="dev-sync">Cómo funciona dev-sync.ts</h2>
+  <p>dev-sync.ts ejecuta auditoría, ciclo de vida y publicación. La publicación de L0 a L1 y la sincronización de L1 a L2 siguen políticas distintas; los cambios no se propagan automáticamente a todos los L2 o L3. Actualiza los proyectos L3 de forma explícita. <a href="https://github.com/5throck/ai-workspace-standards/blob/main/skills/sync/SKILL.md" target="_blank" rel="noopener noreferrer">sync</a></p>
 
-  <p>El script <code>scripts/dev-sync.ts</code> es la implementación en TypeScript que impulsa la tubería sync. Es el motor detrás del comando <code>/sync</code>.</p>
+  <h3>Pasos del proceso</h3>
+  <p>Revisa el alcance, ejecuta las auditorías y la puerta de diseño y, cuando corresponda, actualiza los registros de ciclo de vida y publica de L0 a L1. La sincronización de L1 a L2 requiere una solicitud explícita. No edites directamente scripts comunes entregados en un proyecto: usa el punto de extensión indicado.</p>
 
-  <h3>Propósito</h3>
-
-  <p><code>dev-sync.ts</code> sincroniza los cambios a través de la jerarquía de herencia de 3 niveles. Cuando modificas archivos en la raíz del workspace L0 o en la plantilla común L1, <code>dev-sync.ts</code> asegura que esos cambios se propaguen correctamente a todos los proyectos variante descendientes (L2). Esto es crítico porque las variantes L2 heredan su estructura base de L0 y L1.</p>
-
-  <h3>El proceso de 4 pasos</h3>
-
-  <div class="step-list">
-    <ol>
-      <li>
-        <strong>Detectar cambios</strong> — El script compara el estado actual de los archivos L0 y L1 con el último estado conocido. Identifica qué archivos se agregaron, modificaron o eliminaron desde la última sincronización.
-      </li>
-      <li>
-        <strong>Validar contratos</strong> — Antes de propagar cualquier cosa, el script comprueba que los cambios cumplan con los contratos comunes.
-      </li>
-      <li>
-        <strong>Publicar cambios</strong> — Los cambios validados se copian de L0 a L1 (o de L1 a las variantes L2). El script preserva las personalizaciones específicas de la variante mientras aplica las actualizaciones compartidas.
-      </li>
-      <li>
-        <strong>Verificar integridad</strong> — Después de publicar, el script ejecuta una verificación final para asegurar que cada proyecto descendiente esté en un estado válido.
-      </li>
-    </ol>
-  </div>
-
-  <div class="note">
-    <strong>Piénsalo como la oficina central enviando actualizaciones a las oficinas sucursales.</strong> Cuando la sede corporativa (L0) actualiza su manual del empleado, la actualización se publica a través de un sistema de distribución (dev-sync.ts) que envía los cambios a cada sucursal automáticamente.
-  </div>
-
-  <div class="tip-box">
-    <strong>Siempre haz commit de tu trabajo antes de ejecutar dev-sync.ts.</strong> El script sync opera sobre el estado confirmado del repositorio. Si tienes cambios sin confirmar, el script puede producir resultados inesperados.
-  </div>
-
-  <h3>Ejecución manual de dev-sync.ts</h3>
-
-  <p>Si bien <code>/sync</code> ejecuta la tubería completa automáticamente, también puedes ejecutar <code>dev-sync.ts</code> directamente cuando necesitas más control.</p>
-
+  <h2 id="practice">Práctica: recorrido del flujo</h2>
+  <p>Edita en una rama de trabajo y revisa el alcance con git status y git diff. Añade solo los archivos previstos al área de preparación y pide al automation-engineer que ejecute sync para las comprobaciones, el commit delimitado, el push y la PR. No hace falta crear un commit antes de sync. La fusión sigue la política y autorización del repositorio.</p>
+  <h3>Pasos de la práctica</h3>
+  <p>Crea una rama → edita el archivo → revisa el diff → prepara los archivos previstos → el automation-engineer ejecuta sync → revisa la PR y CI.</p>
   <div class="code-block">
-<div class="code-title">Running dev-sync.ts</div>
-<pre><code># Run the sync script directly
-bun scripts/dev-sync.ts
-
-# The script will:
-# 1. Detect changes at L0 and L1
-# 2. Validate against common contracts
-# 3. Publish changes to downstream variants
-# 4. Verify integrity of all projects
-
-# Check for help and available options
-bun scripts/dev-sync.ts --help</code></pre>
+<pre><code>git status
+git diff
+git add agents/my-agent.md
+/sync "feat(agent): update configuration"</code></pre>
 <button type="button" class="copy-btn">Copiar</button>
 </div>
 
-  <div class="warn">
-    <strong>Advertencia:</strong> El script <code>dev-sync.ts</code> es una herramienta de sincronización central — debe permanecer estandarizado e idéntico en todas las plantillas y variantes. La modificación directa de este script central en proyectos L3 está estrictamente prohibida.
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- SECTION 7: Practice: Walk Through a Workflow                   -->
-  <!-- ============================================================ -->
-  <h2 id="practice">Práctica: Recorrido por un flujo de trabajo</h2>
-
-  <p>Ahora pongamos todo junto recorriendo un flujo de trabajo realista de principio a fin. El objetivo: hacer un cambio en un archivo, hacerlo commit y ejecutar <code>/sync</code> para completar la tubería de automatización completa.</p>
-
-  <div class="warn">
-    <strong>Antes de comenzar:</strong> Siempre comprueba en qué rama estás con <code>git branch</code>. Asegúrate de estar en una rama de característica (no directamente en <code>main</code>) antes de hacer cambios.
-  </div>
-
-  <div class="step-list">
-    <ol>
-      <li>
-        <strong>Crea una rama de característica.</strong> Comienza creando una nueva rama para tu trabajo. Esto aísla tus cambios de la rama principal y permite la revisión antes de fusionar.
-<div class="code-block">
-<pre><code>git checkout -b pr/20260926-120000-update-agent-tier</code></pre>
-<button type="button" class="copy-btn">Copiar</button>
-</div>
-      </li>
-      <li> 
-         <strong>Haz tus cambios.</strong> Edita los archivos que necesitas modificar. Por ejemplo, puedes actualizar el tier de un agent en su archivo markdown, añadir una nueva skill o corregir un error de documentación. Usa el Version Agent para tomar instantáneas de los archivos antes de editarlos. 
-       </li>
-      <li>
-        <strong>Revisa tus cambios.</strong> Before committing, review what you changed to make sure everything looks correct.
-<div class="code-block">
-<pre><code>git status          # See which files changed
-git diff            # See the actual differences</code></pre>
-<button type="button" class="copy-btn">Copiar</button>
-</div>
-      </li>
-      <li>
-        <strong>Haz commit de tus cambios.</strong> Etiqueta y haz commit con un mensaje de commit convencional claro.
-<div class="code-block">
-<pre><code>git add agents/my-agent.md
-git commit -m "feat(agent): update tier from low to medium"</code></pre>
-<button type="button" class="copy-btn">Copiar</button>
-</div>
-      </li>
-      <li>
-        <strong>Ejecuta /sync.</strong> Ejecuta el comando sync con un mensaje descriptivo. La tubería ejecutará la auditoría, actualizará los registros del ciclo de vida, enviará el commit y creará un PR.
-<div class="code-block">
-<pre><code>/sync "feat(agent): update tier from low to medium"</code></pre>
-<button type="button" class="copy-btn">Copiar</button>
-</div>
-      </li>
-      <li> 
-         <strong>Revisa y fusiona el PR.</strong> Una vez creado el PR, revísalo en GitHub. Si las comprobaciones automatizadas pasan y los cambios se ven correctos, fusiona el PR en la rama main. 
-       </li>
-    </ol>
-  </div>
-
-  <h3>Qué sucede detrás de escena</h3>
-
-  <p>Cuando sigues este flujo de trabajo, esto es lo que el sistema hace en cada paso:</p>
-
-  <div class="flow-box">
-    <div class="flow-step">
-      <strong>You:</strong> Create branch &rarr; Edit files &rarr; Review &rarr; Commit &rarr; /sync
-    </div>
-    <div class="flow-step"> 
-       <strong>System (Step 1 &mdash; Lifecycle):</strong> Detecta que cambió un archivo de agent &rarr; Actualiza el registro del ciclo de vida del agent en <code>docs/lifecycle/agents/</code> 
-</div>
-    <div class="flow-step">
-      <strong>System (Step 2 &mdash; Audit):</strong> Runs <code>audit.ts</code> &rarr; Validates file structure, frontmatter, naming conventions &rarr; All checks pass
-    </div>
-    <div class="flow-step"> 
-       <strong>System (Step 3 &mdash; Publish):</strong> Comprueba si el cambio afecta a los archivos compartidos de L0 &rarr; Si es así, propaga a la plantilla L1 
-</div>
-    <div class="flow-step"> 
-       <strong>System (Step 4 &mdash; Commit):</strong> Tu commit ya está registrado &rarr; Los archivos del ciclo de vida se confirman con el mensaje de sync 
-</div>
-    <div class="flow-step"> 
-       <strong>System (Step 5 &mdash; Push + PR):</strong> Sube los cambios a GitHub &rarr; Crea un PR titulado "feat(agent): update tier from low to medium" &rarr; CI se ejecuta automáticamente en el PR 
-</div>
-    <div class="flow-step"> 
-       <strong>Result:</strong> Tu cambio queda revisado, probado y listo para fusionar &mdash; todo con un solo comando <code>/sync</code> 
-</div>
-  </div>
-
-  <div class="tip-box"> 
-     <strong>Practice makes perfect.</strong> Prueba este flujo de trabajo primero con un cambio pequeño y de bajo riesgo &mdash; como corregir una errata en la documentación. Una vez que te sientas cómodo con el ciclo completo (branch, editar, commit, /sync, revisar PR), podrás abordar con confianza cambios mayores como añadir nuevos agents o crear nuevas skills. La automatización maneja los pasos rutinarios; tú te concentras en el trabajo creativo. 
-</div>
-
-  <!-- ============================================================ -->
-  <!-- CHAPTER NAVIGATION                                            -->
-  <!-- ============================================================ -->
-  <h2 id="standards-operations">Estándares operativos: instrucciones ligeras, propiedad clara y cambios mediante PR</h2><p>AGENTS.md es un despachador ligero, no una copia de todas las reglas. Conserva solo límites esenciales y enlaces; mantén la gobernanza detallada en documentos de fuente única. Distingue la propiedad de skills entre estándares L0, plantillas L1 y proyectos L2, y trata las instantáneas de ejecución L3 como resultados de despliegue que no se sincronizan automáticamente.</p><p>Crea ramas con <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code>. Los cambios generados por <code>/sync</code> también requieren revisión por PR, verificación de CI y fusión.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea L3 → PR"><title>AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea L3 → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea L3 → PR</text></svg></div><div class="keypoints"><div class="kp-title">Checklist</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
+  <h2 id="standards-operations">Estándares operativos: instrucciones ligeras, propiedad clara y cambios mediante PR</h2><p>AGENTS.md es un despachador ligero, no una copia de todas las reglas. Conserva solo límites esenciales y enlaces; mantén la gobernanza detallada en documentos de fuente única. Distingue la propiedad de skills entre estándares L0, plantillas L1 y variantes L2, y trata las instantáneas de entrega de proyectos L3 como resultados de despliegue que no se sincronizan automáticamente.</p><p>Crea ramas con <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code>. Los cambios generados por <code>/sync</code> también requieren revisión por PR, verificación de CI y fusión.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea del proyecto L3 → PR"><title>AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea del proyecto L3 → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea del proyecto L3 → PR</text></svg></div><div class="keypoints"><div class="kp-title">Checklist</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
   <div class="chapter-nav">
     <a href="../ch13/13_Building_Agent_Team_es.html" class="prev">
       <div class="dir">&larr; Capítulo anterior</div>

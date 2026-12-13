@@ -5,7 +5,7 @@
   <meta name="description" content="Introduction to Claude Code and Multi-Agent Harness - Ch 11: Building Your Own Agent Team">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
-  <title>Ch 11 &middot; Building Your Own Agent Team</title>
+  <title>Ch 13 &middot; Building Your Own Agent Team</title>
   <link rel="stylesheet" href="../assets/css/handbook-variables.css">
   <link rel="stylesheet" href="../assets/css/handbook-components.css">
   <script src="../assets/sidebar-toggle.js"></script>
@@ -14,7 +14,7 @@
 <div class="layout">
 <nav>
   <a href="../index_en.html" class="nav-home">&larr; Handbook Home</a>
-  <div class="nav-title">Ch 11 &middot; Building Your Own Agent Team</div>
+  <div class="nav-title">Ch 13 &middot; Building Your Own Agent Team</div>
   <a href="#team-why">Why Build an Agent Team?</a>
   <a href="#team-builder-intro">team-builder Skill</a>
   <a href="#five-steps">AI Layer 5-Step</a>
@@ -23,8 +23,8 @@
   <a href="#patterns">Existing Patterns</a>
   <a href="#practice">Hands-On Practice</a>
   <div class="nav-section">Other Chapters</div>
-  <a href="../ch12/12_Creating_Skills_en.html">Ch 10 &middot; Creating &amp; Modifying Skills</a>
-  <a href="../ch14/14_Workflows_Automation_en.html">Ch 12 &middot; Workflows &amp; Automation</a>
+  <a href="../ch12/12_Creating_Skills_en.html">Ch 12 &middot; Creating &amp; Modifying Skills</a>
+  <a href="../ch14/14_Workflows_Automation_en.html">Ch 14 &middot; Workflows &amp; Automation</a>
 </nav>
 <main>
 <article class="reading">
@@ -641,7 +641,7 @@
         <strong>Delete agents</strong> &mdash; Before deleting the agent files in the <code>agentsToDelete</code> list, transfers the skills they own to their new owners.
       </li>
       <li>
-        <strong>Register in AGENTS.md</strong> &mdash; Registers the created agents in the Agent Roster table and Subagent dispatch table of AGENTS.md.
+        The team builder attempts to add AGENTS.md rows but does not guarantee correct registration in both rosters. After execution, verify and correct the rosters and metadata in their owning documents.
       </li>
       <li>
         <strong>Install skills</strong> &mdash; Creates the skill directories and SKILL.md files from the <code>skillsToCreate</code> list and registers them in VERSION_MANIFEST.md.
@@ -656,7 +656,8 @@
   </div>
 
 
-    <div class="code-block">
+    <div class="warn">Warning: agentsToDelete in the proposal deletes actual files. Review the delete list before execution. Without an explicit user request for hard deletion, the default is to deprecate rather than delete.</div>
+  <div class="code-block">
 <pre><code># Script layer execution command
 bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code></pre>
 <button type="button" class="copy-btn">Copy</button>
@@ -664,22 +665,7 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
 
   <h3 id="how-script-works">How the Script Works</h3>
 
-  <p>Running the script with the command above reads the proposal JSON and applies changes in a <strong>fixed, safe order</strong>, logging a checkpoint at every step:</p>
-
-  <div class="step-list">
-    <ol>
-      <li><strong>Dry-run validation</strong> &mdash; Parses the JSON and checks all required fields without making changes.</li>
-      <li><strong>Delete agents</strong> &mdash; Removes agent files marked for deletion (after skill transfers complete).</li>
-      <li><strong>Convert agents</strong> &mdash; Renames and repurposes existing agents.</li>
-      <li><strong>Create agents</strong> &mdash; Generates new <code>agents/&lt;name&gt;.md</code> files from templates.</li>
-      <li><strong>Create skills</strong> &mdash; Generates new <code>skills/&lt;name&gt;/SKILL.md</code> stub files.</li>
-      <li><strong>Modify skills</strong> &mdash; Applies specified changes to existing skill files.</li>
-      <li><strong>Reassign skills</strong> &mdash; Updates the <code>owner</code> fields in skill frontmatter.</li>
-      <li><strong>Register in AGENTS.md</strong> &mdash; Adds new agents to the Agent Roster table and Subagent dispatch table.</li>
-      <li><strong>Update phase tables</strong> &mdash; Adjusts dispatch triggers and phase-gate mappings.</li>
-      <li><strong>Log change history</strong> &mdash; Writes the summary to <code>memory/YYYY-MM-DD.md</code>.</li>
-    </ol>
-  </div>
+  <p>The script validates the approved proposal JSON and applies agent, skill, and phase changes. Check the current script for execution order and deletion targets, and review the proposal and authorization before running it. Afterwards, verify rosters, metadata, and validation results.</p>
 
   <!-- Inline SVG: flow from AI layer to script layer -->
   <div class="diagram-frame" style="max-width:700px;margin:24px auto;">

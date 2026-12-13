@@ -64,7 +64,7 @@
   <p>Los entregables clave que genera co-consult son los archivos de informes bajo <code>deliverables/reports/</code>. Allí se organizan los materiales recopilados mediante búsquedas web, los datos esenciales y la información de fuentes. Como co-deck también genera sus resultados de investigación como documentos markdown, el formato de documento markdown actúa como <strong>interfaz común</strong> entre los dos sistemas.</p>
 
   <ul>
-    <li><strong>Entregables de co-consult</strong> — research_notes.md, informe de análisis e ideas sobre el mercado</li>
+    <li><strong>co-consult</strong> &mdash; informes de análisis y datos del mercado</li>
     <li><strong>Entrada de co-deck</strong> — estructura las diapositivas a partir de research_notes.md</li>
     <li><strong>Entregables de co-deck</strong> — slide_deck.md, design_spec.md, diapositivas HTML y PDF</li>
   </ul>
@@ -100,7 +100,7 @@
 
       <!-- research_notes.md -->
       <rect x="50" y="212" width="200" height="22" rx="6" fill="var(--bg-success)" stroke="var(--accent-green)" stroke-width="1.5"/>
-      <text x="150" y="228" text-anchor="middle" font-size="11" font-weight="bold" style="fill:var(--text)">research_notes.md</text>
+      <text x="150" y="228" text-anchor="middle" font-size="11" font-weight="bold" style="fill:var(--text)">Informe de consultoría</text>
 
       <!-- ===== Flecha de entrega ===== -->
       <line x1="250" y1="223" x2="350" y2="223" stroke="var(--accent-amber)" stroke-width="2.5" marker-end="url(#arrowAmberInt)" stroke-dasharray="8,4"/>
@@ -163,7 +163,7 @@
     </svg>
   </div>
 
-  <p>Como muestra el diagrama, basta con generar <code>research_notes.md</code> en co-consult y luego <strong>entregarlo (handoff)</strong> al proyecto de co-deck. Una vez completada la entrega, el agente PM de co-deck continúa automáticamente con el resto del proceso.</p>
+  <p>Revisa el informe de co-consult en deliverables/reports/ y organiza su contenido como entrada research_notes.md de co-deck. El PM coordina las etapas y puertas necesarias.</p>
 
   <div class="note">
     Todo el proceso lleva unos <strong>30-45 minutos</strong>: aproximadamente 15-20 minutos para la fase de análisis de co-consult y 15-25 minutos para la creación del material de presentación con co-deck. Gracias a la ejecución paralela de agentes se completa en tan poco tiempo.
@@ -185,8 +185,8 @@
   <p>La entrega consta de los tres pasos siguientes.</p>
 
   <div class="flow-box">
-    <div class="step"><strong>1. Revisar research_notes.md en co-consult</strong> — Abre el research_notes.md generado en la carpeta del proyecto de co-consult y comprueba si el contenido es suficiente y si la información esencial está bien organizada.</div>
-    <div class="step"><strong>2. Copiarlo en la carpeta de investigación del proyecto de co-deck</strong> — Copia el archivo research_notes.md en la carpeta <code>presentations/&lt;nombre-del-proyecto&gt;/</code> del proyecto de co-deck.</div>
+    <div class="step"><strong>1. Revisar informe de co-consult</strong> &mdash; Comprueba la información clave y las fuentes del informe en deliverables/reports/.</div>
+    <div class="step"><strong>2. Preparar entrada de co-deck</strong> &mdash; Revisa y organiza el informe en deliverables/&lt;project&gt;/research_notes.md de co-deck.</div>
     <div class="step"><strong>3. Pedírselo al PM de co-deck</strong> — En la Claude Desktop App del proyecto de co-deck, pide al PM: «Crea el material de presentación a partir de esta investigación».</div>
   </div>
 
@@ -201,7 +201,7 @@
         <strong>Comprobar la ruta de los informes</strong> — Se generan bajo la ruta <code>Projects/co-consult/deliverables/reports/</code>.
       </li>
       <li>
-        <strong>Revisar el contenido del archivo</strong> — Abre research_notes.md y comprueba que incluya lo siguiente:
+        <strong>Abre el informe y comprueba:</strong>
         <ul>
           <li>Datos y estadísticas esenciales sobre el tema</li>
           <li>Tendencias del mercado e ideas clave</li>
@@ -213,7 +213,7 @@
         <strong>Abrir el proyecto de co-deck</strong> — Abre la carpeta del proyecto de co-deck en otra ventana de la Claude Desktop App.
       </li>
       <li>
-        <strong>Copiar research_notes.md</strong> — Guarda el contenido del research_notes.md de co-consult como archivo <code>research_notes.md</code>, conservando el nombre tal cual, en la carpeta <code>presentations/&lt;nombre-del-proyecto&gt;/</code> del proyecto de co-deck.
+        <strong>Revisa el informe y organízalo como deliverables/&lt;project&gt;/research_notes.md de co-deck.</strong>
       </li>
       <li>
         <strong>Pedírselo al PM</strong> — Escribe lo siguiente en el Claude de co-deck:<br>
@@ -263,12 +263,12 @@
         <code>"Hazme un análisis de mercado del sector de apps de reparto a domicilio en Corea, centrado en el panorama competitivo de Baedal Minjok, Yogiyo y Coupang Eats y en las tendencias recientes."</code>
       </li>
       <li>
-        <strong>Comprobar research_notes.md y el contenido del informe</strong> (unos 3-5 minutos)<br>
-        Cuando el agente de investigación y el agente de análisis de co-consult terminen su trabajo, revisa <code>research_notes.md</code> y el informe final. Comprueba que incluyan las estadísticas clave, el tamaño del mercado y la comparación entre competidores.
+        <strong>Revisar el informe</strong><br>
+        Revisa estadísticas, tamaño de mercado y competidores del informe final de industry-expert y strategy-analyst de co-consult.
       </li>
       <li>
-        <strong>Entrega al proyecto de co-deck (copia del archivo)</strong> (unos 2 minutos)<br>
-        Copia el archivo research_notes.md en la carpeta <code>presentations/&lt;nombre-del-proyecto&gt;/</code> del proyecto de co-deck. Usa el nombre tal cual: <code>research_notes.md</code>.
+        <strong>Preparar la entrada de co-deck</strong><br>
+        Revisa el informe y sus fuentes y crea <code>deliverables/&lt;nombre-del-proyecto&gt;/research_notes.md</code>, o pide al PM que lo prepare. Incluye resumen de la sesión (tema, público, objetivo, número de diapositivas y perfil), mensajes clave, conceptos, datos y estadísticas con URL de fuentes, casos y referencias.
       </li>
       <li>
         <strong>Petición al PM de co-deck</strong> (1 minuto aprox.)<br>
@@ -293,7 +293,7 @@
       </li>
       <li>
         <strong>Comprobar los entregables finales</strong> (unos 2 minutos)<br>
-        Cuando se genere el PDF completo, abre el archivo final y revísalo. En la carpeta <code>presentations/&lt;nombre-del-proyecto&gt;/</code> de co-deck quedan guardados juntos el archivo HTML y el archivo PDF.
+        Cuando se genere el PDF completo, abre el archivo final y revísalo. En la carpeta <code>deliverables/&lt;nombre-del-proyecto&gt;/</code> de co-deck quedan guardados juntos el archivo HTML y el archivo PDF.
       </li>
     </ol>
   </div>
@@ -388,7 +388,7 @@
   <h3>Qué comprobar en cada paso</h3>
 
   <ul>
-    <li><strong>Fase de análisis de co-consult</strong> — comprueba que research_notes.md tenga fuentes claramente indicadas y cifras estadísticas clave. Si incluye alguna fuente poco fiable, conviene corregirlo en esta fase.</li>
+    <li>Comprueba las fuentes y estadísticas clave del informe de co-consult y corrige el material no fiable.</li>
     <li><strong>Paso de entrega</strong> — comprueba que la ruta del archivo sea exacta y que el contenido se haya copiado por completo. Si el archivo se daña, el PM de co-deck no podrá leer su contenido.</li>
     <li><strong>Gate 2</strong> — comprueba que el orden de las diapositivas de slide_deck.md sea lógico y que el mensaje clave de cada una quede claro. Si pides cambios aquí, el agente de storyline reorganizará el contenido.</li>
     <li><strong>Gate 5</strong> — revisa la maquetación, el tamaño de letra y el contraste de color del PDF de muestra. Si algún texto queda cortado o cuesta leerlo, es el momento de dar la retroalimentación.</li>
@@ -417,7 +417,7 @@
   </ul>
 
   <div class="note">
-    co-consult no tiene un pipeline fijo como co-deck. Según las necesidades de cada encargo, el PM (Engagement Leader) va despachando a estos especialistas según convenga en cada momento.
+    co-consult tiene fases de dominio y el PM selecciona especialistas según el encargo.
   </div>
 
   <h3>Agentes exclusivos de co-deck</h3>
@@ -431,13 +431,13 @@
     <li><strong>measure</strong> — Mide la maquetación de las diapositivas HTML; extrae coordenadas en píxeles para la conversión a PDF.</li>
   </ul>
 
-  <h3>Agentes comunes</h3>
+  <h3>Ejemplos de agentes de co-deck</h3>
 
-  <p>Ambos sistemas comparten los agentes siguientes, o disponen de otros con funciones parecidas.</p>
+  <p>Estos son ejemplos de funciones de co-deck. Los nombres de agentes no necesariamente coinciden con co-consult.</p>
 
   <ul>
     <li><strong>PM</strong> — Orquesta todo el proyecto: asignación de agentes, gestión de los Gates y seguimiento del avance.</li>
-    <li><strong>research</strong> — Realiza búsquedas web y recopila materiales; genera research_notes.md.</li>
+    <li>research es un agente de co-deck que genera research_notes.md.</li>
     <li><strong>source-verifier</strong> — Verifica las URL de las fuentes y evalúa su fiabilidad.</li>
     <li><strong>storyline</strong> — Diseña la estructura del contenido; redacta slide_deck.md o la estructura del informe.</li>
     <li><strong>html-build</strong> — Genera los archivos HTML (exclusivo de co-deck, aunque su estructura es parecida).</li>
@@ -461,7 +461,7 @@
         <li><strong>workstream-lead</strong> — coordinación de flujos de trabajo</li>
         <li><strong>delivery-manager</strong> — coordinación de la entrega</li>
         <li><strong>technology-specialist</strong> — apoyo a la adopción tecnológica</li>
-        <li><strong>PM (Engagement Leader)</strong> — orquestación (sin pipeline fijo)</li>
+        <li><strong>PM (Engagement Leader)</strong> &mdash; orquestación (fases de dominio y puerta de aprobación)</li>
       </ul>
     </div>
     <div class="col">
@@ -483,7 +483,7 @@
   </div>
 
   <div class="note">
-    Los agentes comunes tienen funciones parecidas, pero su configuración se adapta al contexto de cada sistema. Por ejemplo, el agente research de co-consult se centra en las preguntas de consultoría, mientras que el agente research de co-deck recopila sobre todo la información necesaria para la presentación.
+    co-consult usa industry-expert y strategy-analyst; co-deck usa research.
   </div>
 
   <!-- ============================================================ -->
@@ -495,7 +495,7 @@
 
   <h3>Antes de la entrega: comprobar la calidad del informe de co-consult</h3>
 
-  <p>Antes de entregar, es importante <strong>comprobar la calidad</strong> del research_notes.md generado por co-consult. Como co-deck construye el contenido de las diapositivas a partir de ese archivo, la calidad de la entrada determina la de la salida.</p>
+  <p>Antes de entregar, comprueba las fuentes y calidad del informe de co-consult y organiza el contenido relevante para co-deck.</p>
 
   <ul>
     <li>Comprobar que los datos y las cifras estadísticas clave sean exactos</li>
@@ -539,7 +539,7 @@
   </div>
 
   <div class="warn">
-    <strong>Atención:</strong> Al entregar, <strong>verifica bien la ruta del archivo</strong>. El PM de co-deck lee el archivo en la ruta <code>presentations/&lt;nombre-del-proyecto&gt;/research_notes.md</code>. Si lo guardas en una ruta equivocada, el PM no encontrará el archivo y habrá que volver a ejecutar el agente de investigación.
+    <strong>Atención:</strong> Al entregar, <strong>verifica bien la ruta del archivo</strong>. El PM de co-deck lee el archivo en la ruta <code>deliverables/&lt;nombre-del-proyecto&gt;/research_notes.md</code>. Si lo guardas en una ruta equivocada, el PM no encontrará el archivo y habrá que volver a ejecutar el agente de investigación.
   </div>
 
   <h3>Resolución de problemas</h3>
@@ -557,7 +557,7 @@
     <div class="kp-title">Puntos clave del capítulo</div>
     <ul>
       <li>co-consult (análisis) + co-deck (presentación) = automatización desde la investigación hasta la presentación</li>
-      <li>La entrega se completa fácilmente copiando el archivo research_notes.md</li>
+      <li>La entrega requiere revisar el informe y sus fuentes y preparar un archivo de entrada nuevo para co-deck</li>
       <li>Transmitir con claridad al PM el mensaje clave y el público destinatario mejora la calidad del resultado</li>
       <li>Lo esencial es revisar con cuidado el Gate 2 (contenido) y el Gate 5 (diseño)</li>
       <li>Empieza practicando con temas sencillos y avanza gradualmente hacia temas más complejos</li>

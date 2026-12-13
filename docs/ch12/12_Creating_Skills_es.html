@@ -102,8 +102,8 @@
       <h4>L0 — Workspace (espacio de trabajo)</h4>
       <ul>
         <li>Ubicación: <code>skills/&lt;name&gt;/SKILL.md</code></li>
-        <li>Alcance: disponible en todos los proyectos</li>
-        <li>Prioridad: la más alta (prioridad 1)</li>
+        <li>Ámbito: recursos propiedad de la raíz del workspace</li>
+        <li>Ámbito de propiedad y entrega; no prioridad de ejecución</li>
         <li>Ejemplos: <code>sync</code>, <code>security-scan</code></li>
       </ul>
     </div>
@@ -112,7 +112,7 @@
       <ul>
         <li>Ubicación: <code>templates/common/skills/</code></li>
         <li>Alcance: los proyectos derivados de esa plantilla</li>
-        <li>Prioridad: después de L0 (prioridad 2)</li>
+        <li>Ámbito de propiedad y entrega; no prioridad de ejecución</li>
         <li>Ejemplos: skills de validación comunes de la plantilla</li>
       </ul>
     </div>
@@ -124,16 +124,16 @@
       <ul>
         <li>Ubicación: <code>templates/co-*/skills/</code></li>
         <li>Alcance: todos los proyectos generados a partir de esa variante</li>
-        <li>Prioridad: después de L1 (prioridad 3)</li>
+        <li>Ámbito de propiedad y entrega; no prioridad de ejecución</li>
         <li>Ejemplos: skills exclusivas de co-deck</li>
       </ul>
     </div>
     <div class="col">
       <h4>L3 — Proyecto</h4>
       <ul>
-        <li>Ubicación: <code>.claude/skills/</code>, <code>.gemini/skills/</code>, o <code>.codex/skills/</code></li>
+        <li>Ubicación: <code>skills/&lt;name&gt;/SKILL.md</code> del proyecto y espejos de plataforma</li>
         <li>Alcance: solo ese proyecto</li>
-        <li>Prioridad: la más baja (prioridad 4)</li>
+        <li>Ámbito de propiedad y entrega; no prioridad de ejecución</li>
         <li>Ejemplos: hooks exclusivos del proyecto</li>
       </ul>
     </div>
@@ -143,8 +143,8 @@
     <div class="col">
       <h4>Reglas básicas</h4>
       <ul>
-        <li>Si la misma skill existe en varias ubicaciones, se usa la de prioridad 1</li>
-        <li>Las skills L0 se comparten globalmente</li>
+        <li>Resuelve las skills aplicables del workspace, plataforma y plugins en ese orden.</li>
+        <li>Las skills L0 no se entregan automáticamente a todos los proyectos.</li>
         <li>Las skills L2 pertenecen solo a una variante; las L3, solo a un proyecto</li>
         <li>Como principio, evita definiciones duplicadas</li>
       </ul>
@@ -511,7 +511,7 @@ tras terminar un documento.</code></pre>
   <ul>
     <li>Guiar los pasos necesarios al crear una skill nueva</li>
     <li>Comprobar que los campos del frontmatter están bien escritos</li>
-    <li>Guiar el registro en el sistema (AGENTS.md, VERSION_MANIFEST.md)</li>
+      <li>Actualiza el archivo y registro de ciclo de vida según su ámbito y valida el registro completo.</li>
     <li>Proporcionar las instrucciones para ejecutar los scripts de validación</li>
   </ul>
 
@@ -555,7 +555,7 @@ tras terminar un documento.</code></pre>
       <rect x="460" y="140" width="175" height="58" rx="10" fill="var(--bg-note)" stroke="var(--accent-purple)" stroke-width="2"/>
       <text x="462" y="157" font-size="11" font-weight="bold" style="fill:var(--accent-purple)">Paso 4</text>
       <text x="547" y="174" text-anchor="middle" font-size="12" font-weight="bold" style="fill:var(--text)">Registro en el sistema</text>
-      <text x="547" y="190" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">AGENTS.md + VERSION_MANIFEST</text>
+      <text x="547" y="190" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">Revisar el procedimiento y registro</text>
 
       <!-- Flecha 4→5 (izquierda) -->
       <line x1="460" y1="169" x2="425" y2="169" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrowSlm)"/>
@@ -589,7 +589,7 @@ tras terminar un documento.</code></pre>
       <text x="100" y="314" font-size="11" style="fill:var(--text)">Escribe en orden Overview, When to Use, Steps, Expected Outputs y Examples.</text>
 
       <text x="50" y="338" font-size="11" style="fill:var(--accent-purple)">Paso 4:</text>
-      <text x="100" y="338" font-size="11" style="fill:var(--text)">Registra la skill en la tabla Skills de AGENTS.md y en docs/VERSION_MANIFEST.md.</text>
+      <text x="100" y="338" font-size="11" style="fill:var(--text)">Actualiza el archivo y registro de ciclo de vida según su ámbito y valida el registro completo.</text>
 
       <text x="50" y="362" font-size="11" style="fill:var(--accent)">Paso 5:</text>
       <text x="100" y="362" font-size="11" style="fill:var(--text)">Ejecuta bun scripts/skill-lifecycle-audit.ts para validar frontmatter y estructura.</text>
@@ -621,7 +621,7 @@ tras terminar un documento.</code></pre>
         <strong>Escribe el cuerpo</strong> &mdash; redacta las secciones Overview, When to Use, Steps, Expected Outputs y Examples. Cuida especialmente que Steps sea claro y numerado.
       </li>
       <li>
-        <strong>Regístrala en el sistema</strong> &mdash; añade la skill a la tabla Skills de AGENTS.md (&sect;6) y anota su información de versión en <code>docs/VERSION_MANIFEST.md</code>. Solo tras este paso el sistema reconocerá la skill.
+        <strong>Revisar el procedimiento y registro</strong> &mdash; Actualiza el archivo y registro de ciclo de vida según su ámbito y valida el registro completo.
       </li>
       <li>
         Valida &mdash; ejecuta <code>bun scripts/skill-lifecycle-audit.ts</code> para comprobar automáticamente campos ausentes del frontmatter, errores de estructura de archivos o secciones obligatorias faltantes. Corrige los errores y revalida.
@@ -710,51 +710,13 @@ tras terminar un documento.</code></pre>
   <!-- ============================================================ -->
   <!-- SECTION 7: Registro y despliegue                              -->
   <!-- ============================================================ -->
-  <h2 id="register">Registro y despliegue</h2>
-
-  <h3>Dónde registrar</h3>
-
-  <p>Una vez escrita la skill, debes <strong>registrarla en dos lugares</strong> para que el sistema pueda reconocerla. Si te saltas este paso, el PM no encontrará la skill y no la despachará.</p>
-
-  <div class="step-list">
-    <ol>
-      <li>
-        <strong>Tabla Skills de AGENTS.md (&sect;6)</strong> &mdash; añade el nombre, la ubicación del archivo, la versión y el estado de la skill a la tabla Skills del AGENTS.md de la raíz del workspace. Esta tabla actúa como registro de skills.
-      </li>
-      <li>
-        <strong>docs/VERSION_MANIFEST.md</strong> &mdash; anota la información de versión y estado de la skill. Permite seguir el historial de versiones y ver de un vistazo qué skills están activas. VERSION_MANIFEST.md es la <strong>SSOT (Single Source of Truth)</strong> de las versiones de skills.
-      </li>
-    </ol>
-  </div>
-
-  <h3>Ejemplo de registro en AGENTS.md</h3>
-
-  <p>Añade una fila como esta a la tabla Skills de AGENTS.md.</p>
-
-  
-    
-    <div class="code-block">
-<pre><code>| my-reviewer | `skills/my-reviewer/SKILL.md` | quality | Checks readability, consistency, completeness | active | 1.0.0 |</code></pre>
-<button type="button" class="copy-btn">Copiar</button>
-</div>
-
-  <h3>Ejemplo de registro en VERSION_MANIFEST.md</h3>
-
-  
-    
-    <div class="code-block">
-<pre><code>- **name:** my-reviewer
-  **path:** skills/my-reviewer/SKILL.md
-  **version:** 1.0.0
-  **status:** active
-  **owner:** pm
-  **type:** quality</code></pre>
-<button type="button" class="copy-btn">Copiar</button>
-</div>
+  <h2 id="register">Registro y distribución</h2>
+  <p>Sigue skill-lifecycle-manager para crear skills/&lt;name&gt;/SKILL.md y los registros de ciclo de vida en su ámbito de propiedad. AGENTS.md §6 es una referencia y una selección parcial; docs/VERSION_MANIFEST.md es el registro completo de versiones. Ejecuta la generación y validación necesarias y revisa las reglas de entrega del proyecto. El descubrimiento y despacho dependen de los triggers y herramientas disponibles.</p>
+  <div class="code-block"><pre><code>bun scripts/skill-lifecycle-audit.ts</code></pre><button type="button" class="copy-btn">Copiar</button></div>
 
   <h3>Despliegue: sync-skills.ts</h3>
 
-  <p>Las skills L0 (workspace) se sincronizan con las plantillas L1/L2 (<code>templates/common/</code>, <code>templates/co-*/</code>) mediante el script <code>sync-skills.ts</code>. Los proyectos L3 ya creados no son destino de la copia automática: se actualizan mediante el procedimiento de upgrade.</p>
+  <p>sync-skills.ts actualiza espejos de plataforma. La publicación L0→L1 y la sincronización L1→L2 solicitada explícitamente son procedimientos separados. L3 se actualiza mediante upgrade.</p>
 
   
     
@@ -764,9 +726,7 @@ bun scripts/sync-skills.ts</code></pre>
 <button type="button" class="copy-btn">Copiar</button>
 </div>
 
-  <div class="note">
-    Las skills L0 (workspace) están disponibles en todos los proyectos. Las skills L2 (proyecto), en cambio, solo se usan dentro de su proyecto. Cuando crees tu primera skill, conviene registrarla en L0 para que todos los proyectos puedan aprovecharla.
-  </div>
+  <div class="note">Crea cada skill en su ámbito de propiedad. Algunas skills comunes son exclusivas de L1; no todas pertenecen a L0.</div>
 
   <!-- ============================================================ -->
   <!-- SECTION 8: Práctica                                           -->
@@ -794,7 +754,7 @@ bun scripts/sync-skills.ts</code></pre>
         <strong>Escribe el cuerpo</strong> &mdash; bajo el frontmatter, escribe las secciones Overview, When to Use, Steps, Expected Outputs y Examples.
       </li>
       <li>
-        <strong>Regístrala en AGENTS.md</strong> &mdash; añade la skill <code>my-reviewer</code>a la tabla Skills de AGENTS.md.
+        <strong>Revisar el procedimiento y registro</strong> &mdash; Actualiza el archivo y registro de ciclo de vida según su ámbito y valida el registro completo.
       </li>
       <li>
         <strong>Ejecuta el script de validación</strong> &mdash; ejecuta <code>bun scripts/skill-lifecycle-audit.ts</code> para validar la estructura de la skill. Corrige cualquier error.
@@ -941,7 +901,7 @@ Activate this skill when:
       <li>El cuerpo debería organizarse en las secciones Overview, When to Use, Steps, Expected Outputs y Examples.</li>
       <li><strong>skill-lifecycle-manager</strong> guía el proceso de 6 pasos: crear directorio → frontmatter → cuerpo → registro → validación → prueba.</li>
       <li><strong>skill-creator</strong> es una herramienta avanzada de autoría iterativa guiada por pruebas en el entorno Claude Code CLI.</li>
-      <li>El registro se realiza en dos lugares: la tabla Skills de AGENTS.md y VERSION_MANIFEST.md.</li>
+      <li>Actualiza el archivo y registro de ciclo de vida según su ámbito y valida el registro completo.</li>
     </ul>
   </div>
 

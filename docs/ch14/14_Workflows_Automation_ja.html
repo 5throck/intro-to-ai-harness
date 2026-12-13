@@ -2,10 +2,10 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="Ch 12 · ワークフローと自動化 - Claude Code & Multi-Agent Harness 入門">
+  <meta name="description" content="Ch 14 · ワークフローと自動化 - Claude Code & Multi-Agent Harness 入門">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
-  <title>Ch 12 · ワークフローと自動化</title>
+  <title>Ch 14 · ワークフローと自動化</title>
   <link rel="stylesheet" href="../assets/css/handbook-variables.css">
   <link rel="stylesheet" href="../assets/css/handbook-components.css">
   <script src="../assets/sidebar-toggle.js"></script>
@@ -14,7 +14,7 @@
 <div class="layout">
 <nav>
   <a href="../index_ja.html" class="nav-home">&larr; ハンドブック ホーム</a>
-  <div class="nav-title">Ch 12 &middot; ワークフローと自動化</div>
+  <div class="nav-title">Ch 14 &middot; ワークフローと自動化</div>
   <a href="#what-is-automation">自動化とは</a>
   <a href="#sync-command">/syncコマンドの理解</a>
   <a href="#git-github">Git &amp; GitHub PR</a>
@@ -23,8 +23,8 @@
   <a href="#dev-sync">dev-sync.tsの動作</a>
   <a href="#practice">演習: ワークフローを体験する</a>
   <div class="nav-section">その他の章</div>
-  <a href="../ch13/13_Building_Agent_Team_ja.html">Ch 11 &middot; 独自のエージェントチームを構築する</a>
-  <a href="../ch15/15_Next_Steps_ja.html">Ch 13 &middot; 次のステップ</a>
+  <a href="../ch13/13_Building_Agent_Team_ja.html">Ch 13 &middot; 独自のエージェントチームを構築する</a>
+  <a href="../ch15/15_Next_Steps_ja.html">Ch 15 &middot; 次のステップ</a>
 </nav>
 <main>
  <article class="reading">
@@ -187,10 +187,10 @@
         <strong>監査</strong> &mdash; <code>scripts/audit.ts</code>スクリプトがワークスペースの包括的なチェックを実行します。ファイル構造、命名規則、フロントマターの完全性、相互参照、コントラクトコンプライアンスを検証します。エラーは報告され、先に進む前に修正する必要があります。
       </li>
       <li>
-        <strong>公開（L0&rarr;L1）</strong> &mdash; L0ワークスペースルートレベルで変更が行われた場合、それらの変更はL1コモンテンプレートに下方向に公開されます。これにより、すべてのバリアントが最新の標準を継承することが保証されます。
+        <strong>公開</strong> &mdash; 対象のL0資産をL1へ公開します。L1からL2への同期は明示的に要求された範囲に限ります。
       </li>
       <li>
-        <strong>コミット</strong> &mdash; すべての変更がコンベンショナルコミットメッセージでgitにコミットされます。メッセージにはタイププレフィックス（feat、fix、docsなど）、スコープ、変更内容の説明が含まれます。
+        <strong>対象を限定したコミット</strong> &mdash; 対象ファイルだけをステージし、syncがその範囲をコミットします。他のセッションの変更は含めません。
       </li>
       <li>
         <strong>プッシュ + PR</strong> &mdash; コミットがリモートリポジトリにプッシュされ、Pull Requestが自動的に作成（または既存のものが更新）されてレビュー用に提出されます。
@@ -310,9 +310,7 @@
     <li><code>common-contract.json</code>やテンプレートファイルへの変更後</li>
   </ul>
 
-  <div class="note">
-    <strong>すべての小さな変更に/syncを実行する必要はありません。</strong>ライフサイクル追跡成果物に影響しないドキュメントのみの変更（本文テキストの更新、メモリログのエントリ）の場合は、手動でコミット・プッシュすれば十分です。/syncパイプラインはプロジェクトの構造的完全性に影響する変更向けに設計されています。
-  </div>
+  <div class="note">文書のみの変更もブランチ、検証、PRの手順に従います。automation-engineerがsyncで対象ファイルだけをコミットし、他の作業を含めません。</div>
 
   <h3 id="worktree-convention">セッションごとのworktree規約（2026-11）</h3>
 
@@ -352,7 +350,9 @@
 
   <p>AIハーネスのワークフローで遭遇する基本的なGitコマンドは以下の通りです。</p>
 
-  <div class="code-block">
+  <div class="note">以下は一般的なGitの概念例です。このworkspaceでは直接コミット・pushせず、automation-engineerがsync手順を実行します。</div>
+
+<div class="code-block">
 <div class="code-title">基本的なGitコマンド</div>
 <pre><code># 変更されたファイルを確認
 git status
@@ -754,152 +754,24 @@ jobs:
   <!-- SECTION 6: How dev-sync.ts Works                              -->
   <!-- ============================================================ -->
   <h2 id="dev-sync">dev-sync.tsの動作</h2>
+  <p>dev-sync.tsは監査、ライフサイクル、公開の各段階を実行します。L0からL1への公開とL1からL2への同期は別のポリシーに従い、すべてのL2やL3に自動伝播するわけではありません。L3プロジェクトは明示的に更新します。 <a href="https://github.com/5throck/ai-workspace-standards/blob/main/skills/sync/SKILL.md" target="_blank" rel="noopener noreferrer">sync</a></p>
 
-  <p><code>scripts/dev-sync.ts</code>スクリプトは同期パイプラインを駆動するTypeScript実装です。<code>/sync</code>コマンドの背後にあるエンジンです。内部で何を行っているか見てみましょう。</p>
+  <h3>パイプラインの手順</h3>
+  <p>変更範囲を確認し、監査と設計ゲートの後に必要なライフサイクル記録とL0→L1公開を実行します。L1→L2の同期は明示的な要求に限ります。配布された共通スクリプトはプロジェクトで直接変更せず、指定の拡張フックを使います。</p>
 
-  <h3>目的</h3>
-
-  <p><code>dev-sync.ts</code>は3層継承階層にわたって変更を同期させます。L0ワークスペースルートまたはL1コモンテンプレートでファイルを変更すると、<code>dev-sync.ts</code>はそれらの変更がすべてのダウンストリームバリアントプロジェクト（L2）に正しく伝播することを保証します。これは、L2バリアントが基本構造をL0とL1から継承するため重要です &mdash; 同期がなければ、上位の変更はそれに依存するバリアントに届きません。</p>
-
-  <h3>4ステッププロセス</h3>
-
-  <div class="step-list">
-    <ol>
-      <li>
-        <strong>変更検出</strong> &mdash; スクリプトはL0とL1ファイルの現在の状態を最後の既知の状態と比較します。前回の同期以降に追加、変更、または削除されたファイルを特定します。
-      </li>
-      <li>
-        <strong>コントラクト検証</strong> &mdash; 何かを伝播する前に、スクリプトは変更がコモンコントラクトに準拠しているか確認します。変更がコントラクトを破る場合（例: 他のプロジェクトが依存するファイルの名前変更）、スクリプトは違反を報告して停止します。
-      </li>
-      <li>
-        <strong>変更公開</strong> &mdash; 検証された変更がL0からL1（またはL1からL2バリアント）にコピーされます。スクリプトは共有の更新を適用しながら、バリアント固有のカスタマイズを保持します。
-      </li>
-      <li>
-        <strong>完全性検証</strong> &mdash; 公開後、スクリプトは最終検証を実行し、すべてのダウンストリームプロジェクトが有効な状態であることを確認します。これには、すべての継承ファイルが存在し、競合が存在しないことの確認が含まれます。
-      </li>
-    </ol>
-  </div>
-
-  <div class="note">
-    <strong>本社が支社に更新を送る例えです。</strong> 本社（L0）が従業員ハンドブックを更新した時、各支社（L1、L2）が新しいハンドブックを手動でコピーすることは期待しません。代わりに、更新は配布システム（dev-sync.ts）を通じて公開され、すべての支社に自動的に送られます。各支社は独自のローカルカスタマイズを保持したまま更新を受け取ります。
-  </div>
-
-  <div class="tip-box">
-    <strong>dev-sync.tsを実行する前に必ず作業をコミットしてください。</strong> 同期スクリプトはリポジトリのコミット済み状態で動作します。未コミットの変更がある場合、スクリプトが予期しない結果を生じたり、正しい差分を検出できなかったりする可能性があります。まず<code>git status</code>を実行してワーキングディレクトリがクリーンであることを確認するか、同期を開始する前にすべての保留中の変更をコミットしてください。
-  </div>
-
-  <h3>dev-sync.tsの手動実行</h3>
-
-  <p><code>/sync</code>がパイプライン全体を自動的に実行しますが、より詳細な制御が必要な場合は<code>dev-sync.ts</code>を直接実行することもできます。</p>
-
+  <h2 id="practice">ワークフローの実践</h2>
+  <p>作業ブランチで変更し、git statusとgit diffで範囲を確認します。対象ファイルだけをステージし、automation-engineerがsyncで検査、範囲を指定したコミット、push、PR作成を実行します。sync前の直接コミットは不要です。マージはリポジトリのポリシーと承認に従います。</p>
+  <h3>演習手順</h3>
+  <p>作業ブランチを作成 → 対象を編集 → 差分を確認 → 対象ファイルをステージ → automation-engineerがsyncを実行 → PRとCIを確認します。</p>
   <div class="code-block">
-<div class="code-title">dev-sync.tsの実行</div>
-<pre><code># 同期スクリプトを直接実行
-bun scripts/dev-sync.ts
-
-# スクリプトは以下を行います:
-# 1. L0とL1の変更を検出
-# 2. コモンコントラクトに対して検証
-# 3. ダウンストリームバリアントに変更を公開
-# 4. すべてのプロジェクトの完全性を検証
-
-# ヘルプと利用可能なオプションを確認
-bun scripts/dev-sync.ts --help</code></pre>
+<pre><code>git status
+git diff
+git add agents/my-agent.md
+/sync "feat(agent): update configuration"</code></pre>
 <button type="button" class="copy-btn">コピー</button>
 </div>
 
-  <div class="warn">
-    <strong>警告:</strong> <code>dev-sync.ts</code>スクリプトはコア同期ツールであり、すべてのテンプレートとバリアントで標準化され同一でなければなりません。L3プロジェクトでのこのコアスクリプトの直接変更は厳しく禁止されています。バリアントがカスタム検証チェックを必要とする場合、別のプラガブルフックスクリプト<code>scripts/audit-variant.ts</code>に実装してください。
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- SECTION 7: Practice: Walk Through a Workflow                   -->
-  <!-- ============================================================ -->
-  <h2 id="practice">演習: ワークフローを体験する</h2>
-
-  <p>では、すべてを組み合わせて、現実的なワークフローを最初から最後まで体験してみましょう。目標: ファイルを変更し、コミットし、<code>/sync</code>を実行して完全な自動化パイプラインを完了させる。</p>
-
-  <div class="warn">
-    <strong>開始前:</strong> <code>git branch</code>でどのブランチにいるかを必ず確認してください。<code>main</code>で直接ではなく、フィーチャーブランチで作業していることを確認してください。<code>main</code>で直接作業するとPRレビュープロセスがバイパスされ、不安定性を導入する可能性があります。
-  </div>
-
-  <div class="step-list">
-    <ol>
-      <li>
-        <strong>フィーチャーブランチを作成する。</strong> 作業用に新しいブランチを作成します。これにより、メインブランチから変更が分離され、マージ前のレビューが可能になります。
-<div class="code-block">
-<pre><code>git checkout -b pr/20260926-120000-update-agent-tier</code></pre>
-<button type="button" class="copy-btn">コピー</button>
-</div>
-      </li>
-      <li>
-        <strong>変更を行う。</strong> 必要なファイルを編集します。例えば、エージェントのティアをMarkdownファイルで更新したり、新しいスキルを追加したり、ドキュメントのエラーを修正したりします。編集前にVersion Agentでスナップショットを取得してください。
-      </li>
-      <li>
-        <strong>変更をレビューする。</strong> コミット前に、何を変更したかを確認してすべてが正しいことを確認します。
-<div class="code-block">
-<pre><code>git status          # 変更されたファイルを確認
-git diff            # 実際の差分を表示</code></pre>
-<button type="button" class="copy-btn">コピー</button>
-</div>
-      </li>
-      <li>
-        <strong>変更をコミットする。</strong> 明確なコンベンショナルコミットメッセージでステージングとコミットを行います。
-<div class="code-block">
-<pre><code>git add agents/my-agent.md
-git commit -m "feat(agent): update tier from low to medium"</code></pre>
-<button type="button" class="copy-btn">コピー</button>
-</div>
-      </li>
-      <li>
-        <strong>/syncを実行する。</strong> 説明的なメッセージとともに同期コマンドを実行します。パイプラインが監査を実行し、ライフサイクル記録を更新し、コミットをプッシュし、PRを作成します。
-<div class="code-block">
-<pre><code>/sync "feat(agent): update tier from low to medium"</code></pre>
-<button type="button" class="copy-btn">コピー</button>
-</div>
-      </li>
-      <li>
-        <strong>PRをレビューしてマージする。</strong> PRが作成されたら、GitHubでレビューします。自動チェックに合格し、変更が正しければ、PRをメインブランチにマージします。
-      </li>
-    </ol>
-  </div>
-
-  <h3>舞台裏で何が起きているか</h3>
-
-  <p>このワークフローに従うと、システムは各ステップで以下を行います:</p>
-
-  <div class="flow-box">
-    <div class="flow-step">
-      <strong>あなた:</strong> ブランチ作成 &rarr; ファイル編集 &rarr; レビュー &rarr; コミット &rarr; /sync
-    </div>
-    <div class="flow-step">
-      <strong>システム（ステップ1 &mdash; ライフサイクル）:</strong> エージェントファイルの変更を検出 &rarr; <code>docs/lifecycle/agents/</code>のエージェントライフサイクル記録を更新
-    </div>
-    <div class="flow-step">
-      <strong>システム（ステップ2 &mdash; 監査）:</strong> <code>audit.ts</code>を実行 &rarr; ファイル構造、フロントマター、命名規則を検証 &rarr; すべてのチェックに合格
-    </div>
-    <div class="flow-step">
-      <strong>システム（ステップ3 &mdash; 公開）:</strong> 変更がL0共有ファイルに影響するかチェック &rarr; 影響する場合、L1テンプレートに伝播
-    </div>
-    <div class="flow-step">
-      <strong>システム（ステップ4 &mdash; コミット）:</strong> あなたのコミットは既に記録済み &rarr; ライフサイクルファイルが同期メッセージでコミット
-    </div>
-    <div class="flow-step">
-      <strong>システム（ステップ5 &mdash; プッシュ+PR）:</strong> GitHubにプッシュ &rarr; "feat(agent): update tier from low to medium"というタイトルのPRを作成 &rarr; CIがPRで自動実行
-    </div>
-    <div class="flow-step">
-      <strong>結果:</strong> 変更がレビュー、テストされ、マージの準備完了 &mdash; すべて1つの<code>/sync</code>コマンドで
-    </div>
-  </div>
-
-  <div class="tip-box">
-    <strong>練習が完璧を作る。</strong> まずは小さくリスクの低い変更（ドキュメントのタイポ修正など）でこのワークフローを試してください。フルサイクル（ブランチ、編集、コミット、/sync、PRレビュー）に慣れたら、新しいエージェントの追加や新しいスキルの作成など、より大きな変更に自信を持って取り組めます。自動化がルーチンステップを処理し、あなたは創造的な作業に集中できます。
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- CHAPTER NAVIGATION                                            -->
-  <!-- ============================================================ -->
-  <h2 id="standards-operations">運用標準：薄い指示、明確な所有権、PR による変更</h2><p>AGENTS.md はすべての規則を複製するファイルではなく、薄いディスパッチャである。重要な境界と参照先だけを置き、詳細なガバナンスは単一の正本に分ける。スキルは L0 標準、L1 テンプレート、L2 プロジェクトの所有権を区別し、L3 実行スナップショットは自動同期されない配布結果として扱う。</p><p>ブランチは <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code> 形式で作成する。<code>/sync</code> による変更も必ず PR、CI 検証、マージを経る。</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 スナップショット → PR"><title>AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 スナップショット → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 スナップショット → PR</text></svg></div><div class="keypoints"><div class="kp-title">Checklist</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
+  <h2 id="standards-operations">運用標準：薄い指示、明確な所有権、PR による変更</h2><p>AGENTS.md はすべての規則を複製するファイルではなく、薄いディスパッチャである。重要な境界と参照先だけを置き、詳細なガバナンスは単一の正本に分ける。スキルは L0 標準、L1 テンプレート、L2 バリアントの所有権を区別し、L3 プロジェクトの配布スナップショットは自動同期されない配布結果として扱う。</p><p>ブランチは <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code> 形式で作成する。<code>/sync</code> による変更も必ず PR、CI 検証、マージを経る。</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクトのスナップショット → PR"><title>AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクトのスナップショット → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクトのスナップショット → PR</text></svg></div><div class="keypoints"><div class="kp-title">Checklist</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
   <div class="chapter-nav">
     <a href="../ch13/13_Building_Agent_Team_ja.html" class="prev">
       <div class="dir">&larr; 前の章</div>

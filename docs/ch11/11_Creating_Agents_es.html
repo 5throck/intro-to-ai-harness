@@ -526,7 +526,7 @@ Output must include:
       <!-- Detalle Paso 4 -->
       <circle cx="350" cy="158" r="10" fill="var(--accent)" stroke="none"/>
       <text x="350" y="162" text-anchor="middle" font-size="9" font-weight="bold" fill="var(--text-inverse)">4</text>
-      <text x="368" y="162" font-size="10" style="fill:var(--text)"><tspan font-weight="bold">Registro:</tspan> añade filas al Agent Roster + Subagent Roster de AGENTS.md</text>
+      <text x="368" y="162" font-size="10" style="fill:var(--text)">Actualizar AGENTS.md §1 y documentos responsables</text>
 
       <!-- Detalle Paso 5 -->
       <circle cx="350" cy="182" r="10" fill="var(--accent-green)" stroke="none"/>
@@ -572,7 +572,7 @@ Output must include:
         <strong>Guiar la redacción del cuerpo</strong> &mdash; te guía en orden por identidad, pautas de comportamiento, reglas de dominio, uso de herramientas y contrato de entrega.
       </li>
       <li>
-        <strong>Registrar en AGENTS.md</strong> &mdash; añade el nuevo agente a las tablas Agent Roster y Subagent Roster.
+        <strong>AGENTS.md</strong> &mdash; Actualiza el roster de AGENTS.md §1 y la tabla de despacho en su documento responsable.
       </li>
       <li>
         <strong>Ejecutar la verificación</strong> &mdash; ejecuta <code>bun scripts/agent-lifecycle-audit.ts</code> para comprobar la coherencia del agente.
@@ -587,58 +587,9 @@ Output must include:
   <!-- SECTION 6: Registro en AGENTS.md                              -->
   <!-- ============================================================ -->
   <h2 id="register">Registro en AGENTS.md</h2>
+  <p>En la raíz del workspace sigue agent-lifecycle-manager: crea el archivo del agente y añade una fila al Agent Roster correspondiente de AGENTS.md §1. Las definiciones individuales están en agents/*.md; la tabla de despacho de subagentes pertenece a docs/governance/agents/workflows.md. Revisa también las reglas y registros de ciclo de vida del proyecto.</p>
+  <p>Ejemplo: añade una fila de data-analyst con su función, ruta agents/data-analyst.md y tier. Despacha mediante el PM gateway y ejecuta la auditoría de ciclo de vida.</p>
 
-  <h3>Dónde añadirlo dentro de AGENTS.md</h3>
-
-  <p>Tras crear un agente nuevo, debes registrarlo en el archivo central de gestión, <code>AGENTS.md</code>. Sin ese registro, el PM no podrá reconocer al agente ni incluirlo en los flujos de trabajo.</p>
-
-  <p>Debes añadir el agente nuevo en <strong>tres lugares</strong> de AGENTS.md.</p>
-
-  <div class="flow-box">
-    <div class="step"><strong>1. Tabla Agent Roster (S1)</strong> &mdash; la lista maestra de todos los agentes. Registra archivo, tier y rol.</div>
-    <div class="step"><strong>2. Sección Agent Definitions (S2)</strong> &mdash; tablas de definición detallada por agente. Registra archivo, tier, fases activas y rol.</div>
-    <div class="step"><strong>3. Tabla Subagent Roster (S4.1)</strong> &mdash; la tabla de despacho del PM. Registra si admite ejecución paralela y los permisos de escritura.</div>
-  </div>
-
-  <h3>Ejemplo de registro</h3>
-
-  <p>Así se registraría el agente <code>data-analyst</code> en AGENTS.md.</p>
-
-  <p><strong>1. Añadir a la tabla Agent Roster:</strong></p>
-
-  <div class="code-block">
-<pre><code>| data-analyst | `agents/data-analyst.md` | Medium | Analiza conjuntos de datos y genera informes estructurados |</code></pre>
-<button type="button" class="copy-btn">Copiar</button>
-</div>
-
-  <p><strong>2. Añadir a la sección Agent Definitions:</strong></p>
-
-  <div class="code-block">
-<pre><code>### data-analyst
-
-| Field   | Value                                              |
-|---------|----------------------------------------------------|
-| **File** | `agents/data-analyst.md`                          |
-| **Tier** | Medium                                            |
-| **Phases** | 2, 3                                            |
-| **Role** | Analiza conjuntos de datos y genera informes estructurados |</code></pre>
-<button type="button" class="copy-btn">Copiar</button>
-</div>
-
-  <p><strong>3. Añadir a la tabla Subagent Roster:</strong></p>
-
-  <div class="code-block">
-<pre><code>| data-analyst | `agents/data-analyst.md` | Medium | ⚠️ sequential preferred | project files |</code></pre>
-<button type="button" class="copy-btn">Copiar</button>
-</div>
-
-  <div class="note">
-    Según la <strong>política PM Gateway</strong>, todos los agentes especialistas se invocan únicamente a través del PM. Aunque un agente esté registrado en AGENTS.md, el usuario no puede llamarlo directamente. Siempre se pide al PM, y es este quien despacha al agente adecuado.
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- SECTION 7: Verificación y pruebas                             -->
-  <!-- ============================================================ -->
   <h2 id="verify">Verificación y pruebas</h2>
 
   <h3>Cómo verificar</h3>
@@ -660,7 +611,7 @@ bun scripts/agent-verify.ts &lt;agent-name&gt;</code></pre>
 
   <ul>
     <li><strong>Completitud de los campos del frontmatter</strong> &mdash; comprueba que los campos obligatorios (lifecycle.phase, lifecycle.governance, etc.) existen y tienen valores correctos</li>
-    <li><strong>Registro en AGENTS.md</strong> &mdash; comprueba que el agente está registrado en los tres lugares de AGENTS.md (Roster, Definitions, Subagent Roster)</li>
+    <li><strong>AGENTS.md</strong> &mdash; Comprobar coherencia de roster y definición</li>
     <li><strong>Integridad de las referencias de handoff</strong> &mdash; comprueba que los agentes citados en handoff_to y handoff_from existen realmente</li>
     <li><strong>Detección de agentes huérfanos (orphan)</strong> &mdash; busca archivos de agente no registrados en AGENTS.md</li>
     <li><strong>Estructura del mapa de tiers</strong> &mdash; comprueba que el campo tier tiene el formato correcto</li>
@@ -674,7 +625,7 @@ bun scripts/agent-verify.ts &lt;agent-name&gt;</code></pre>
         <strong>Confirmar que el archivo del agente está completo</strong> &mdash; comprueba que <code>agents/&lt;name&gt;.md</code> existe y tiene contenido.
       </li>
       <li>
-        <strong>Confirmar el registro en AGENTS.md</strong> &mdash; comprueba que el agente se añadió a los tres lugares de AGENTS.md.
+        <strong>AGENTS.md</strong> &mdash; Comprueba el roster, el archivo del agente y la tabla en su documento responsable.
       </li>
       <li>
         <strong>Ejecutar el script de verificación</strong> &mdash; ejecuta <code>bun scripts/agent-lifecycle-audit.ts</code> en tu terminal.
@@ -726,7 +677,7 @@ bun scripts/agent-verify.ts &lt;agent-name&gt;</code></pre>
       </li>
       <li>
         <strong>Regístralo en AGENTS.md</strong><br>
-        Abre AGENTS.md y añade el agente summarizer en los tres lugares (Agent Roster, Agent Definitions, Subagent Roster).
+        Añade summarizer al roster de AGENTS.md §1 y actualiza la tabla de despacho en su documento responsable.
       </li>
       <li>
         <strong>Crea el registro de gobernanza</strong><br>
@@ -866,7 +817,7 @@ Output structure:
 <button type="button" class="copy-btn">Copiar</button>
 </div>
 
-  <p><strong>Añadir al Subagent Roster:</strong></p>
+  <p><strong>Añadir a la tabla de despacho en su documento responsable:</strong></p>
 
   <div class="code-block">
 <pre><code>| summarizer | `agents/summarizer.md` | Medium | ⚠️ sequential preferred | project files |</code></pre>
@@ -885,7 +836,7 @@ Output structure:
       <li>El frontmatter lleva name, role, status, tier (un único valor escalar en minúsculas), description, examples, phases, handoff_to/from y el bloque lifecycle obligatorio</li>
       <li>El cuerpo incluye identidad, pautas de comportamiento, reglas de dominio, uso de herramientas y contrato de entrega</li>
       <li>Sigue el proceso de 5 pasos de la skill agent-lifecycle-manager para crear agentes de forma sistemática</li>
-      <li>Regístralo en los tres lugares de AGENTS.md (Roster, Definitions, Subagent Roster) para que el PM lo reconozca</li>
+      <li>Actualiza el roster y la definición del agente en sus documentos responsables</li>
       <li>Usa el script de verificación para comprobar automáticamente frontmatter, registro e integridad de handoffs</li>
       <li>Empieza sencillo (draft), verifica y después promuévelo a active</li>
     </ul>

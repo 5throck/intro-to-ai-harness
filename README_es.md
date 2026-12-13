@@ -18,16 +18,18 @@ Un manual multilingüe (coreano · inglés · japonés · español) para princip
 - **Cap. 6 · co-consult: práctica de consultoría con IA** — Flujo de trabajo de 7 fases, escenarios de composición de equipo
 - **Cap. 7 · co-deck: presentaciones con IA en la práctica** — Pipeline de 11 etapas, theme/style, aprobaciones Gate
 - **Cap. 8 · Pipeline combinado co-consult + co-deck** — Ejercicio integrado de informe + presentación
+- **Cap. 9 · Fundamentos de diseño** — Calidad de diseño y accesibilidad
+- **Cap. 10 · Operaciones de i18n** — Arquitectura multilingüe y calidad de contenido
 - **Cap. 11 · Crear y modificar agentes** — Formato del archivo de agente, agent-lifecycle-manager
 - **Cap. 12 · Crear y modificar skills** — Formato del archivo de skill, skill-lifecycle-manager
 - **Cap. 13 · Construir tu propio equipo de agentes** — Flujo de trabajo de 5 pasos de team-builder
 - **Cap. 14 · Entender los flujos de trabajo y la automatización** — Comando /sync, Git/GitHub, Hook, CI/CD
 - **Cap. 15 · Próximos pasos** — Comunidad, recursos de aprendizaje, casos de uso, FAQ
-- **Apéndices** — Configuración de acceso remoto, Guía de Claude Code CLI, Integración de backends de IA de bajo costo
+- **Apéndices A–G** — Acceso remoto, Claude Code CLI, backends de bajo costo, datos abiertos coreanos, contexto del repositorio, Hermes Agents y arquitectura del espacio de trabajo
 - **Resumen del curso y guía docente** — Objetivos de aprendizaje, calendario por día, notas para facilitadores
 
 ## 🎯 Versiones objetivo
-- Claude Code 2026-08 / Claude Desktop App (más reciente) / `ai-workspace-standards` main (2026-09)
+- Los ejemplos reflejan el entorno descrito en el manual. Las funciones y las políticas pueden cambiar; consulta la documentación oficial y la versión actual de [`ai-workspace-standards`](https://github.com/5throck/ai-workspace-standards) antes de aplicarlas.
 
 ## 📜 Licencia
 - **Contenido del manual**: [CC BY-NC-SA 4.0](LICENSE) (Atribución-NoComercial-CompartirIgual 4.0 Internacional)

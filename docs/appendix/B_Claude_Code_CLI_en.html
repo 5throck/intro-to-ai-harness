@@ -168,7 +168,7 @@
   <h3>Prerequisites</h3>
   <ul>
     <li><strong>Node.js 18 or later</strong> &mdash; the Claude Code CLI runs on Node.js</li>
-    <li><strong>A Claude Pro or Max subscription</strong> &mdash; a paid Anthropic Claude account is required</li>
+    <li><strong>Supported authentication</strong> &mdash; Use an eligible paid plan, organization account, Console, or a supported cloud provider. <a href="https://code.claude.com/docs/en/setup#authenticate" target="_blank" rel="noopener noreferrer">Claude Code authentication</a></li>
     <li><strong>A terminal app</strong> &mdash; macOS Terminal, Windows PowerShell, Linux Bash, etc.</li>
   </ul>
 
@@ -217,7 +217,7 @@
 <pre><code>claude</code></pre>
 <button type="button" class="copy-btn">Copy</button>
 </div>
-        <p>A browser opens and takes you to the Anthropic login page. Log in with your Claude Pro or Max subscription account. Once authentication completes, you can use Claude Code from the terminal.</p>
+        <p>Sign in through the browser or use another supported authentication method.</p>
       </div>
     </div>
   </div>
@@ -248,7 +248,7 @@
   </div>
 
   <div class="warn">
-    Without a Claude Pro or Max subscription you cannot use the CLI. Free Claude accounts work only in the Claude.ai web interface. You can subscribe at <a href="https://claude.ai" target="_blank">claude.ai</a>.
+    Free Desktop chat and Claude Code eligibility differ. Check the official supported plans and authentication methods. <a href="https://code.claude.com/docs/en/setup#authenticate" target="_blank" rel="noopener noreferrer">Claude Code authentication</a>
   </div>
 
   <!-- ============================================================
@@ -287,7 +287,7 @@
     <div class="prompt-text">Create hello.py and write Python code that prints "Hello, World!"</div>
   </div>
 
-  <p>Claude Code can create and modify files directly. Before doing so, it always explains what changes it will make and asks for approval.</p>
+  <p>Whether approval is requested depends on the permission mode and configuration. Automatic approval settings may permit edits without a prompt.</p>
 
   <h3>Exiting</h3>
   <p>There are two ways to exit Claude Code:</p>
@@ -528,7 +528,7 @@ Ctrl + C</code></pre>
     <div class="step">
       <div class="step-content">
         <div class="step-label">Step 4: Agent dispatch</div>
-        <p>In projects that have an AGENTS.md, Claude Code recognizes your agents and delegates specialized tasks to the appropriate agent (dispatch):</p>
+        <p>In this workspace, CLAUDE.md bootstraps instructions that reference AGENTS.md and agent definitions. Other projects may be configured differently.</p>
         <div class="prompt-box">
           <div class="prompt-text">Generate the design_spec.md for this project</div>
         </div>
@@ -538,13 +538,13 @@ Ctrl + C</code></pre>
   </div>
 
   <div class="note">
-    In project mode, Claude Code reads <strong>AGENTS.md</strong> and recognizes the agents. Work is distributed automatically according to the agent rules, permissions, and workflows defined in AGENTS.md. This is one of the biggest reasons to use the Claude Code CLI.
+    Agent dispatch follows this workspace’s PM gateway, configuration, and permissions. It is not automatic in every project.
   </div>
 
   <h3>Advantages of project mode</h3>
   <ul>
     <li><strong>File context awareness</strong> &mdash; automatically analyzes the project's file structure, dependencies, and config files</li>
-    <li><strong>Agent workflows</strong> &mdash; Claude automatically leverages the multi-agent system defined in AGENTS.md</li>
+    <li><strong>Agent workflows</strong> &mdash; Check the configured PM gateway and agent definitions.</li>
     <li><strong>Script integration</strong> &mdash; Claude Code can be included in CI/CD pipelines and automation scripts</li>
     <li><strong>Third-party backends</strong> &mdash; switch to DeepSeek, GLM, etc. to cut costs (see <a href="C_Low_Cost_Backends_en.html">Appendix C</a>)</li>
   </ul>
@@ -680,7 +680,7 @@ claude</code></pre>
     <div class="step">
       <div class="step-content">
         <div class="step-label">Tip 4: Keep AGENTS.md up to date</div>
-        <p>Your project's <strong>AGENTS.md</strong> file is Claude Code's "instruction manual". Agent definitions, permissions, and workflows are defined there. If AGENTS.md is out of date, Claude may invoke the wrong agents:</p>
+        <p>Keep CLAUDE.md, its referenced workspace AGENTS.md, and agent definitions current.</p>
         <div class="code-block">
 <pre><code># Check AGENTS.md
 claude

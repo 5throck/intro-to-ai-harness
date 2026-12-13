@@ -529,7 +529,7 @@ Output must include:
       <!-- Step 4 detail -->
       <circle cx="350" cy="158" r="10" fill="var(--accent)" stroke="none"/>
       <text x="350" y="162" text-anchor="middle" font-size="9" font-weight="bold" fill="var(--text-inverse)">4</text>
-      <text x="368" y="162" font-size="10" style="fill:var(--text)"><tspan font-weight="bold">Register:</tspan> add Agent Roster + Subagent Roster rows in AGENTS.md</text>
+      <text x="368" y="162" font-size="10" style="fill:var(--text)">Update AGENTS.md §1 and owner documents</text>
 
       <!-- Step 5 detail -->
       <circle cx="350" cy="182" r="10" fill="var(--accent-green)" stroke="none"/>
@@ -575,7 +575,7 @@ Output must include:
         <strong>Guide body writing</strong> &mdash; guides you through identity, behavioral guidelines, domain rules, tool usage, and the handoff contract in order.
       </li>
       <li>
-        <strong>Register in AGENTS.md</strong> &mdash; adds the new agent to the Agent Roster and Subagent Roster tables.
+        <strong>AGENTS.md</strong> &mdash; Update the AGENTS.md §1 roster and dispatch table in its owning document.
       </li>
       <li>
         <strong>Run verification</strong> &mdash; executes <code>bun scripts/agent-lifecycle-audit.ts</code> to verify the agent's consistency.
@@ -591,58 +591,9 @@ Output must include:
   <!-- SECTION 6: Registering in AGENTS.md                           -->
   <!-- ============================================================ -->
   <h2 id="register">Registering in AGENTS.md</h2>
+  <p>At the workspace root, follow agent-lifecycle-manager: create the agent file and add a row to the appropriate AGENTS.md §1 Agent Roster. Individual definitions live in agents/*.md; the subagent dispatch roster is owned by docs/governance/agents/workflows.md. Check the project’s actual registration rules and lifecycle records.</p>
+  <p>Example: add a data-analyst row with its role, agents/data-analyst.md path, and tier. Dispatch through the PM gateway and run the lifecycle audit.</p>
 
-  <h3>Where to Add the New Agent</h3>
-
-  <p>After creating a new agent, you must register it in the central management file, <code>AGENTS.md</code>. Without registration the PM cannot recognize the agent or include it in workflows.</p>
-
-  <p>You need to add the new agent in <strong>three places</strong> in AGENTS.md.</p>
-
-  <div class="flow-box">
-    <div class="step"><strong>1. Agent Roster table (&sect;1)</strong> &mdash; the master list of all agents. Records file, tier, and role.</div>
-    <div class="step"><strong>2. Agent Definitions section (&sect;2)</strong> &mdash; per-agent detail tables. Records file, tier, active phases, and role.</div>
-    <div class="step"><strong>3. Subagent Roster table (&sect;4.1)</strong> &mdash; the PM's dispatch table. Records parallelizability and write permissions.</div>
-  </div>
-
-  <h3>Registration Example</h3>
-
-  <p>Here is how the <code>data-analyst</code> agent would be registered in AGENTS.md.</p>
-
-  <p><strong>1. Add to the Agent Roster table:</strong></p>
-
-  <div class="code-block">
-<pre><code>| data-analyst | `agents/data-analyst.md` | Medium | Analyzes datasets and produces structured reports |</code></pre>
-<button type="button" class="copy-btn">Copy</button>
-</div>
-
-  <p><strong>2. Add to the Agent Definitions section:</strong></p>
-
-  <div class="code-block">
-<pre><code>### data-analyst
-
-| Field   | Value                                              |
-|---------|----------------------------------------------------|
-| **File** | `agents/data-analyst.md`                          |
-| **Tier** | Medium                                            |
-| **Phases** | 2, 3                                            |
-| **Role** | Analyzes datasets and produces structured reports |</code></pre>
-<button type="button" class="copy-btn">Copy</button>
-</div>
-
-  <p><strong>3. Add to the Subagent Roster table:</strong></p>
-
-  <div class="code-block">
-<pre><code>| data-analyst | `agents/data-analyst.md` | Medium | ⚠️ sequential preferred | project files |</code></pre>
-<button type="button" class="copy-btn">Copy</button>
-</div>
-
-  <div class="note">
-    Under the <strong>PM Gateway policy</strong>, all specialist agents are invoked only through the PM. Even an agent registered in AGENTS.md cannot be called directly by the user. You always ask the PM, and the PM dispatches the appropriate agent.
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- SECTION 7: Verification & Testing                             -->
-  <!-- ============================================================ -->
   <h2 id="verify">Verification &amp; Testing</h2>
 
   <h3>How to Verify</h3>
@@ -664,7 +615,7 @@ bun scripts/agent-verify.ts &lt;agent-name&gt;</code></pre>
 
   <ul>
     <li><strong>Frontmatter field completeness</strong> &mdash; confirms required fields (lifecycle.phase, lifecycle.governance, etc.) all exist with correct values</li>
-    <li><strong>AGENTS.md registration</strong> &mdash; confirms the agent is registered in all three places in AGENTS.md (Roster, Definitions, Subagent Roster)</li>
+    <li><strong>AGENTS.md</strong> &mdash; Check roster and definition consistency</li>
     <li><strong>Handoff reference integrity</strong> &mdash; confirms agents named in handoff_to and handoff_from actually exist</li>
     <li><strong>Orphan detection</strong> &mdash; finds agent files not registered in AGENTS.md</li>
     <li><strong>Tier mapping structure</strong> &mdash; confirms the tier field is written in the correct format</li>
@@ -678,7 +629,7 @@ bun scripts/agent-verify.ts &lt;agent-name&gt;</code></pre>
         <strong>Confirm the agent file is complete</strong> &mdash; check that <code>agents/&lt;name&gt;.md</code> exists and has content.
       </li>
       <li>
-        <strong>Confirm AGENTS.md registration</strong> &mdash; check the agent was added to all three places in AGENTS.md.
+        <strong>AGENTS.md</strong> &mdash; Check the roster, agent file, and dispatch table in its owning document.
       </li>
       <li>
         <strong>Run the verification script</strong> &mdash; execute <code>bun scripts/agent-lifecycle-audit.ts</code> in your terminal.
@@ -731,7 +682,7 @@ bun scripts/agent-verify.ts &lt;agent-name&gt;</code></pre>
       </li>
       <li>
         <strong>Register in AGENTS.md</strong><br>
-        Open AGENTS.md and add the summarizer agent in the three places (Agent Roster, Agent Definitions, Subagent Roster).
+        Add summarizer to the AGENTS.md §1 roster and update the dispatch table in its owning document.
       </li>
       <li>
         <strong>Create the governance record</strong><br>
@@ -871,7 +822,7 @@ Output structure:
 <button type="button" class="copy-btn">Copy</button>
 </div>
 
-  <p><strong>Add to the Subagent Roster:</strong></p>
+  <p><strong>Add to the dispatch table in its owning document:</strong></p>
 
   <div class="code-block">
 <pre><code>| summarizer | `agents/summarizer.md` | Medium | ⚠️ sequential preferred | project files |</code></pre>
@@ -890,7 +841,7 @@ Output structure:
       <li>The frontmatter carries name, role, status, tier (one scalar lowercase value), description, examples, phases, handoff_to/from, and the required lifecycle block</li>
       <li>The body includes identity, behavioral guidelines, domain rules, tool usage, and the handoff contract</li>
       <li>Follow the 5-step process of the agent-lifecycle-manager skill to create agents systematically</li>
-      <li>Register in three places in AGENTS.md (Roster, Definitions, Subagent Roster) so the PM recognizes it</li>
+      <li>Update the roster and agent definition in their owning documents</li>
       <li>Use the verification script to automatically check frontmatter, registration, and handoff integrity</li>
       <li>Start simple (draft), verify, then promote to active</li>
     </ul>

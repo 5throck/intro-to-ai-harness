@@ -64,7 +64,7 @@
   <p>co-consult에서 생성되는 핵심 산출물은 <code>deliverables/reports/</code> 아래의 보고서 파일들입니다. 여기에는 웹 검색으로 수집한 자료, 핵심 팩트, 출처 정보가 정리되어 있습니다. co-deck도 리서치 결과를 마크다운 문서로 생성하므로, 마크다운 문서라는 형식이 두 시스템 간의 <strong>공통 인터페이스</strong> 역할을 합니다.</p>
 
   <ul>
-    <li><strong>co-consult 산출물</strong> — research_notes.md, 분석 보고서, 시장 인사이트</li>
+    <li><strong>co-consult</strong> &mdash; 분석 보고서와 시장 인사이트</li>
     <li><strong>co-deck 입력</strong> — research_notes.md를 기반으로 슬라이드 구성</li>
     <li><strong>co-deck 산출물</strong> — slide_deck.md, design_spec.md, HTML 슬라이드, PDF</li>
   </ul>
@@ -100,7 +100,7 @@
 
       <!-- research_notes.md -->
       <rect x="50" y="212" width="200" height="22" rx="6" fill="var(--bg-success)" stroke="var(--accent-green)" stroke-width="1.5"/>
-      <text x="150" y="228" text-anchor="middle" font-size="11" font-weight="bold" style="fill:var(--text)">research_notes.md</text>
+      <text x="150" y="228" text-anchor="middle" font-size="11" font-weight="bold" style="fill:var(--text)">컨설팅 보고서</text>
 
       <!-- ===== 핸드오프 화살표 ===== -->
       <line x1="250" y1="223" x2="350" y2="223" stroke="var(--accent-amber)" stroke-width="2.5" marker-end="url(#arrowAmberInt)" stroke-dasharray="8,4"/>
@@ -163,7 +163,7 @@
     </svg>
   </div>
 
-  <p>위 다이어그램에서 보듯, co-consult에서 <code>research_notes.md</code>를 생성한 뒤 이를 co-deck 프로젝트로 <strong>핸드오프(Handoff)</strong>하면 됩니다. 핸드오프가 완료되면 co-deck의 PM 에이전트가 나머지 과정을 자동으로 진행합니다.</p>
+  <p>co-consult의 deliverables/reports/ 보고서를 검토한 뒤 내용을 co-deck의 research_notes.md 입력으로 정리합니다. PM이 나머지 단계를 조율하며 필요한 게이트를 확인합니다.</p>
 
   <div class="note">
     전체 과정이 <strong>30~45분</strong> 정도 소요됩니다. co-consult의 분석 단계에 약 15~20분, co-deck의 발표자료 제작에 약 15~25분이 걸립니다. 병렬 에이전트 실행 덕분에 이렇게 짧은 시간에 완성됩니다.
@@ -185,8 +185,8 @@
   <p>핸드오프는 다음 세 단계로 진행됩니다.</p>
 
   <div class="flow-box">
-    <div class="step"><strong>1. co-consult에서 research_notes.md 확인</strong> — co-consult 프로젝트 폴더에서 생성된 research_notes.md를 엽니다. 내용이 충분한지, 핵심 정보가 잘 정리되어 있는지 확인합니다.</div>
-    <div class="step"><strong>2. co-deck 프로젝트의 research 폴더에 복사</strong> — research_notes.md 파일을 co-deck 프로젝트의 <code>deliverables/&lt;프로젝트명&gt;/</code> 폴더에 복사합니다.</div>
+    <div class="step"><strong>1. co-consult 보고서 확인</strong> &mdash; deliverables/reports/의 보고서에서 핵심 정보와 출처를 확인합니다.</div>
+    <div class="step"><strong>2. co-deck 입력 준비</strong> &mdash; 보고서 내용을 검토해 co-deck의 deliverables/&lt;project&gt;/research_notes.md에 정리합니다.</div>
     <div class="step"><strong>3. co-deck PM에게 요청</strong> — co-deck 프로젝트의 Claude Desktop App에서 PM에게 "이 연구를 바탕으로 발표자료를 만들어줘"라고 요청합니다.</div>
   </div>
 
@@ -201,7 +201,7 @@
         <strong>보고서 경로 확인</strong> — <code>Projects/co-consult/deliverables/reports/</code> 경로 아래에 생성됩니다.
       </li>
       <li>
-        <strong>파일 내용 검토</strong> — research_notes.md를 열어서 다음 내용이 포함되어 있는지 확인합니다:
+        <strong>보고서를 열어 다음 내용을 확인합니다:</strong>
         <ul>
           <li>주제에 대한 핵심 팩트와 통계</li>
           <li>시장 동향 및 인사이트</li>
@@ -213,7 +213,7 @@
         <strong>co-deck 프로젝트 열기</strong> — 별도의 Claude Desktop App 창에서 co-deck 프로젝트 폴더를 엽니다.
       </li>
       <li>
-        <strong>research_notes.md 복사</strong> — co-consult의 research_notes.md 내용을 co-deck 프로젝트의 <code>deliverables/&lt;프로젝트명&gt;/</code> 폴더에 <code>research_notes.md</code> 파일로 저장합니다.
+        <strong>보고서를 검토해 co-deck deliverables/&lt;project&gt;/research_notes.md에 입력으로 정리합니다.</strong>
       </li>
       <li>
         <strong>PM에게 요청</strong> — co-deck의 Claude에 다음과 같이 입력합니다:<br>
@@ -263,12 +263,12 @@
         <code>"한국의 배달 앱 시장에 대한 시장 분석을 해줘. 배달의민족, 요기요, 쿠팡이츠의 경쟁 구도와 최근 트렌드를 중심으로."</code>
       </li>
       <li>
-        <strong>research_notes.md와 보고서 내용 확인</strong> (약 3~5분)<br>
-        co-consult의 리서치 에이전트와 분석 에이전트가 작업을 완료하면, <code>research_notes.md</code>와 최종 보고서를 확인합니다. 핵심 통계, 시장 규모, 경쟁사 비교 내용이 포함되어 있는지 검토합니다.
+        <strong>보고서 확인</strong><br>
+        co-consult의 industry-expert와 strategy-analyst가 만든 최종 보고서의 통계, 시장 규모와 경쟁사 비교를 확인합니다.
       </li>
       <li>
-        <strong>co-deck 프로젝트에 핸드오프 (파일 복사)</strong> (약 2분)<br>
-        research_notes.md 파일을 co-deck 프로젝트의 <code>deliverables/&lt;프로젝트명&gt;/</code> 폴더에 복사합니다. 파일 이름은 <code>research_notes.md</code>로 그대로 사용합니다.
+        <strong>co-deck 입력 작성</strong><br>
+        보고서 내용과 출처를 검토해 직접 또는 PM에게 요청하여 <code>deliverables/&lt;프로젝트명&gt;/research_notes.md</code>를 새로 작성합니다. 강의 개요(주제·청중·목적·슬라이드 수·프로필), 핵심 메시지, 주요 개념, 출처 URL이 있는 데이터·통계, 사례, 참고자료를 포함하세요.
       </li>
       <li>
         <strong>co-deck PM에게 요청</strong> (약 1분)<br>
@@ -388,7 +388,7 @@
   <h3>각 단계에서 확인할 점</h3>
 
   <ul>
-    <li><strong>co-consult 분석 단계</strong> — research_notes.md에 출처가 명확한지, 핵심 통계 숫자가 있는지 확인합니다. 신뢰할 수 없는 출처가 포함되어 있으면 이 단계에서 수정하는 것이 좋습니다.</li>
+    <li>co-consult 보고서의 출처와 핵심 통계를 확인하고 신뢰할 수 없는 내용을 수정합니다.</li>
     <li><strong>핸드오프 단계</strong> — 파일 경로가 정확한지, 파일 내용이 완전히 복사되었는지 확인합니다. 파일이 손상되면 co-deck의 PM이 내용을 읽지 못합니다.</li>
     <li><strong>Gate 2</strong> — slide_deck.md의 슬라이드 순서가 논리적인지, 각 슬라이드의 핵심 메시지가 명확한지 확인합니다. 이때 수정 요청을 하면 스토리라인 에이전트가 다시 내용을 구성합니다.</li>
     <li><strong>Gate 5</strong> — 샘플 PDF의 레이아웃, 폰트 크기, 색상 대비를 확인합니다. 텍스트가 잘리거나 읽기 어렵다면 이때 피드백을 줍니다.</li>
@@ -417,7 +417,7 @@
   </ul>
 
   <div class="note">
-    co-consult에는 co-deck과 같은 고정된 파이프라인이 없습니다. PM(Engagement Leader)이 인게이지먼트의 요구에 따라 위 전문가들을 그때그때 디스패치합니다.
+    co-consult는 도메인 단계가 있으며 PM이 인게이지먼트에 맞춰 전문가를 배정합니다.
   </div>
 
   <h3>co-deck 전용 에이전트</h3>
@@ -431,13 +431,13 @@
     <li><strong>measure</strong> — HTML 슬라이드 레이아웃 측정. PDF 변환을 위한 픽셀 좌표를 추출합니다.</li>
   </ul>
 
-  <h3>공통 에이전트</h3>
+  <h3>co-deck 에이전트 예</h3>
 
-  <p>두 시스템 모두 다음 에이전트를 공유하거나 비슷한 역할의 에이전트를 보유합니다.</p>
+  <p>다음은 co-deck의 역할 예시입니다. co-consult와 에이전트 이름이 반드시 같지는 않습니다.</p>
 
   <ul>
     <li><strong>PM</strong> — 프로젝트 전체를 오케스트레이션. 에이전트 배치, Gate 관리, 진행 상황 추적을 담당합니다.</li>
-    <li><strong>research</strong> — 웹 검색 및 자료 수집. research_notes.md를 생성합니다.</li>
+    <li>research는 co-deck에서 research_notes.md를 생성합니다.</li>
     <li><strong>source-verifier</strong> — 출처 URL 검증 및 신뢰도 평가.</li>
     <li><strong>storyline</strong> — 내용 구조 설계. slide_deck.md 또는 보고서 구조를 작성합니다.</li>
     <li><strong>html-build</strong> — HTML 파일 생성 (co-deck 전용이지만, 구조는 비슷합니다).</li>
@@ -461,7 +461,7 @@
         <li><strong>workstream-lead</strong> — 워크스트림 조율</li>
         <li><strong>delivery-manager</strong> — 딜리버리 조율</li>
         <li><strong>technology-specialist</strong> — 기술 도입 지원</li>
-        <li><strong>PM (Engagement Leader)</strong> — 오케스트레이션 (고정 파이프라인 없음)</li>
+        <li><strong>PM (Engagement Leader)</strong> &mdash; 조율 (도메인 단계와 승인 게이트)</li>
       </ul>
     </div>
     <div class="col">
@@ -483,7 +483,7 @@
   </div>
 
   <div class="note">
-    공통 에이전트는 역할이 비슷하지만, 각 시스템의 맥락에 맞게 설정이 다릅니다. 예를 들어 co-consult의 research 에이전트는 컨설팅 질문에 초점을 맞추고, co-deck의 research 에이전트는 프레젠테이션에 필요한 정보를 중심으로 수집합니다.
+    co-consult는 industry-expert와 strategy-analyst를 활용하고 co-deck은 research를 활용합니다.
   </div>
 
   <!-- ============================================================ -->
@@ -495,7 +495,7 @@
 
   <h3>핸드오프 전: co-consult 보고서의 품질 확인</h3>
 
-  <p>핸드오프하기 전에 co-consult에서 생성한 research_notes.md의 <strong>품질을 확인</strong>하는 것이 중요합니다. co-deck은 이 파일을 기반으로 슬라이드 내용을 구성하므로, 입력의 품질이 출력의 품질을 결정합니다.</p>
+  <p>인계 전 co-consult 보고서의 출처와 품질을 확인하고 필요한 내용을 co-deck 입력으로 정리하세요.</p>
 
   <ul>
     <li>핵심 팩트와 통계 숫자가 정확한지 확인</li>
@@ -557,7 +557,7 @@
     <div class="kp-title">이 장의 핵심 정리</div>
     <ul>
       <li>co-consult(분석) + co-deck(발표) = 조사부터 프레젠테이션까지 자동화</li>
-      <li>핸드오프는 research_notes.md 파일 복사로 간단히 완료</li>
+      <li>핸드오프는 보고서와 출처를 검토해 co-deck 입력 파일을 새로 작성하는 과정</li>
       <li>PM에게 핵심 메시지와 대상 청중을 명확히 전달하면 결과 품질이 향상</li>
       <li>Gate 2(내용)와 Gate 5(디자인)에서 꼼꼼히 확인하는 것이 핵심</li>
       <li>처음에는 간단한 주제로 연습하고, 점차 복잡한 주제로 도전하세요</li>

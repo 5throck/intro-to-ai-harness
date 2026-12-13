@@ -383,7 +383,7 @@
     <li>L1共通テンプレートの継承（<code>variant.json</code>の<code>inherits_common: "templates/common"</code>）</li>
   </ul>
 
-  <p>現在14個のバリアントテンプレートが存在します：co-abap、co-consult、co-deck、co-design、co-develop、co-export、co-game、co-hr、co-learning、co-news、co-price、co-safety、co-security、co-work。</p>
+  <p>workspaceには16のバリアントがあります: co-abap、co-architect、co-consult、co-deck、co-design、co-develop、co-export、co-game、co-hr、co-learning、co-news、co-price、co-safety、co-security、co-utility、co-work。最新の状態はテンプレート一覧を確認してください。 <a href="https://github.com/5throck/ai-workspace-standards/blob/main/templates/README.md" target="_blank" rel="noopener noreferrer">Template registry</a></p>
 
   <h3>L3 (Project) — 実プロジェクト層</h3>
 
@@ -512,7 +512,7 @@
     <li><code>docs/context.md</code>などプロジェクト固有の設定ファイルを生成</li>
   </ul>
 
-  <p><code>--variant</code>には、co-consultやco-deckを含む現在存在する14個のバリアントのうち1つを指定できます。第6章・第7章の実習で使うco-consult、co-deckの例は、別のリポジトリをクローンするのではなく、公開リポジトリ<code>ai-workspace-standards</code>の中の<code>templates/co-consult/</code>、<code>templates/co-deck/</code>（L2）を上記のコマンドで直接スキャフォールドした結果物です。</p>
+  <p>--variantには生成に対応したテンプレートを指定します。co-consultとco-deckは演習に使えますが、co-utilityはadoption-onlyでnew-projectの対象ではありません。</p>
 
   <h3>上書きルール</h3>
 
@@ -552,7 +552,7 @@
     <li><strong>co-consult</strong> — AIコンサルティング実習用バリアント。企業分析、戦略立案、報告書作成を自動化するエージェントチームを提供します。本ハンドブックの第6章で実習します。</li>
     <li><strong>co-deck</strong> — プレゼンテーション自動化用バリアント。リサーチ → ストーリーライン → デザイン → HTMLビルド → PDF出力までの全パイプラインを自動化します。11段階のワークフローを提供します。</li>
     <li><strong>co-price</strong> — 🔶 Beta。多業種向けの価格管理・コンサルティングシミュレーター。K-Beautyのサンプルデータセットが付属します。</li>
-    <li><strong>co-safety</strong> — 🔶 Beta。EHS/GxPコンプライアンスプラットフォームのワークフロー。40以上の専門エージェント（緊急対応、コンプライアンス、法務、教育、PSM、リスク、監査など）を含みます。</li>
+    <li><strong>co-safety</strong> — ✅ Stable。EHS/GxPコンプライアンスプラットフォームのワークフロー。40以上の専門エージェント（緊急対応、コンプライアンス、法務、教育、PSM、リスク、監査など）を含みます。</li>
     <li><strong>co-learning</strong> — 🔶 Beta。個人向けAI教育コースの運用のための学習バリアントです。最小3エージェント構成（pm、exam-bank-steward、i18n-specialist）と<code>exam-bank-operations</code>スキルを備えます。</li>
     <li>他にもco-abap、co-design、co-develop、co-export、co-game、co-hr、co-news、co-security、co-workなど、それぞれ異なる目的のバリアントがあります。</li>
   </ul>

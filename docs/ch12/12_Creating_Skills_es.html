@@ -102,8 +102,8 @@
       <h4>L0 — Workspace (espacio de trabajo)</h4>
       <ul>
         <li>Ubicación: <code>skills/&lt;name&gt;/SKILL.md</code></li>
-        <li>Alcance: disponible en todos los proyectos</li>
-        <li>Prioridad: la más alta (prioridad 1)</li>
+        <li>Ámbito: recursos propiedad de la raíz del workspace</li>
+        <li>Ámbito de propiedad y entrega; no prioridad de ejecución</li>
         <li>Ejemplos: <code>sync</code>, <code>security-scan</code></li>
       </ul>
     </div>
@@ -112,7 +112,7 @@
       <ul>
         <li>Ubicación: <code>templates/common/skills/</code></li>
         <li>Alcance: los proyectos derivados de esa plantilla</li>
-        <li>Prioridad: después de L0 (prioridad 2)</li>
+        <li>Ámbito de propiedad y entrega; no prioridad de ejecución</li>
         <li>Ejemplos: skills de validación comunes de la plantilla</li>
       </ul>
     </div>
@@ -124,16 +124,16 @@
       <ul>
         <li>Ubicación: <code>templates/co-*/skills/</code></li>
         <li>Alcance: todos los proyectos generados a partir de esa variante</li>
-        <li>Prioridad: después de L1 (prioridad 3)</li>
+        <li>Ámbito de propiedad y entrega; no prioridad de ejecución</li>
         <li>Ejemplos: skills exclusivas de co-deck</li>
       </ul>
     </div>
     <div class="col">
       <h4>L3 — Proyecto</h4>
       <ul>
-        <li>Ubicación: <code>.claude/skills/</code>, <code>.gemini/skills/</code>, o <code>.codex/skills/</code></li>
+        <li>Ubicación: <code>skills/&lt;name&gt;/SKILL.md</code> del proyecto y espejos de plataforma</li>
         <li>Alcance: solo ese proyecto</li>
-        <li>Prioridad: la más baja (prioridad 4)</li>
+        <li>Ámbito de propiedad y entrega; no prioridad de ejecución</li>
         <li>Ejemplos: hooks exclusivos del proyecto</li>
       </ul>
     </div>
@@ -143,8 +143,8 @@
     <div class="col">
       <h4>Reglas básicas</h4>
       <ul>
-        <li>Si la misma skill existe en varias ubicaciones, se usa la de prioridad 1</li>
-        <li>Las skills L0 se comparten globalmente</li>
+        <li>Resuelve las skills aplicables del workspace, plataforma y plugins en ese orden.</li>
+        <li>Las skills L0 no se entregan automáticamente a todos los proyectos.</li>
         <li>Las skills L2 pertenecen solo a una variante; las L3, solo a un proyecto</li>
         <li>Como principio, evita definiciones duplicadas</li>
       </ul>
@@ -754,7 +754,7 @@ tras terminar un documento.</code></pre>
 
   <h3>Despliegue: sync-skills.ts</h3>
 
-  <p>Las skills L0 (workspace) se sincronizan con las plantillas L1/L2 (<code>templates/common/</code>, <code>templates/co-*/</code>) mediante el script <code>sync-skills.ts</code>. Los proyectos L3 ya creados no son destino de la copia automática: se actualizan mediante el procedimiento de upgrade.</p>
+  <p>sync-skills.ts actualiza espejos de plataforma. La publicación L0→L1 y la sincronización L1→L2 solicitada explícitamente son procedimientos separados. L3 se actualiza mediante upgrade.</p>
 
   
     
@@ -764,9 +764,7 @@ bun scripts/sync-skills.ts</code></pre>
 <button type="button" class="copy-btn">Copiar</button>
 </div>
 
-  <div class="note">
-    Las skills L0 (workspace) están disponibles en todos los proyectos. Las skills L2 (proyecto), en cambio, solo se usan dentro de su proyecto. Cuando crees tu primera skill, conviene registrarla en L0 para que todos los proyectos puedan aprovecharla.
-  </div>
+  <div class="note">Crea cada skill en su ámbito de propiedad. Algunas skills comunes son exclusivas de L1; no todas pertenecen a L0.</div>
 
   <!-- ============================================================ -->
   <!-- SECTION 8: Práctica                                           -->

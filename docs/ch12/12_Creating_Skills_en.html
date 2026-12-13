@@ -102,8 +102,8 @@
       <h4>L0 — Workspace</h4>
       <ul>
         <li>Location: <code>skills/&lt;name&gt;/SKILL.md</code></li>
-        <li>Scope: available in every project</li>
-        <li>Priority: highest (priority 1)</li>
+        <li>Scope: workspace-root-owned assets</li>
+        <li>Ownership and delivery scope; not runtime priority</li>
         <li>Examples: <code>sync</code>, <code>security-scan</code></li>
       </ul>
     </div>
@@ -112,7 +112,7 @@
       <ul>
         <li>Location: <code>templates/common/skills/</code></li>
         <li>Scope: projects derived from that template</li>
-        <li>Priority: after L0 (priority 2)</li>
+        <li>Ownership and delivery scope; not runtime priority</li>
         <li>Examples: template-wide validation skills</li>
       </ul>
     </div>
@@ -124,16 +124,16 @@
       <ul>
         <li>Location: <code>templates/co-*/skills/</code></li>
         <li>Scope: all projects scaffolded from that variant</li>
-        <li>Priority: after L1 (priority 3)</li>
+        <li>Ownership and delivery scope; not runtime priority</li>
         <li>Examples: co-deck-only skills</li>
       </ul>
     </div>
     <div class="col">
       <h4>L3 — Project</h4>
       <ul>
-        <li>Location: <code>.claude/skills/</code>, <code>.gemini/skills/</code>, or <code>.codex/skills/</code></li>
+        <li>Location: the project’s <code>skills/&lt;name&gt;/SKILL.md</code> and platform mirrors</li>
         <li>Scope: that project only</li>
-        <li>Priority: lowest (priority 4)</li>
+        <li>Ownership and delivery scope; not runtime priority</li>
         <li>Examples: project-specific hooks</li>
       </ul>
     </div>
@@ -143,8 +143,8 @@
     <div class="col">
       <h4>Core Rules</h4>
       <ul>
-        <li>If the same skill exists in several locations, priority 1 wins</li>
-        <li>L0 skills are shared globally</li>
+        <li>Resolve matching workspace, platform, then plugin skills.</li>
+        <li>L0 skills are not automatically delivered to every project.</li>
         <li>L2 skills belong to a variant only; L3 skills to a project only</li>
         <li>Avoid duplicate definitions as a principle</li>
       </ul>
@@ -754,7 +754,7 @@ finishing a document.</code></pre>
 
   <h3>Deployment: sync-skills.ts</h3>
 
-  <p>L0 (workspace) skills are synced via the <code>sync-skills.ts</code> script to the L1/L2 templates (<code>templates/common/</code>, <code>templates/co-*/</code>). Already-created L3 projects are not auto-sync targets; they are refreshed through the upgrade procedure.</p>
+  <p>sync-skills.ts updates platform mirrors of workspace skills. L0-to-L1 publishing and explicitly requested L1-to-L2 synchronization follow separate procedures. L3 is refreshed through upgrade.</p>
 
   
     
@@ -764,9 +764,7 @@ bun scripts/sync-skills.ts</code></pre>
 <button type="button" class="copy-btn">Copy</button>
 </div>
 
-  <div class="note">
-    L0 (workspace) skills are available in every project. L2 (project) skills, by contrast, are used only within their project. When you first create a skill, registering it at L0 is recommended so every project can benefit.
-  </div>
+  <div class="note">Create skills at their proper ownership scope. Some common skills are L1-only; not all new skills belong at L0.</div>
 
   <!-- ============================================================ -->
   <!-- SECTION 8: Practice                                           -->

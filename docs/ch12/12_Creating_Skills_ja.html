@@ -102,8 +102,8 @@
       <h4>L0 — ワークスペース（Workspace）</h4>
       <ul>
         <li>場所: <code>skills/&lt;name&gt;/SKILL.md</code></li>
-        <li>範囲: すべてのプロジェクトで使用可能</li>
-        <li>優先度: 最も高い（優先度1）</li>
+        <li>範囲: workspaceルートが所有する資産</li>
+        <li>所有・配布範囲であり実行時の優先順位ではない</li>
         <li>例: <code>sync</code>、<code>security-scan</code></li>
       </ul>
     </div>
@@ -112,7 +112,7 @@
       <ul>
         <li>場所: <code>templates/common/skills/</code></li>
         <li>範囲: そのテンプレートから派生したプロジェクト</li>
-        <li>優先度: L0の次（優先度2）</li>
+        <li>所有・配布範囲であり実行時の優先順位ではない</li>
         <li>例: テンプレート共通の検証スキル</li>
       </ul>
     </div>
@@ -124,16 +124,16 @@
       <ul>
         <li>場所: <code>templates/co-*/skills/</code></li>
         <li>範囲: そのvariantからスキャフォールディングされたすべてのプロジェクト</li>
-        <li>優先度: L1の次（優先度3）</li>
+        <li>所有・配布範囲であり実行時の優先順位ではない</li>
         <li>例: co-deck専用スキル</li>
       </ul>
     </div>
     <div class="col">
       <h4>L3 — プロジェクト（Project）</h4>
       <ul>
-        <li>場所: <code>.claude/skills/</code>、<code>.gemini/skills/</code>、または<code>.codex/skills/</code></li>
+        <li>場所: プロジェクトの<code>skills/&lt;name&gt;/SKILL.md</code>とプラットフォームミラー</li>
         <li>範囲: そのプロジェクトのみ</li>
-        <li>優先度: 最も低い（優先度4）</li>
+        <li>所有・配布範囲であり実行時の優先順位ではない</li>
         <li>例: プロジェクト専用フック</li>
       </ul>
     </div>
@@ -143,8 +143,8 @@
     <div class="col">
       <h4>核心ルール</h4>
       <ul>
-        <li>同じスキルが複数の場所にあれば優先度1が使われる</li>
-        <li>L0スキルはグローバルに共有される</li>
+        <li>該当するworkspace、プラットフォーム、プラグインのスキルを順に確認します。</li>
+        <li>L0スキルはすべてのプロジェクトに自動配布されるわけではありません。</li>
         <li>L2スキルはvariant専用、L3スキルはプロジェクト専用</li>
         <li>重複定義は避けるのが原則</li>
       </ul>
@@ -753,7 +753,7 @@ metadata:
 
   <h3>デプロイ: sync-skills.ts</h3>
 
-  <p>L0（ワークスペース）スキルは<code>sync-skills.ts</code>スクリプトを通じてL1/L2テンプレート（<code>templates/common/</code>、<code>templates/co-*/</code>）に同期されます。すでに作成済みのL3プロジェクトは自動複製の対象ではなく、upgrade手順で更新します。</p>
+  <p>sync-skills.tsはworkspaceスキルのプラットフォームミラーを更新します。L0→L1公開と明示的なL1→L2同期は別の手順です。L3はupgradeで更新します。</p>
 
   
     
@@ -763,9 +763,7 @@ bun scripts/sync-skills.ts</code></pre>
 <button type="button" class="copy-btn">コピー</button>
 </div>
 
-  <div class="note">
-    L0（ワークスペース）スキルはすべてのプロジェクトで使えます。一方、L2（プロジェクト）スキルはそのプロジェクトでのみ使われます。最初にスキルを作るときはL0に登録して、すべてのプロジェクトで活用できるようにするのがおすすめです。
-  </div>
+  <div class="note">スキルは適切な所有範囲に作成します。L1専用の共通スキルもあり、すべてをL0に登録する必要はありません。</div>
 
   <!-- ============================================================ -->
   <!-- SECTION 8: 演習                                               -->

@@ -64,7 +64,7 @@
   <p>The core deliverables produced by co-consult are the report files under <code>deliverables/reports/</code>. They organize the material gathered through web search, the key facts, and the source information. co-deck also produces its research results as markdown documents, so the markdown document format serves as the <strong>shared interface</strong> between the two systems.</p>
 
   <ul>
-    <li><strong>co-consult deliverables</strong> &mdash; research_notes.md, analysis report, market insights</li>
+    <li><strong>co-consult</strong> &mdash; analysis reports and market insights</li>
     <li><strong>co-deck input</strong> &mdash; slide composition based on research_notes.md</li>
     <li><strong>co-deck deliverables</strong> &mdash; slide_deck.md, design_spec.md, HTML slides, PDF</li>
   </ul>
@@ -100,7 +100,7 @@
 
       <!-- research_notes.md -->
       <rect x="50" y="212" width="200" height="22" rx="6" fill="var(--bg-success)" stroke="var(--accent-green)" stroke-width="1.5"/>
-      <text x="150" y="228" text-anchor="middle" font-size="11" font-weight="bold" style="fill:var(--text)">research_notes.md</text>
+      <text x="150" y="228" text-anchor="middle" font-size="11" font-weight="bold" style="fill:var(--text)">Consulting report</text>
 
       <!-- ===== Handoff arrow ===== -->
       <line x1="250" y1="223" x2="350" y2="223" stroke="var(--accent-amber)" stroke-width="2.5" marker-end="url(#arrowAmberInt)" stroke-dasharray="8,4"/>
@@ -163,7 +163,7 @@
     </svg>
   </div>
 
-  <p>As the diagram above shows, once co-consult generates <code>research_notes.md</code>, you simply <strong>hand off</strong> the file to the co-deck project. Once the handoff is complete, co-deck's PM agent automatically carries out the rest of the process.</p>
+  <p>Review the co-consult report in deliverables/reports/ and prepare its contents as co-deck research_notes.md input. The PM coordinates remaining stages and required gates.</p>
 
   <div class="note">
     The whole process takes about <strong>30-45 minutes</strong>. co-consult's analysis phase takes roughly 15-20 minutes, and co-deck's presentation production takes roughly 15-25 minutes. Parallel agent execution is what makes it possible to finish this quickly.
@@ -185,8 +185,8 @@
   <p>The handoff proceeds in the following three steps.</p>
 
   <div class="flow-box">
-    <div class="step"><strong>1. Check research_notes.md in co-consult</strong> &mdash; Open the research_notes.md generated in the co-consult project folder. Check whether the content is sufficient and whether the key information is well organized.</div>
-    <div class="step"><strong>2. Copy it into the co-deck project's research folder</strong> &mdash; Copy the research_notes.md file into the co-deck project's <code>deliverables/&lt;project-name&gt;/</code> folder.</div>
+    <div class="step"><strong>1. Review the co-consult report</strong> &mdash; Check the report in deliverables/reports/ for key information and sources.</div>
+    <div class="step"><strong>2. Prepare co-deck input</strong> &mdash; Review and organize the report in co-deck deliverables/&lt;project&gt;/research_notes.md.</div>
     <div class="step"><strong>3. Ask the co-deck PM</strong> &mdash; In the co-deck project's Claude Desktop App, ask the PM: "Create the presentation materials based on this research."</div>
   </div>
 
@@ -201,7 +201,7 @@
         <strong>Locate the reports</strong> &mdash; They are generated under <code>Projects/co-consult/deliverables/reports/</code>.
       </li>
       <li>
-        <strong>Review the file contents</strong> &mdash; Open research_notes.md and confirm it contains the following:
+        <strong>Open the report and check for:</strong>
         <ul>
           <li>Key facts and statistics about the topic</li>
           <li>Market trends and insights</li>
@@ -213,7 +213,7 @@
         <strong>Open the co-deck project</strong> &mdash; Open the co-deck project folder in a separate Claude Desktop App window.
       </li>
       <li>
-        <strong>Copy research_notes.md</strong> &mdash; Save the contents of co-consult's research_notes.md as a <code>research_notes.md</code> file in the co-deck project's <code>deliverables/&lt;project-name&gt;/</code> folder, keeping the file name unchanged.
+        <strong>Review the report and organize it as co-deck deliverables/&lt;project&gt;/research_notes.md.</strong>
       </li>
       <li>
         <strong>Ask the PM</strong> &mdash; Enter the following in co-deck's Claude:<br>
@@ -263,12 +263,12 @@
         <code>"Run a market analysis of the Korean food delivery app market, focusing on the competitive landscape of Baedal Minjok, Yogiyo, and Coupang Eats and on recent trends."</code>
       </li>
       <li>
-        <strong>Check research_notes.md and the report</strong> (about 3-5 minutes)<br>
-        When co-consult's research agent and analysis agent finish their work, review <code>research_notes.md</code> and the final report. Check that they include the key statistics, the market size, and the competitor comparisons.
+        <strong>Review the report</strong><br>
+        Review the final report produced with co-consult industry-expert and strategy-analyst for statistics, market size, and competitors.
       </li>
       <li>
-        <strong>Hand off to the co-deck project (file copy)</strong> (about 2 minutes)<br>
-        Copy the research_notes.md file into the co-deck project's <code>deliverables/&lt;project-name&gt;/</code> folder. Keep the file name as <code>research_notes.md</code> exactly as it is.
+        <strong>Prepare co-deck input</strong><br>
+        Review the report and its sources, then create <code>deliverables/&lt;project-name&gt;/research_notes.md</code> yourself or ask the PM to prepare it. Include lecture overview (topic, audience, purpose, slide count, and profile settings), core messages, key concepts, data and statistics with source URLs, case studies, and references.
       </li>
       <li>
         <strong>Ask the co-deck PM</strong> (about 1 minute)<br>
@@ -388,7 +388,7 @@
   <h3>What to Check at Each Step</h3>
 
   <ul>
-    <li><strong>co-consult analysis step</strong> &mdash; Check that research_notes.md has clearly identified sources and includes the key statistical figures. If unreliable sources are included, it is best to fix them at this step.</li>
+    <li>Check sources and key statistics in the co-consult report and correct unreliable material.</li>
     <li><strong>Handoff step</strong> &mdash; Verify that the file path is exact and that the file content was copied completely. If the file is damaged, co-deck's PM cannot read the content.</li>
     <li><strong>Gate 2</strong> &mdash; Check that the slide order in slide_deck.md is logical and that each slide's key message is clear. If you request changes here, the storyline agent reorganizes the content.</li>
     <li><strong>Gate 5</strong> &mdash; Check the sample PDF's layout, font sizes, and color contrast. If text is cut off or hard to read, give feedback at this point.</li>
@@ -417,7 +417,7 @@
   </ul>
 
   <div class="note">
-    co-consult has no fixed pipeline like co-deck does. The PM (Engagement Leader) dispatches the specialists above as the engagement demands, moment by moment.
+    co-consult has domain phases; the PM selects specialists according to the engagement.
   </div>
 
   <h3>co-deck-Only Agents</h3>
@@ -431,13 +431,13 @@
     <li><strong>measure</strong> &mdash; Measures the HTML slide layout. Extracts pixel coordinates for PDF conversion.</li>
   </ul>
 
-  <h3>Shared Agents</h3>
+  <h3>co-deck Agent Examples</h3>
 
-  <p>Both systems share the following agents, or hold agents with similar roles.</p>
+  <p>These are co-deck role examples. Agent names do not necessarily match co-consult.</p>
 
   <ul>
     <li><strong>PM</strong> &mdash; Orchestrates the entire project. Handles agent dispatch, gate management, and progress tracking.</li>
-    <li><strong>research</strong> &mdash; Web search and data collection. Generates research_notes.md.</li>
+    <li>research is a co-deck agent that produces research_notes.md.</li>
     <li><strong>source-verifier</strong> &mdash; Validates source URLs and evaluates credibility.</li>
     <li><strong>storyline</strong> &mdash; Designs the content structure. Writes slide_deck.md or the report structure.</li>
     <li><strong>html-build</strong> &mdash; Generates the HTML files (exclusive to co-deck, but the structure is similar).</li>
@@ -461,7 +461,7 @@
         <li><strong>workstream-lead</strong> &mdash; Workstream coordination</li>
         <li><strong>delivery-manager</strong> &mdash; Delivery coordination</li>
         <li><strong>technology-specialist</strong> &mdash; Technology adoption support</li>
-        <li><strong>PM (Engagement Leader)</strong> &mdash; Orchestration (no fixed pipeline)</li>
+        <li><strong>PM (Engagement Leader)</strong> &mdash; Orchestration (domain phases and approval gate)</li>
       </ul>
     </div>
     <div class="col">
@@ -483,7 +483,7 @@
   </div>
 
   <div class="note">
-    The shared agents have similar roles, but their settings differ to fit each system's context. For example, co-consult's research agent focuses on the consulting questions, while co-deck's research agent collects information centered on what the presentation needs.
+    co-consult uses industry-expert and strategy-analyst; co-deck uses research.
   </div>
 
   <!-- ============================================================ -->
@@ -495,7 +495,7 @@
 
   <h3>Before the Handoff: Check the Quality of the co-consult Report</h3>
 
-  <p>Before handing off, it is important to <strong>check the quality</strong> of the research_notes.md generated by co-consult. co-deck builds its slide content from this file, so the quality of the input determines the quality of the output.</p>
+  <p>Before handoff, check the co-consult report’s sources and quality and organize the relevant material as co-deck input.</p>
 
   <ul>
     <li>Confirm the key facts and statistical figures are accurate</li>
@@ -557,7 +557,7 @@
     <div class="kp-title">Chapter Takeaways</div>
     <ul>
       <li>co-consult (analysis) + co-deck (presentation) = automation from research to presentation</li>
-      <li>The handoff completes simply by copying the research_notes.md file</li>
+      <li>The handoff requires reviewing the report and sources and preparing a new co-deck input file</li>
       <li>Clearly conveying the core message and target audience to the PM improves result quality</li>
       <li>Careful review at Gate 2 (content) and Gate 5 (design) is the key</li>
       <li>Start by practicing with simple topics, then take on more complex ones</li>

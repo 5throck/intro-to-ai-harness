@@ -9,6 +9,17 @@ Un manual multilingüe (coreano · inglés · japonés · español) para princip
 
 > **Nota:** El manual en línea está disponible en coreano, inglés, japonés y español a través del selector de idioma integrado en la página.
 
+## 💻 Preparación del entorno
+
+Los scripts de preparación del taller se mantienen en el repositorio separado [5throck/setup](https://github.com/5throck/setup). Clónalo para empezar:
+
+```bash
+git clone https://github.com/5throck/setup.git
+cd setup
+```
+
+Consulta la [guía de instalación](https://5throck.github.io/intro-to-ai-harness/setup/SETUP_es.html) para conocer el proceso completo y los pasos para cada sistema operativo.
+
 ## 📚 Currículo / Contenidos
 - **Cap. 1 · ¿Por qué equipos de agentes de IA?** — Tendencias de la IA, IA única vs. multiagente, concepto de harness
 - **Cap. 2 · Comenzando con Claude Desktop App** — Instalación, suscripción, proyectos, primera conversación, Artifacts
@@ -27,6 +38,10 @@ Un manual multilingüe (coreano · inglés · japonés · español) para princip
 - **Cap. 15 · Próximos pasos** — Comunidad, recursos de aprendizaje, casos de uso, FAQ
 - **Apéndices A–G** — Acceso remoto, Claude Code CLI, backends de bajo costo, datos abiertos coreanos, contexto del repositorio, Hermes Agents y arquitectura del espacio de trabajo
 - **Resumen del curso y guía docente** — Objetivos de aprendizaje, calendario por día, notas para facilitadores
+
+## 📖 Continúa aprendiendo
+
+Después de esta introducción, explora el [Multi-Agent Harness Engineering Handbook](https://5throck.github.io/multi-agent-harness-handbook/) para profundizar en la gobernanza, las variantes del espacio de trabajo y los flujos multiagente prácticos.
 
 ## 🎯 Versiones objetivo
 - Los ejemplos reflejan el entorno descrito en el manual. Las funciones y las políticas pueden cambiar; consulta la documentación oficial y la versión actual de [`ai-workspace-standards`](https://github.com/5throck/ai-workspace-standards) antes de aplicarlas.

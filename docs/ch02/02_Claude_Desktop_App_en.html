@@ -141,7 +141,7 @@
     <tbody>
       <tr>
         <td>Operating system</td>
-        <td>macOS 12+, Windows 10 64-bit, Ubuntu 20.04+</td>
+        <td>macOS 13+, Windows 10 64-bit+, Ubuntu 22.04+ or Debian 12+</td>
         <td>macOS 14+, Windows 11, Ubuntu 22.04+</td>
       </tr>
       <tr>
@@ -162,9 +162,7 @@
     </tbody>
   </table>
 
-  <div class="tip-box">
-    Using Claude Desktop App requires a <strong>Claude Pro or Max subscription</strong>. With the free plan (Free tier) you can only use the Claude.ai web version; Desktop App login is restricted. For how to subscribe, see the "Subscription Plans" section below.
-  </div>
+  <div class="tip-box">Desktop chat is available on the Free plan. Features such as Claude Code may have separate eligibility requirements. <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Claude pricing</a></div>
 
   <!-- MacOS -->
   <div class="platform-block claude">
@@ -207,141 +205,21 @@
     <p>winget is the package manager built into Windows &mdash; a tool that installs and updates programs with a single command.</p>
   </div>
 
-  <!-- Linux -->
   <div class="platform-block claude">
     <div class="platform-block-title">Installing on Linux</div>
-    <p>On Linux there are two installation methods depending on the package format.</p>
-    <h4>Method 1: .deb Package (Debian / Ubuntu)</h4>
-    <div class="code-block">
-<pre><code># 1. Download the .deb file from the download page
-# Get Claude-linux.deb from claude.ai/download
-
-# 2. Install it from the terminal
-sudo dpkg -i Claude-linux.deb
-
-# 3. If dependency problems occur, fix them with the command below
-sudo apt-get install -f</code></pre>
-<button type="button" class="copy-btn">Copy</button>
-</div>
-    <h4>Method 2: .tar.gz Archive (Other Linux)</h4>
-    <div class="code-block">
-<pre><code># 1. Get the .tar.gz file from the download page
-# Get Claude-linux.tar.gz from claude.ai/download
-
-# 2. Extract the archive
-tar xzf Claude-linux.tar.gz
-
-# 3. Run the Claude binary
-./claude</code></pre>
-<button type="button" class="copy-btn">Copy</button>
-</div>
-    <div class="note">
-      The Linux <code>.tar.gz</code> method places the Claude binary manually wherever you like. Put it in a directory such as <code>/opt/claude</code> and add it to PATH, and you can run it from anywhere in the terminal.
-    </div>
+    <p>Follow the official installation guide for supported distributions and current .deb and apt instructions. <a href="https://support.claude.com/en/articles/10065433-install-claude-desktop" target="_blank" rel="noopener noreferrer">Claude Desktop installation</a></p>
+    <ol><li>On Ubuntu or Debian, download the .deb package for your architecture from the official download page.</li><li>In a terminal, change to the download directory and install using the actual file name. The official apt repository also supports regular system updates.</li></ol>
+    <div class="code-block"><pre><code>sudo apt install ./&lt;downloaded-file&gt;.deb</code></pre><button type="button" class="copy-btn">Copy</button></div>
   </div>
 
-  <!-- ================================================================
-       SECTION 3: Subscription Plans
-       ================================================================ -->
   <h2 id="subscription">Subscription Plans</h2>
-
-  <p>To use Claude Desktop App you need a paid subscription plan. Anthropic offers two paid plans.</p>
-
-  <div class="compare-grid">
-    <div class="compare-col">
-      <h4>Claude Pro</h4>
-      <p style="font-size:var(--font-size-small);color:var(--text-dim);margin-bottom:12px;">$20 / month</p>
-      <ul>
-        <li>Access to Claude Desktop App</li>
-        <li>Claude Sonnet 5 as the default model</li>
-        <li>5x more usage per day (compared to free)</li>
-        <li>Access to the Projects feature</li>
-        <li>Access to the Artifacts feature</li>
-        <li>File upload support</li>
-      </ul>
-    </div>
-    <div class="compare-col">
-      <h4>Claude Max</h4>
-      <p style="font-size:var(--font-size-small);color:var(--text-dim);margin-bottom:12px;">$100 / month or $200 / month</p>
-      <ul>
-        <li>Access to Claude Desktop App</li>
-        <li>Priority access to the latest models</li>
-        <li>Far more usage than Pro</li>
-        <li>$200 plan: access to the Claude Opus model</li>
-        <li>Projects feature (more projects)</li>
-        <li>Artifacts feature</li>
-        <li>Priority customer support</li>
-      </ul>
-    </div>
-  </div>
-
-  <h3 id="plan-comparison">Detailed Plan Comparison</h3>
-
-  <p>The table below compares the details of the two plans (3 configurations in total). Monthly fees, usage multipliers, project count limits, and the scope of Opus 5.5 model access can be checked at a glance.</p>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Item</th>
-        <th>Claude Pro</th>
-        <th>Claude Max ($100)</th>
-        <th>Claude Max ($200)</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Monthly fee</td>
-        <td>$20</td>
-        <td>$100</td>
-        <td>$200</td>
-      </tr>
-      <tr>
-        <td>Desktop app</td>
-        <td>Yes</td>
-        <td>Yes</td>
-        <td>Yes</td>
-      </tr>
-      <tr>
-        <td>Usage multiplier</td>
-        <td>5x free</td>
-        <td>~20x free</td>
-        <td>~45x free</td>
-      </tr>
-      <tr>
-        <td>Number of projects</td>
-        <td>Up to 10</td>
-        <td>100+</td>
-        <td>100+</td>
-      </tr>
-      <tr>
-        <td>Extended thinking (Opus 5.5)</td>
-        <td>Limited</td>
-        <td>Expanded</td>
-        <td>Maximum</td>
-      </tr>
-      <tr>
-        <td>Recommended users</td>
-        <td>Beginners, everyday use</td>
-        <td>Serious learners, professionals</td>
-        <td>Heavy users, teams</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="warn">
-    Anthropic periodically adjusts prices and plan details. Always check the latest plans at <a href="https://claude.ai/plans" target="_blank" rel="noopener noreferrer">claude.ai/plans</a> before subscribing.
-  </div>
-
-  <h3>Which Plan Should You Choose?</h3>
-
-  <p>To follow along with this handbook, <strong>Claude Pro ($20/month)</strong> is plenty. Claude Pro offers every core feature of Claude Desktop App and supports more than enough usage for a beginner to learn and practice with Claude.</p>
-
-  <div class="tip-box">
-    If you're just getting started, <strong>try Claude Pro first</strong>. When your usage grows and Pro starts to feel limiting, you can upgrade to Max. Subscriptions can be changed at any time.
-  </div>
+  <p>Desktop chat is available on Free. Pro and Max offer additional capabilities and usage. Model access and limits vary by plan and over time.</p>
+  <h3 id="plan-comparison">Plan comparison</h3>
+  <p>Prices, model availability, and limits can change. Check the official pricing page before subscribing. <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Claude pricing</a></p>
 
   <h3>Getting Your Subscription Started</h3>
 
+  <p>A paid subscription is optional. Use these steps only if you choose to upgrade your account.</p>
   <ol>
     <li>Visit <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">claude.ai</a> and create an Anthropic account (you can also sign up with a Google or Apple account).</li>
     <li>After logging in, click the <strong>profile icon</strong> at the bottom-left of the screen.</li>
@@ -349,20 +227,13 @@ tar xzf Claude-linux.tar.gz
     <li>Enter your payment information and complete the subscription.</li>
   </ol>
 
-  <div class="note">
-    You can manage your subscription at <a href="https://claude.ai/subscribe" target="_blank" rel="noopener noreferrer">claude.ai/subscribe</a>. Changing plans, changing payment methods, and canceling are all handled on this page.
-  </div>
-
-  <!-- ================================================================
-       SECTION 4: Starting Your First Conversation
-       ================================================================ -->
   <h2 id="first-conversation">Starting Your First Conversation</h2>
 
-  <p>Now that Claude Desktop App is installed and your subscription is complete, let's start a conversation with Claude.</p>
+  <p>After installation, sign in to your Anthropic account and start a conversation.</p>
 
   <h3>Launching Claude Desktop App</h3>
 
-  <p>Click the <strong>Claude icon</strong> on your desktop or in your Applications folder to launch the app. The first time you run it, a screen will ask you to log in with your Anthropic account. Log in with the account you created in the "Subscription Plans" section above (or a newly created one).</p>
+  <p>Launch Claude from your desktop or Applications folder and sign in with your Anthropic account.</p>
 
   <!-- INLINE SVG: Claude Desktop App Screen Layout Diagram -->
   <div class="diagram-frame" style="max-width:700px;margin:24px auto;">
@@ -467,16 +338,16 @@ tar xzf Claude-linux.tar.gz
 
   <h3>What Is a Project?</h3>
 
-  <p>A <strong>project</strong> is a feature in Claude Desktop App that groups related conversations together and manages them as one. In an ordinary conversation Claude remembers previous exchanges only up to a point, but when you use a project, all conversations within that project are maintained as a single <strong>context</strong>.</p>
+  <p>A project groups related conversations, knowledge files, and custom instructions.</p>
 
-  <p>For example, suppose you talk with Claude over several days about the topic of "learning AI," asking questions and receiving answers. If you start a new conversation each time, Claude may forget what you learned before. But if you keep everything inside a project, Claude refers to all the conversations in that project and gives consistent answers.</p>
+  <p>Conversations do not automatically share their full context. Add needed information to project knowledge; check the settings and availability of memory features. <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" target="_blank" rel="noopener noreferrer">Claude Projects</a></p>
 
   <h3>Key Project Features</h3>
 
   <ul>
     <li><strong>Project Knowledge</strong> &mdash; Attach relevant files (PDF, code, text) to a project and Claude will answer based on their contents. For example, attach a lecture PDF and Claude can read it and answer questions about it.</li>
     <li><strong>Custom Instructions</strong> &mdash; You can set instructions for Claude per project. Example: "Please always answer in English", "Explain things for beginners", "Keep answers short, within 3 sentences".</li>
-    <li><strong>Conversation grouping</strong> &mdash; Within one project you can create multiple conversations, and each conversation shares the project's context.</li>
+    <li><strong>Conversation grouping</strong> &mdash; Manage multiple conversations in a project with shared knowledge and instructions.</li>
   </ul>
 
   <h3>Practice: Creating an "AI Study" Project</h3>
@@ -522,7 +393,7 @@ AI agent teams in this project.
 What would be the best thing to learn first?</code></pre>
 <button type="button" class="copy-btn">Copy</button>
 </div>
-        <p>Once you've set up a project like this, you can continue all the questions covered in later chapters inside it. Claude will provide deeper answers based on the earlier conversations.</p>
+        <p>Add information needed in a new conversation to project knowledge.</p>
       </div>
     </div>
   </div>

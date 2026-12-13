@@ -121,7 +121,7 @@
     <li><strong>Easy setup</strong> &mdash; installation and activation finish in minutes</li>
     <li><strong>NAT traversal</strong> &mdash; no router configuration changes needed</li>
     <li><strong>Automatic encryption</strong> &mdash; end-to-end encryption via the WireGuard protocol</li>
-    <li>Free &mdash; up to 100 devices at no cost for personal use</li>
+    <li>Check the latest pricing for free-plan user and device limits.</li>
     <li><strong>Cross-platform</strong> &mdash; Windows, macOS, Linux, iOS, and Android supported</li>
   </ul>
 
@@ -130,7 +130,7 @@
   <div class="step-list">
     <div class="step">
       <span class="step-label">1. Sign up for Tailscale</span>
-      &mdash; Visit <a href="https://tailscale.com" target="_blank" rel="noopener noreferrer">tailscale.com</a> and sign up with a Google, Microsoft, GitHub, or email account. The free plan connects <strong>up to 100 devices</strong>, which is more than enough for personal use.
+      &mdash; Sign up for Tailscale and check current plan limits for users and devices. <a href="https://tailscale.com/pricing" target="_blank" rel="noopener noreferrer">Tailscale pricing</a>
     </div>
     <div class="step">
       <span class="step-label">2. Install Tailscale on the host PC</span>
@@ -164,7 +164,7 @@
       <span class="step-label">6. Find the host IP</span>
       &mdash; On the client device, open a terminal or command prompt and check the host IP with the following command:
       <div class="code-block">
-<pre><code>tailscale ip</code></pre>
+<pre><code>tailscale ip &lt;host-name&gt;</code></pre>
 <button class="copy-btn">Copy</button>
 </div>
       <p>You can also check it directly on the host PC:</p>
@@ -189,7 +189,7 @@
   </div>
 
   <div class="tip-box">
-    The Tailscale free plan is very generous. You can connect up to 100 devices, and subnet routing and MagicDNS (automatic name resolution) are included. Personal remote access costs nothing. For details, see <a href="https://tailscale.com/pricing" target="_blank" rel="noopener noreferrer">tailscale.com/pricing</a>.
+    User and device limits and features vary by plan and over time. <a href="https://tailscale.com/pricing" target="_blank" rel="noopener noreferrer">Tailscale pricing</a>
   </div>
 
   <!-- ============================================================
@@ -245,13 +245,9 @@
     </div>
     <div class="step">
       <span class="step-label">4. Check the host IP</span>
-      &mdash; The NoMachine main window shows the host computer's local IP address (e.g., <code>192.168.1.100</code>). Connecting over the internet requires a <strong>public IP address</strong>, or you can use the Tailscale IP address instead.
+      &mdash; Connect the host and client to a private VPN, then run the following command on the host to find its Tailscale IP address.
       <div class="code-block">
-<pre><code># Check the local IP (Windows)
-ipconfig
-
-# Check the local IP (macOS / Linux)
-ifconfig</code></pre>
+<pre><code>tailscale ip -4</code></pre>
 <button class="copy-btn">Copy</button>
 </div>
     </div>
@@ -296,46 +292,24 @@ ifconfig</code></pre>
       &mdash; When you enable Remote Desktop, Windows automatically creates a firewall rule allowing RDP connections on port <strong>3389</strong>. Under <strong>Windows Defender Firewall &rarr; Allow an app or feature through Windows Defender Firewall</strong>, verify that <strong>Remote Desktop</strong> is checked.
     </div>
     <div class="step">
-      <span class="step-label">3. Verify the user account</span>
-      &mdash; Confirm the Windows user account and password you will use to log in remotely. An account with administrator privileges is recommended.
+      <span class="step-label">3. Choose the remote account</span>
+      &mdash; Use a least-privilege account permitted for remote access, a strong password, and Network Level Authentication (NLA).
+    </div>
+    <div class="step">
+      <span class="step-label">4. Connect the private VPN</span>
+      &mdash; Connect both devices to Tailscale. Do not expose or forward RDP port 3389 to the public internet.
+    </div>
+    <div class="step">
+      <span class="step-label">5. Find the host private address</span>
+      &mdash; Find the host’s Tailscale address in the admin console or specify its hostname from the client.
       <div class="code-block">
-<pre><code># Check the current user name
-whoami
-
-# Check system information
-systeminfo | findstr /B /C:"Host Name" /C:"OS Name"</code></pre>
+<pre><code>tailscale ip &lt;host-name&gt;</code></pre>
 <button class="copy-btn">Copy</button>
 </div>
-    </div>
-    <div class="step">
-      <span class="step-label">4. Set up RDP port forwarding (for internet access)</span>
-      &mdash; To connect from outside the local network, your router must forward port <strong>3389</strong> to the host machine's local IP.
-      <ol style="margin-top:8px;">
-        <li>Log in to the router's admin panel (usually <code>192.168.1.1</code> or <code>192.168.0.1</code>).</li>
-        <li>Find the <strong>Port Forwarding</strong> (or <strong>NAT</strong>) section.</li>
-        <li>Create a new rule: external port <strong>3389</strong>, internal port <strong>3389</strong>, internal IP = the desktop's local IP (e.g., <code>192.168.1.100</code>), protocol = <strong>TCP</strong>.</li>
-        <li>Save and apply the rule.</li>
-      </ol>
-    </div>
-    <div class="step">
-      <span class="step-label">5. Find the host's public IP</span>
-      &mdash; On the host computer, open a browser and visit <a href="https://whatismyipaddress.com" target="_blank" rel="noopener noreferrer">whatismyipaddress.com</a> or search for <strong>"what is my IP address"</strong>. Write this address down &mdash; you will use it when connecting from the client.
     </div>
     <div class="step">
       <span class="step-label">6. Connect from the client</span>
-      &mdash; On the remote device, open the Remote Desktop Connection tool.
-      <div class="platform-block claude">
-        <div class="platform-block-title">Windows client</div>
-        <p>Press <code>Win + R</code>, type <code>mstsc</code>, and press Enter. Enter the host's public IP address and click <strong>"Connect"</strong>.</p>
-        <div class="code-block">
-<pre><code>mstsc</code></pre>
-<button class="copy-btn">Copy</button>
-</div>
-      </div>
-      <div class="platform-block claude">
-        <div class="platform-block-title">Mac / iOS / Android</div>
-        <p>Download the free <strong>Microsoft Remote Desktop</strong> app from the App Store or Google Play. Add a new connection using the host's public IP address.</p>
-      </div>
+      &mdash; Enter the host’s Tailscale address in your remote desktop client.
     </div>
   </div>
 
@@ -369,7 +343,7 @@ systeminfo | findstr /B /C:"Host Name" /C:"OS Name"</code></pre>
         </tr>
         <tr>
           <td>Cost</td>
-          <td>Free (100 devices)</td>
+          <td>Check plan pricing</td>
           <td>Free</td>
           <td>Free</td>
         </tr>
@@ -420,7 +394,7 @@ systeminfo | findstr /B /C:"Host Name" /C:"OS Name"</code></pre>
         <li>WireGuard-based encryption</li>
         <li>No port forwarding needed</li>
         <li>Passes through NAT / firewalls</li>
-        <li>Free for up to 100 devices</li>
+    <li>Check the latest pricing for free-plan user and device limits.</li>
         <li>Best for command-line access</li>
         <li>Minimal bandwidth overhead</li>
         <li>The most secure option</li>
@@ -444,7 +418,7 @@ systeminfo | findstr /B /C:"Host Name" /C:"OS Name"</code></pre>
         <li>Built into Windows Pro+</li>
         <li>No extra host software</li>
         <li>Complete desktop environment</li>
-        <li>Port forwarding needed for internet access</li>
+        <li>Use a private VPN for internet access</li>
         <li>Security risk if exposed directly</li>
         <li>Best for pure Windows environments</li>
         <li>Microsoft Remote Desktop client</li>
@@ -504,7 +478,7 @@ systeminfo | findstr /B /C:"Host Name" /C:"OS Name"</code></pre>
       <ul style="margin-top:8px;margin-left:20px;">
         <li><strong>Tailscale</strong>: Both devices must show as online in the Tailscale admin console. Try restarting the Tailscale service.</li>
         <li><strong>NoMachine</strong>: Check that NoMachine is running on the host and that "Allow connections" is enabled in the server settings.</li>
-        <li><strong>RDP</strong>: Check that Remote Desktop is enabled in Windows Settings and that port 3389 is not blocked by your router or ISP.</li>
+        <li><strong>RDP</strong>: Check the Windows firewall and VPN access policy. Do not open RDP to the internet.</li>
       </ul>
     </div>
     <div class="step">
@@ -533,7 +507,7 @@ systeminfo | findstr /B /C:"Host Name" /C:"OS Name"</code></pre>
       &mdash; If the connection is blocked by a firewall:
       <ul style="margin-top:8px;margin-left:20px;">
         <li>In Windows Defender Firewall, check that Tailscale, NoMachine, and Remote Desktop are <strong>"Allowed"</strong>.</li>
-        <li>In the router firewall, check that the required ports are open: Tailscale (handled automatically), NoMachine (port 4000), RDP (port 3389).</li>
+        <li>Check the Windows firewall and VPN access policy. Do not open RDP to the internet.</li>
         <li>On a corporate or school network, the network administrator may be blocking VPN traffic. Contact the administrator or try a different network.</li>
       </ul>
     </div>

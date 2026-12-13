@@ -189,10 +189,10 @@
         <strong>감사(Audit)</strong> &mdash; <code>scripts/audit.ts</code> 스크립트가 워크스페이스 전체를 종합적으로 검사합니다. 파일 구조, 명명 규칙, 프론트매터 완전성, 교차 참조, 계약 준수 여부를 검증합니다. 오류가 있으면 보고되며, 계속하려면 먼저 수정해야 합니다.
       </li>
       <li>
-        <strong>게시(Publish, L0&rarr;L1)</strong> &mdash; L0 워크스페이스 루트 수준에서 변경된 내용이 있으면 L1 공통 템플릿으로 하향 게시됩니다. 이렇게 하면 모든 변형 프로젝트가 최신 표준을 상속받게 됩니다.
+        <strong>게시 단계</strong> &mdash; 적용되는 L0 자산은 L1에 게시합니다. L1에서 L2로는 명시적으로 요청한 범위만 동기화합니다.
       </li>
       <li>
-        <strong>커밋(Commit)</strong> &mdash; 모든 변경 사항이 컨벤셔널 커밋 메시지와 함께 git에 커밋됩니다. 메시지에는 타입 접두어(feat, fix, docs 등), 범위(scope), 변경 내용 설명이 포함됩니다.
+        <strong>대상 커밋</strong> &mdash; 승인된 작업 파일만 스테이징하고 sync가 범위를 지정해 커밋합니다. 다른 세션의 변경은 포함하지 않습니다.
       </li>
       <li>
         <strong>푸시 + PR</strong> &mdash; 커밋이 원격 저장소에 푸시되고, 리뷰를 위한 Pull Request가 자동으로 생성됩니다(또는 기존 PR이 업데이트됨).
@@ -312,9 +312,7 @@
     <li><code>common-contract.json</code>이나 템플릿 파일을 변경한 후</li>
   </ul>
 
-  <div class="note">
-    <strong>모든 작은 변경마다 별도의 sync를 실행할 필요는 없습니다.</strong> 그러나 문서 전용 변경을 포함한 모든 변경은 브랜치와 Pull Request를 통해 <code>main</code>에 반영합니다. lifecycle 대상이 아닌 변경은 필요한 검증을 실행한 뒤 PR로 제출하고, 직접 push로 <code>main</code>을 우회하지 않습니다.
-  </div>
+  <div class="note">문서만 변경한 경우에도 저장소의 브랜치·검증·PR 절차를 따릅니다. automation-engineer가 sync로 대상 파일만 커밋하며, 다른 작업의 변경을 포함하지 않습니다.</div>
 
   <h3 id="worktree-convention">세션별 worktree 규칙(2026-11)</h3>
 
@@ -356,6 +354,8 @@
 
     
     <div class="code-title">필수 Git 명령어</div>
+<div class="note">다음 명령은 일반 Git 개념 예시입니다. 이 workspace에서는 직접 커밋·푸시하지 말고 automation-engineer가 sync 절차를 수행합니다.</div>
+
 <div class="code-block">
 <pre><code># 변경된 파일 확인
 git status
@@ -771,154 +771,25 @@ jobs:
   <!-- ============================================================ -->
   <!-- SECTION 6: How dev-sync.ts Works                              -->
   <!-- ============================================================ -->
-  <h2 id="dev-sync">dev-sync.ts의 작동 원리</h2>
+  <h2 id="dev-sync">dev-sync.ts 작동 방식</h2>
+  <p>dev-sync.ts는 감사, 수명주기 및 게시 단계를 실행합니다. L0 공통 변경의 L1 게시와 L1에서 L2로의 동기화는 별도 정책을 따르며, 모든 L2와 L3에 자동 전파되는 것은 아닙니다. L3 프로젝트는 명시적으로 갱신합니다. <a href="https://github.com/5throck/ai-workspace-standards/blob/main/skills/sync/SKILL.md" target="_blank" rel="noopener noreferrer">sync</a></p>
 
-  <p><code>scripts/dev-sync.ts</code> 스크립트는 sync 파이프라인을 구동하는 TypeScript 구현체입니다. <code>/sync</code> 명령어의 엔진입니다. 내부적으로 무엇을 하는지 알아보겠습니다.</p>
+  <h3>동작 순서</h3>
+  <p>변경 범위를 확인하고 감사와 설계 게이트를 통과한 뒤, 필요한 수명주기 기록과 L0→L1 게시를 수행합니다. L1→L2는 명시적으로 요청한 범위에서만 동기화합니다. 전달된 공통 스크립트는 프로젝트에서 직접 수정하지 말고 해당 확장 훅을 사용하세요.</p>
 
-  <h3>목적</h3>
-
-  <p><code>dev-sync.ts</code>는 3단계 상속 계층 구조에서 변경 사항을 동기화합니다. L0 워크스페이스 루트나 L1 공통 템플릿에서 파일을 수정하면 <code>dev-sync.ts</code>가 변경 사항이 모든 다운스트림 변형 프로젝트(L2)에 올바르게 전파되도록 합니다. L2 변형은 기본 구조를 L0과 L1에서 상속받기 때문에 이 동기화가 없으면 상위의 변경이 이를 의존하는 변형에 절대 도달하지 않습니다.</p>
-
-  <h3>4단계 프로세스</h3>
-
-  <div class="step-list">
-    <ol>
-      <li>
-        <strong>변경 감지</strong> &mdash; 스크립트가 L0 및 L1 파일의 현재 상태를 마지막으로 알려진 상태와 비교합니다. 마지막 sync 이후 추가, 수정, 삭제된 파일을 식별합니다.
-      </li>
-      <li>
-        <strong>계약 검증</strong> &mdash; 전파하기 전에 변경 사항이 공통 계약을 준수하는지 확인합니다. 변경이 계약을 위반하면(예: 다른 프로젝트가 의존하는 파일 이름 변경), 스크립트가 위반을 보고하고 중지합니다.
-      </li>
-      <li>
-        <strong>변경 게시</strong> &mdash; 검증된 변경 사항이 L0에서 L1(또는 L1에서 L2 변형)로 복사됩니다. 스크립트는 공유 업데이트를 적용하면서 변형별 사용자 정의를 보존합니다.
-      </li>
-      <li>
-        <strong>무결성 검증</strong> &mdash; 게시 후 스크립트가 최종 검증을 실행하여 모든 다운스트림 프로젝트가 유효한 상태인지 확인합니다. 상속된 모든 파일이 존재하고 충돌이 없는지 검사합니다.
-      </li>
-    </ol>
-  </div>
-
-  <div class="note">
-    <strong>템플릿 배포와 프로젝트 스냅샷을 구분해야 합니다.</strong> <code>dev-sync.ts</code>는 L0에서 L1·L2 템플릿으로의 배포를 검증하고 수행합니다. 반면 L3 프로젝트는 생성 시점의 스냅샷이므로 자동으로 갱신되지 않습니다. 기존 프로젝트에 변경이 필요하면 업그레이드 절차를 명시적으로 실행하고 결과를 검토합니다.
-  </div>
-
-  <div class="tip-box">
-    <strong><code>dev-sync.ts</code>를 실행하기 전에 항상 작업을 커밋하세요.</strong> sync 스크립트는 저장소의 커밋된 상태에서 작동합니다. 커밋되지 않은 변경이 있으면 스크립트가 예상치 못한 결과를 내거나 올바른 diff를 감지하지 못할 수 있습니다. 먼저 <code>git status</code>를 실행하여 작업 디렉터리가 깨끗한지 확인하거나, sync를 시작하기 전에 모든 미해결 변경을 커밋하세요.
-  </div>
-
-  <h3>dev-sync.ts 수동 실행</h3>
-
-  <p><code>/sync</code>가 전체 파이프라인을 자동으로 실행하지만, 더 많은 제어가 필요할 때 <code>dev-sync.ts</code>를 직접 실행할 수도 있습니다.</p>
-
-    
-    <div class="code-title">dev-sync.ts 실행</div>
-<div class="code-block">
-<pre><code># sync 스크립트 직접 실행
-bun scripts/dev-sync.ts
-
-# 스크립트가 수행하는 작업:
-# 1. L0 및 L1의 변경 사항 감지
-# 2. 공통 계약에 대한 검증
-# 3. 다운스트림 변형에 변경 사항 게시
-# 4. 모든 프로젝트의 무결성 검증
-
-# 도움말 및 사용 가능한 옵션 확인
-bun scripts/dev-sync.ts --help</code></pre>
+  <h2 id="practice">작업 흐름 실습</h2>
+  <p>작업 브랜치에서 파일을 수정하고 git status와 git diff로 범위를 검토합니다. 변경할 파일만 스테이징하고 automation-engineer가 sync 절차로 검사, 범위 지정 커밋, 푸시 및 PR 생성을 진행합니다. sync 전에 직접 커밋할 필요는 없습니다. 병합은 저장소 정책과 승인에 따릅니다.</p>
+  <h3>실습 단계</h3>
+  <p>작업 브랜치 생성 → 대상 파일 수정 → diff 검토 → 대상 파일 스테이징 → automation-engineer의 sync 실행 → PR과 CI 확인 순서로 진행합니다.</p>
+  <div class="code-block">
+<pre><code>git status
+git diff
+git add agents/my-agent.md
+/sync "feat(agent): update configuration"</code></pre>
 <button type="button" class="copy-btn">복사</button>
 </div>
 
-  <div class="warn">
-    <strong>주의:</strong> <code>dev-sync.ts</code> 스크립트는 핵심 동기화 도구입니다. 모든 템플릿과 변형에서 표준화되고 동일하게 유지되어야 합니다. L3 프로젝트에서 이 핵심 스크립트를 직접 수정하는 것은 엄격히 금지됩니다. 변형에 사용자 정의 검사가 필요하면 대신 <code>scripts/audit-variant.ts</code>에 별도의 플러그인 훅 스크립트로 구현해야 합니다.
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- SECTION 7: Practice: Walk Through a Workflow                   -->
-  <!-- ============================================================ -->
-  <h2 id="practice">실습: 워크플로우 직접 체험하기</h2>
-
-  <p>이제 처음부터 끝까지 현실적인 워크플로우를 직접 체험해 보면서 모든 것을 종합해 보겠습니다. 목표: 파일 변경을 하고, 커밋하고, <code>/sync</code>를 실행하여 전체 자동화 파이프라인을 완료하는 것입니다.</p>
-
-  <div class="warn">
-    <strong>시작하기 전에:</strong> <code>git branch</code>로 현재 브랜치를 확인하세요. 변경하기 전에 feature 브랜치(메인 브랜치가 아닌)에 있는지 확인하세요. <code>main</code>에서 직접 작업하면 PR 리뷰 프로세스를 우회하게 되어 불안정성을 초래할 수 있습니다.
-  </div>
-
-  <div class="step-list">
-    <ol>
-      <li>
-        <strong>feature 브랜치를 생성합니다.</strong> 작업용 새 브랜치를 만들어 변경 사항을 메인 브랜치에서 격리하고, 병합 전 리뷰를 가능하게 합니다.
-<div class="code-block">
-<pre><code>git checkout -b pr/20260926-120000-update-agent-tier</code></pre>
-<button type="button" class="copy-btn">복사</button>
-</div>
-      </li>
-      <li>
-        <strong>변경 사항을 적용합니다.</strong> 수정이 필요한 파일을 편집합니다. 예를 들어 에이전트의 티어를 마크다운 파일에서 업데이트하거나, 새 스킬을 추가하거나, 문서 오류를 수정할 수 있습니다. 편집 전에 Version Agent를 사용하여 파일 스냅샷을 만드세요.
-      </li>
-      <li>
-        <strong>변경 사항을 검토합니다.</strong> 커밋하기 전에 무엇을 변경했는지 검토하여 모든 것이 올바른지 확인합니다.
-<div class="code-block">
-<pre><code>git status          # 변경된 파일 확인
-git diff            # 실제 차이점 보기</code></pre>
-<button type="button" class="copy-btn">복사</button>
-</div>
-      </li>
-      <li>
-        <strong>변경 사항을 커밋합니다.</strong> 명확한 컨벤셔널 커밋 메시지로 스테이징하고 커밋합니다.
-<div class="code-block">
-<pre><code>git add agents/my-agent.md
-git commit -m "feat(agent): update tier from low to medium"</code></pre>
-<button type="button" class="copy-btn">복사</button>
-</div>
-      </li>
-      <li>
-        <strong><code>/sync</code>를 실행합니다.</strong> 설명적인 메시지와 함께 sync 명령어를 실행합니다. 파이프라인이 감사를 실행하고, 라이프사이클 레코드를 업데이트하고, 커밋을 푸시하고, PR을 생성합니다.
-<div class="code-block">
-<pre><code>/sync "feat(agent): update tier from low to medium"</code></pre>
-<button type="button" class="copy-btn">복사</button>
-</div>
-      </li>
-      <li>
-        <strong>PR을 검토하고 병합합니다.</strong> PR이 생성되면 GitHub에서 검토합니다. 자동화된 검사를 통과하고 변경 사항이 올바르게 보이면 PR을 메인 브랜치에 병합합니다.
-      </li>
-    </ol>
-  </div>
-
-  <h3>배후에서 일어나는 일</h3>
-
-  <p>이 워크플로우를 따를 때 시스템이 각 단계에서 무엇을 하는지 살펴보겠습니다.</p>
-
-  <div class="flow-box">
-    <div class="step">
-      <strong>사용자:</strong> 브랜치 생성 &rarr; 파일 편집 &rarr; 검토 &rarr; 커밋 &rarr; /sync
-    </div>
-    <div class="step">
-      <strong>시스템 (1단계 &mdash; 라이프사이클):</strong> 에이전트 파일이 변경된 것을 감지 &rarr; <code>docs/lifecycle/agents/</code>의 에이전트 라이프사이클 레코드를 업데이트
-    </div>
-    <div class="step">
-      <strong>시스템 (2단계 &mdash; 감사):</strong> <code>audit.ts</code> 실행 &rarr; 파일 구조, 프론트매터, 명명 규칙 검증 &rarr; 모든 검사 통과
-    </div>
-    <div class="step">
-      <strong>시스템 (3단계 &mdash; 게시):</strong> 변경이 L0 공유 파일에 영향을 미치는지 확인 &rarr; 영향을 미치면 L1 템플릿으로 전파
-    </div>
-    <div class="step">
-      <strong>시스템 (4단계 &mdash; 커밋):</strong> 사용자의 커밋이 이미 기록됨 &rarr; 라이프사이클 파일이 sync 메시지와 함께 커밋됨
-    </div>
-    <div class="step">
-      <strong>시스템 (5단계 &mdash; 푸시 + PR):</strong> GitHub에 푸시 &rarr; "feat(agent): update tier from low to medium" 제목의 PR 생성 &rarr; PR에서 CI 자동 실행
-    </div>
-    <div class="step">
-      <strong>결과:</strong> 변경 사항이 리뷰되고, 테스트되고, 병합 준비 완료 &mdash; 단일 <code>/sync</code> 명령어로 모든 것 완료
-    </div>
-  </div>
-
-  <div class="tip-box">
-    <strong>연습이 완벽을 만듭니다.</strong> 먼저 문서의 오타 수정과 같은 작고 위험도가 낮은 변경으로 이 워크플로우를 시도해 보세요. 전체 사이클(브랜치 생성, 편집, 커밋, /sync, PR 리뷰)에 익숙해지면 새 에이전트 추가나 새 스킬 생성 같은 더 큰 변경도 자신감 있게 도전할 수 있습니다. 자동화가 일상적인 단계를 처리해 주니, 여러분은 창작 작업에 집중할 수 있습니다.
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- CHAPTER NAVIGATION                                            -->
-  <!-- ============================================================ -->
-  <h2 id="standards-operations">표준 운영 원칙: 얇은 지시, 명확한 소유권, PR 기반 변경</h2><p>AGENTS.md는 전체 규칙을 복제하는 파일이 아니라 얇은 디스패처다. 핵심 금지 사항과 읽을 문서의 포인터만 두고, 상세 거버넌스는 단일 출처 문서로 분리한다. 스킬은 L0 표준, L1 템플릿, L2 프로젝트 소유권을 구분해 관리하며, L3 실행 스냅샷은 자동 동기화되지 않는 배포 결과로 취급한다.</p><p>브랜치는 <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code> 형식으로 만들고, <code>/sync</code>가 만든 변경도 반드시 PR로 검토·CI 검증·병합한다.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 스냅샷 → PR"><title>AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 스냅샷 → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 스냅샷 → PR</text></svg></div><div class="keypoints"><div class="kp-title">Checklist</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
+  <h2 id="standards-operations">표준 운영 원칙: 얇은 지시, 명확한 소유권, PR 기반 변경</h2><p>AGENTS.md는 전체 규칙을 복제하는 파일이 아니라 얇은 디스패처다. 핵심 금지 사항과 읽을 문서의 포인터만 두고, 상세 거버넌스는 단일 출처 문서로 분리한다. 스킬은 L0 표준, L1 템플릿, L2 변형 소유권을 구분해 관리하며, L3 프로젝트의 전달 스냅샷은 자동 동기화되지 않는 배포 결과로 취급한다.</p><p>브랜치는 <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code> 형식으로 만들고, <code>/sync</code>가 만든 변경도 반드시 PR로 검토·CI 검증·병합한다.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 프로젝트 스냅샷 → PR"><title>AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 프로젝트 스냅샷 → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 프로젝트 스냅샷 → PR</text></svg></div><div class="keypoints"><div class="kp-title">Checklist</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
   <div class="chapter-nav">
     <a href="../ch13/13_Building_Agent_Team.html" class="prev">
       <div class="dir">&larr; 이전 장</div>

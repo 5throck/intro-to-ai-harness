@@ -46,9 +46,9 @@
        ============================================================ -->
   <h2 id="why-low-cost">1. Why Low-Cost Backends?</h2>
 
-  <p>Claude Code uses Anthropic's Claude models as its default backend. A Claude Pro subscription costs <strong>$20</strong> per month and, as a flat-rate plan, allows a fixed number of questions each month. But if you run many projects or need large volumes of code generation, the cost can become a burden.</p>
+  <p>Claude Pro is a subscription. Usage limits vary with the model, conversation length, and time window; there is no fixed monthly question count. <a href="https://support.claude.com/en/articles/8325606-what-is-the-pro-plan" target="_blank" rel="noopener noreferrer">Claude Pro</a></p>
 
-  <p>With an API-based low-cost backend you are billed <strong>only for what you use</strong>, so light usage is far cheaper than Claude Pro. In particular, the Claude Code CLI offers the flexibility to switch to another AI backend simply by changing environment variables.</p>
+  <p>API use may be billed per usage. Compare estimated token consumption and provider pricing with subscription costs.</p>
 
   <div class="flow-box">
     Claude Pro is a <strong>'flat-rate plan'</strong> while API backends are <strong>'pay-as-you-go plans.'</strong> The less you use, the cheaper it gets. An easy way to grasp this is to think of a smartphone plan — it is just like the difference between a flat-rate plan with a fixed monthly data allowance and a pay-as-you-go plan where you pay only for what you consume.
@@ -126,10 +126,10 @@
   <h3>When a Low-Cost Backend Makes Sense</h3>
 
   <ul>
-    <li><strong>High-volume work (batch processing)</strong> — When you run dozens of agent jobs back-to-back (for example, generating multiple chapters of this handbook), pay-as-you-go billing is far cheaper than a flat-rate subscription.</li>
+    <li>Batch costs depend on token usage and provider pricing. Estimate and compare costs first.</li>
     <li><strong>Experimentation and prototyping</strong> — When prototyping a new harness or testing agent configurations, trial and error can consume a lot of tokens. Low-cost backends reduce the cost of experimentation.</li>
     <li><strong>Team or classroom use</strong> — When several people share one workspace, each person can use their own low-cost API key instead of splitting a single Claude Pro seat.</li>
-    <li><strong>Cost control</strong> — With pay-as-you-go billing you can set strict spending limits. Even if an agent loop runs forever, you can never be charged beyond your API key balance.</li>
+    <li>Check the provider’s billing and spending-limit policies and configure alerts and run limits. Do not assume a key balance prevents every overcharge.</li>
   </ul>
 
   <div class="note">

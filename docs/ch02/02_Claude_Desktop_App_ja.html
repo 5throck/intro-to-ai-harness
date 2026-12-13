@@ -141,7 +141,7 @@
     <tbody>
       <tr>
         <td>オペレーティングシステム</td>
-        <td>macOS 12以上、Windows 10 64ビット、Ubuntu 20.04以上</td>
+        <td>macOS 13以上、Windows 10 64ビット以上、Ubuntu 22.04以上またはDebian 12以上</td>
         <td>macOS 14以上、Windows 11、Ubuntu 22.04以上</td>
       </tr>
       <tr>
@@ -162,9 +162,7 @@
     </tbody>
   </table>
 
-  <div class="tip-box">
-    Claude Desktop Appを使うには<strong>Claude ProまたはMaxのサブスクリプション</strong>が必要です。無料プラン（Free tier）ではClaude.aiのウェブ版しか使えず、Desktop Appへのログインは制限されます。登録方法は下記の「サブスクリプションプラン」セクションを参照してください。
-  </div>
+  <div class="tip-box">Freeプランでもデスクトップのチャットを利用できます。Claude Codeなどの機能には別の利用条件がある場合があります。 <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Claude pricing</a></div>
 
   <!-- MacOS -->
   <div class="platform-block claudeapp">
@@ -207,141 +205,21 @@
     <p>wingetはWindowsに内蔵されたパッケージマネージャーで、コマンド一行でプログラムをインストール／更新できるツールです。</p>
   </div>
 
-  <!-- Linux -->
-  <div class="platform-block claudeapp">
+  <div class="platform-block claude">
     <div class="platform-block-title">Linuxへのインストール</div>
-    <p>Linux環境では、パッケージ形式に応じて二つのインストール方法があります。</p>
-    <h4>方法1：.debパッケージ（Debian / Ubuntu）</h4>
-    <div class="code-block">
-<pre><code># 1. ダウンロードページから .deb ファイルをダウンロードします
-# claude.ai/download から Claude-linux.deb を入手します
-
-# 2. ターミナルでインストールします
-sudo dpkg -i Claude-linux.deb
-
-# 3. 依存関係の問題が発生したら、次のコマンドで解決します
-sudo apt-get install -f</code></pre>
-<button type="button" class="copy-btn">コピー</button>
-</div>
-    <h4>方法2：.tar.gzアーカイブ（その他のLinux）</h4>
-    <div class="code-block">
-<pre><code># 1. ダウンロードページから .tar.gz ファイルを入手します
-# claude.ai/download から Claude-linux.tar.gz を受け取ります
-
-# 2. 圧縮を展開します
-tar xzf Claude-linux.tar.gz
-
-# 3. Claudeバイナリを実行します
-./claude</code></pre>
-<button type="button" class="copy-btn">コピー</button>
-</div>
-    <div class="note">
-      Linuxの<code>.tar.gz</code>方式は、Claudeバイナリを好きな場所に手動で配置する方法です。<code>/opt/claude</code>のようなディレクトリに置いてPATHに追加すれば、ターミナルのどこからでも実行できます。
-    </div>
+    <p>対応ディストリビューションと最新の.deb・aptの手順は公式インストールガイドを確認してください。 <a href="https://support.claude.com/en/articles/10065433-install-claude-desktop" target="_blank" rel="noopener noreferrer">Claude Desktop installation</a></p>
+    <ol><li>UbuntuまたはDebianで公式ダウンロードページから使用するアーキテクチャの.debを取得します。</li><li>端末でダウンロード先へ移動し、実際のファイル名を指定してインストールします。公式aptリポジトリを使うとシステム更新で更新できます。</li></ol>
+    <div class="code-block"><pre><code>sudo apt install ./&lt;downloaded-file&gt;.deb</code></pre><button type="button" class="copy-btn">コピー</button></div>
   </div>
 
-  <!-- ================================================================
-       SECTION 3: サブスクリプションプラン
-       ================================================================ -->
-  <h2 id="subscription">サブスクリプションプラン</h2>
-
-  <p>Claude Desktop Appを使うには、有料のサブスクリプションプランが必要です。Anthropicは二つの有料プランを提供しています。</p>
-
-  <div class="compare-grid">
-    <div class="compare-col">
-      <h4>Claude Pro</h4>
-      <p style="font-size:var(--font-size-small);color:var(--text-dim);margin-bottom:12px;">$20 / 月</p>
-      <ul>
-        <li>Claude Desktop Appを使用可能</li>
-        <li>基本モデルはClaude Sonnet 5</li>
-        <li>無料プラン比で一日5倍の会話量</li>
-        <li>プロジェクト機能を使用可能</li>
-        <li>Artifacts機能を使用可能</li>
-        <li>ファイルアップロード可能</li>
-      </ul>
-    </div>
-    <div class="compare-col">
-      <h4>Claude Max</h4>
-      <p style="font-size:var(--font-size-small);color:var(--text-dim);margin-bottom:12px;">$100 / 月 または $200 / 月</p>
-      <ul>
-        <li>Claude Desktop Appを使用可能</li>
-        <li>最新モデルへの優先アクセス</li>
-        <li>Proよりはるかに多い会話量</li>
-        <li>$200プラン：Claude Opusモデルにアクセス</li>
-        <li>プロジェクト機能（より多くのプロジェクト）</li>
-        <li>Artifacts機能</li>
-        <li>優先カスタマーサポート</li>
-      </ul>
-    </div>
-  </div>
-
-  <h3 id="plan-comparison">プラン別詳細比較</h3>
-
-  <p>二つのプラン（全3構成）の詳細を表で比較すると次のとおりです。月額料金、使用量倍率、プロジェクト数の上限、Opus 5.5モデルへのアクセス範囲をひと目で確認できます。</p>
-
-  <table>
-    <thead>
-      <tr>
-        <th>項目</th>
-        <th>Claude Pro</th>
-        <th>Claude Max ($100)</th>
-        <th>Claude Max ($200)</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>月額料金</td>
-        <td>$20</td>
-        <td>$100</td>
-        <td>$200</td>
-      </tr>
-      <tr>
-        <td>デスクトップアプリ</td>
-        <td>可能</td>
-        <td>可能</td>
-        <td>可能</td>
-      </tr>
-      <tr>
-        <td>使用量倍率</td>
-        <td>無料比5倍</td>
-        <td>無料比約20倍</td>
-        <td>無料比約45倍</td>
-      </tr>
-      <tr>
-        <td>プロジェクト数</td>
-        <td>最大10個</td>
-        <td>100個以上</td>
-        <td>100個以上</td>
-      </tr>
-      <tr>
-        <td>拡張思考（Opus 5.5）</td>
-        <td>制限的</td>
-        <td>拡張</td>
-        <td>最大</td>
-      </tr>
-      <tr>
-        <td>推奨ユーザー</td>
-        <td>入門者、日常的な利用</td>
-        <td>本格的な学習者、専門家</td>
-        <td>利用量の多いユーザー、チーム</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="warn">
-    Anthropicは価格とプランの詳細を定期的に調整しています。登録前に必ず<a href="https://claude.ai/plans" target="_blank" rel="noopener noreferrer">claude.ai/plans</a>で最新のプランを確認してください。
-  </div>
-
-  <h3>どのプランを選ぶべきか？</h3>
-
-  <p>このハンドブックに沿って実習するなら<strong>Claude Pro（$20/月）</strong>で十分です。Claude ProはClaude Desktop Appのすべての主要機能を提供しており、初心者がClaudeを学んで実習するのに適したレベルの会話量をサポートします。</p>
-
-  <div class="tip-box">
-    はじめての方は、まず<strong>Claude Proでお試し</strong>ください。利用量が増えてProでは物足りなくなったと感じたら、MaxにアップグレードすればOKです。サブスクリプションはいつでも変更できます。
-  </div>
+  <h2 id="subscription">サブスクリプション</h2>
+  <p>Freeプランでデスクトップのチャットを利用できます。ProとMaxは追加機能や利用枠を提供します。モデルと制限はプランや時期で異なります。</p>
+  <h3 id="plan-comparison">プラン比較</h3>
+  <p>料金、モデルの提供範囲、制限は変わるため、契約前に公式料金ページを確認してください。 <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Claude pricing</a></p>
 
   <h3>登録開始の手順</h3>
 
+  <p>有料プランは任意です。アカウントをアップグレードする場合のみ次の手順を使います。</p>
   <ol>
     <li><a href="https://claude.ai" target="_blank" rel="noopener noreferrer">claude.ai</a>にアクセスしてAnthropicアカウントを作成します（GoogleまたはAppleアカウントでの登録も可能）。</li>
     <li>ログイン後、画面左下の<strong>プロフィールアイコン</strong>をクリックします。</li>
@@ -349,20 +227,13 @@ tar xzf Claude-linux.tar.gz
     <li>支払い情報を入力して登録を完了します。</li>
   </ol>
 
-  <div class="note">
-    サブスクリプションの管理は<a href="https://claude.ai/subscribe" target="_blank" rel="noopener noreferrer">claude.ai/subscribe</a>で行えます。プラン変更、支払い方法の変更、解約はすべてこのページで処理できます。
-  </div>
-
-  <!-- ================================================================
-       SECTION 4: 最初の会話を始める
-       ================================================================ -->
   <h2 id="first-conversation">最初の会話を始める</h2>
 
-  <p>Claude Desktop Appのインストールと登録が済んだら、いよいよClaudeとの会話を始めてみましょう。</p>
+  <p>インストール後、Anthropicアカウントでログインして会話を始めます。</p>
 
   <h3>Claude Desktop Appの起動</h3>
 
-  <p>デスクトップまたはアプリケーションフォルダで<strong>Claudeアイコン</strong>をクリックしてアプリを起動します。初回起動時にはAnthropicアカウントでのログインを求められます。前の「サブスクリプションプラン」セクションで作成したアカウント（または新しく作成したアカウント）でログインしてください。</p>
+  <p>デスクトップまたはアプリケーションフォルダからClaudeを起動し、Anthropicアカウントでログインします。</p>
 
   <!-- INLINE SVG: Claude Desktop App Screen Layout Diagram -->
   <div class="diagram-frame" style="max-width:700px;margin:24px auto;">
@@ -467,16 +338,16 @@ tar xzf Claude-linux.tar.gz
 
   <h3>プロジェクトとは？</h3>
 
-  <p><strong>プロジェクト（Project）</strong>は、Claude Desktop Appで関連する会話をひとまとめに管理できる機能です。通常の会話では、Claudeは前の会話の内容をある程度までしか覚えていませんが、プロジェクトを使うと、そのプロジェクトのすべての会話が一つの<strong>コンテキスト</strong>（文脈）として維持・管理されます。</p>
+  <p>プロジェクトは関連する会話、知識ファイル、カスタム指示をまとめます。</p>
 
-  <p>例えば、「AI学習」というテーマでClaudeと会話しながら数日かけて質問と回答を重ねるとき、毎回新しい会話を始めると、Claudeは前に学んだ内容を忘れてしまうことがあります。しかしプロジェクトに入れておけば、Claudeはそのプロジェクトのすべての会話を参照して、一貫性のある回答をしてくれます。</p>
+  <p>会話の内容が別の会話へ自動的にすべて共有されるわけではありません。必要な情報はプロジェクト知識に追加し、メモリ機能の設定と利用条件を確認してください。 <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" target="_blank" rel="noopener noreferrer">Claude Projects</a></p>
 
   <h3>プロジェクトの主な機能</h3>
 
   <ul>
     <li><strong>プロジェクトナレッジ（Project Knowledge）</strong> &mdash; プロジェクトに関連ファイル（PDF、コード、テキスト）を添付すると、Claudeがそのファイルの内容に基づいて回答します。例えば講義資料のPDFを添付すれば、Claudeがその資料を読んで質問に答えてくれます。</li>
     <li><strong>カスタム指示（Custom Instructions）</strong> &mdash; プロジェクトごとにClaudeへの指示を設定できます。例：「常に日本語でお答えください」「初心者向けの説明をしてください」「回答は3文以内で短くしてください」。</li>
-    <li><strong>会話のグループ化</strong> &mdash; 一つのプロジェクトの中で複数の会話を作れます。各会話はプロジェクトのコンテキストを共有します。</li>
+    <li><strong>会話の整理</strong> &mdash; 共有の知識と指示を使いながら複数の会話を管理できます。</li>
   </ul>
 
   <h3>実践：「AI学習」プロジェクトを作る</h3>
@@ -517,7 +388,7 @@ AIエージェントチームについて学びたいです。
 何から学ぶのが良いでしょうか？</code></pre>
 <button type="button" class="copy-btn">コピー</button>
 </div>
-        <p>このようにプロジェクトを作っておけば、以降の章で学ぶ質問をすべてこのプロジェクトの中で続けられます。Claudeは過去の会話をもとに、より深い回答を提供してくれるでしょう。</p>
+        <p>新しい会話に必要な情報はプロジェクト知識に追加してください。</p>
       </div>
     </div>
   </div>

@@ -46,9 +46,9 @@
        ============================================================ -->
   <h2 id="why-low-cost">1. ¿Por qué backends de bajo costo?</h2>
 
-  <p>Claude Code usa por defecto los modelos Claude de Anthropic. La suscripción Claude Pro cuesta <strong>$20</strong> al mes y, como plan de tarifa plana, permite un número fijo de preguntas cada mes. Pero si llevas muchos proyectos adelante o necesitas generar grandes volúmenes de código, el costo puede convertirse en una carga.</p>
+  <p>Claude Pro es una suscripción. Los límites dependen del modelo, la longitud de la conversación y el período; no hay un número fijo mensual de preguntas. <a href="https://support.claude.com/en/articles/8325606-what-is-the-pro-plan" target="_blank" rel="noopener noreferrer">Claude Pro</a></p>
 
-  <p>Con un backend de bajo costo basado en API se factura <strong>solo lo que usas</strong>, así que con poco uso sale mucho más barato que Claude Pro. En particular, la CLI de Claude Code ofrece la flexibilidad de cambiar a otro backend de IA con solo modificar variables de entorno.</p>
+  <p>El uso de API puede cobrarse por consumo. Compara los tokens estimados y las tarifas del proveedor con la suscripción.</p>
 
   <div class="flow-box">
     Claude Pro es un <strong>«plan de tarifa plana»</strong> y los backends de API son <strong>«planes de pago por uso»</strong>. Cuanto menos usas, menos pagas. Se entiende fácil si piensas en un plan de teléfono móvil — es como la diferencia entre un plan de tarifa plana con datos fijos cada mes y un plan de pago por uso donde pagas solo lo que consumas.
@@ -126,10 +126,10 @@
   <h3>Cuándo conviene un backend de bajo costo</h3>
 
   <ul>
-    <li><strong>Trabajo masivo (procesamiento por lotes)</strong> — Cuando ejecutas decenas de tareas de agentes una tras otra (por ejemplo, generar varios capítulos del manual), el pago por uso sale mucho más barato que una suscripción de tarifa plana.</li>
+    <li>El costo de lotes depende de los tokens y las tarifas del proveedor. Estímalo y compáralo primero.</li>
     <li><strong>Experimentación y prototipado</strong> — Al prototipar un nuevo harness o probar configuraciones de agentes, el proceso de ensayo y error puede consumir muchos tokens. Los backends de bajo costo reducen el costo de experimentar.</li>
     <li><strong>Uso en equipo o en clase</strong> — Cuando varias personas comparten un mismo espacio de trabajo, cada quien puede usar su propia clave API de bajo costo en lugar de repartirse un único asiento de Claude Pro.</li>
-    <li><strong>Control de costos</strong> — Con el pago por uso puedes fijar límites de gasto estrictos. Aunque un bucle de agente quede corriendo sin fin, nunca se facturará más allá del saldo de tu clave API.</li>
+    <li>Consulta las políticas de facturación y límites del proveedor y configura alertas y límites de ejecución. No supongas que el saldo de una clave evita todos los cargos adicionales.</li>
   </ul>
 
   <div class="note">

@@ -121,7 +121,7 @@
     <li><strong>Configuración sencilla</strong> &mdash; instalación y activación completadas en minutos</li>
     <li><strong>Atraviesa NAT</strong> &mdash; no hay que cambiar la configuración del router</li>
     <li><strong>Cifrado automático</strong> &mdash; cifrado extremo a extremo mediante el protocolo WireGuard</li>
-    <li>Gratis &mdash; hasta 100 dispositivos sin coste para uso personal</li>
+    <li>Consulta los límites actuales de usuarios y dispositivos del plan gratuito.</li>
     <li><strong>Multiplataforma</strong> &mdash; compatible con Windows, macOS, Linux, iOS y Android</li>
   </ul>
 
@@ -130,7 +130,7 @@
   <div class="step-list">
     <div class="step">
       <span class="step-label">1. Regístrate en Tailscale</span>
-      &mdash; Accede a <a href="https://tailscale.com" target="_blank" rel="noopener noreferrer">tailscale.com</a> y regístrate con una cuenta de Google, Microsoft, GitHub o correo electrónico. El plan gratuito permite conectar <strong>hasta 100 dispositivos</strong>, más que suficiente para uso personal.
+      &mdash; Regístrate en Tailscale y consulta los límites actuales de usuarios y dispositivos. <a href="https://tailscale.com/pricing" target="_blank" rel="noopener noreferrer">Tailscale pricing</a>
     </div>
     <div class="step">
       <span class="step-label">2. Instala Tailscale en el PC anfitrión</span>
@@ -164,7 +164,7 @@
       <span class="step-label">6. Comprueba la IP del anfitrión</span>
       &mdash; En el dispositivo cliente, abre un terminal o símbolo del sistema y comprueba la IP del anfitrión con el siguiente comando:
       <div class="code-block">
-<pre><code>tailscale ip</code></pre>
+<pre><code>tailscale ip &lt;host-name&gt;</code></pre>
 <button class="copy-btn">Copiar</button>
 </div>
       <p>También puedes comprobarla directamente en el PC anfitrión:</p>
@@ -189,7 +189,7 @@
   </div>
 
   <div class="tip-box">
-    El plan gratuito de Tailscale es muy generoso. Permite conectar hasta 100 dispositivos e incluye enrutamiento de subred y MagicDNS (resolución automática de nombres). El acceso remoto personal no cuesta nada. Para más detalles, consulta <a href="https://tailscale.com/pricing" target="_blank" rel="noopener noreferrer">tailscale.com/pricing</a>.
+    Los límites de usuarios y dispositivos y las funciones varían según el plan y la fecha. <a href="https://tailscale.com/pricing" target="_blank" rel="noopener noreferrer">Tailscale pricing</a>
   </div>
 
   <!-- ============================================================
@@ -245,13 +245,9 @@
     </div>
     <div class="step">
       <span class="step-label">4. Comprueba la IP del anfitrión</span>
-      &mdash; En la ventana principal de NoMachine verás la dirección IP local del equipo anfitrión (por ejemplo, <code>192.168.1.100</code>). Para conectarte por internet necesitas una <strong>dirección IP pública</strong>, o bien usar la dirección IP de Tailscale.
+      &mdash; Conecta el anfitrión y el cliente a una VPN privada y ejecuta el siguiente comando en el anfitrión para conocer su IP de Tailscale.
       <div class="code-block">
-<pre><code># Comprobar la IP local (Windows)
-ipconfig
-
-# Comprobar la IP local (macOS / Linux)
-ifconfig</code></pre>
+<pre><code>tailscale ip -4</code></pre>
 <button class="copy-btn">Copiar</button>
 </div>
     </div>
@@ -296,46 +292,24 @@ ifconfig</code></pre>
       &mdash; Al habilitar el Escritorio Remoto, Windows crea automáticamente una regla que permite conexiones RDP en el puerto <strong>3389</strong>. En <strong>Firewall de Windows Defender &rarr; Permitir una aplicación o característica a través del Firewall de Windows Defender</strong>, comprueba que <strong>Escritorio Remoto</strong> esté marcado.
     </div>
     <div class="step">
-      <span class="step-label">3. Verifica la cuenta de usuario</span>
-      &mdash; Confirma la cuenta de usuario y contraseña de Windows que usarás para iniciar sesión en remoto. Se recomienda una cuenta con privilegios de administrador.
+      <span class="step-label">3. Elige la cuenta remota</span>
+      &mdash; Usa una cuenta con los permisos mínimos necesarios, una contraseña segura y la autenticación a nivel de red (NLA).
+    </div>
+    <div class="step">
+      <span class="step-label">4. Conecta la VPN privada</span>
+      &mdash; Conecta ambos dispositivos a Tailscale. No expongas ni reenvíes el puerto RDP 3389 a internet.
+    </div>
+    <div class="step">
+      <span class="step-label">5. Identifica la dirección privada del anfitrión</span>
+      &mdash; Consulta la dirección Tailscale del anfitrión en la consola o indica su nombre desde el cliente.
       <div class="code-block">
-<pre><code># Comprobar el nombre de usuario actual
-whoami
-
-# Comprobar la información del sistema
-systeminfo | findstr /B /C:"Nombre de host" /C:"Nombre del sistema operativo"</code></pre>
+<pre><code>tailscale ip &lt;host-name&gt;</code></pre>
 <button class="copy-btn">Copiar</button>
 </div>
     </div>
     <div class="step">
-      <span class="step-label">4. Configura el reenvío de puertos RDP (para acceso por internet)</span>
-      &mdash; Para conectarte desde fuera de la red local, el router debe reenviar el puerto <strong>3389</strong> a la IP local de la máquina anfitriona.
-      <ol style="margin-top:8px;">
-        <li>Inicia sesión en el panel de administración del router (normalmente <code>192.168.1.1</code> o <code>192.168.0.1</code>).</li>
-        <li>Busca la sección de <strong>Reenvío de puertos</strong> (o <strong>NAT</strong>).</li>
-        <li>Crea una regla nueva: puerto externo <strong>3389</strong>, puerto interno <strong>3389</strong>, IP interna = la IP local del escritorio (por ejemplo, <code>192.168.1.100</code>), protocolo = <strong>TCP</strong>.</li>
-        <li>Guarda y aplica la regla.</li>
-      </ol>
-    </div>
-    <div class="step">
-      <span class="step-label">5. Averigua la IP pública del anfitrión</span>
-      &mdash; En el equipo anfitrión, abre el navegador y visita <a href="https://whatismyipaddress.com" target="_blank" rel="noopener noreferrer">whatismyipaddress.com</a> o busca <strong>"cuál es mi dirección IP"</strong>. Anota esta dirección — la usarás al conectarte desde el cliente.
-    </div>
-    <div class="step">
-      <span class="step-label">6. Conéctate desde el cliente</span>
-      &mdash; En el dispositivo remoto, abre la herramienta de Conexión de Escritorio Remoto.
-      <div class="platform-block claude">
-        <div class="platform-block-title">Cliente Windows</div>
-        <p>Pulsa <code>Win + R</code>, escribe <code>mstsc</code> y pulsa Enter. Introduce la IP pública del anfitrión y pulsa <strong>"Conectar"</strong>.</p>
-        <div class="code-block">
-<pre><code>mstsc</code></pre>
-<button class="copy-btn">Copiar</button>
-</div>
-      </div>
-      <div class="platform-block claude">
-        <div class="platform-block-title">Mac / iOS / Android</div>
-        <p>Descarga la aplicación gratuita <strong>Microsoft Remote Desktop</strong> desde el App Store o Google Play. Añade una conexión nueva con la IP pública del anfitrión.</p>
-      </div>
+      <span class="step-label">6. Conecta desde el cliente</span>
+      &mdash; Introduce la dirección Tailscale del anfitrión en el cliente de escritorio remoto.
     </div>
   </div>
 
@@ -369,7 +343,7 @@ systeminfo | findstr /B /C:"Nombre de host" /C:"Nombre del sistema operativo"</c
         </tr>
         <tr>
           <td>Coste</td>
-          <td>Gratis (100 dispositivos)</td>
+          <td>Consultar precios del plan</td>
           <td>Gratis</td>
           <td>Gratis</td>
         </tr>
@@ -420,7 +394,7 @@ systeminfo | findstr /B /C:"Nombre de host" /C:"Nombre del sistema operativo"</c
         <li>Cifrado basado en WireGuard</li>
         <li>Sin reenvío de puertos</li>
         <li>Atraviesa NAT / cortafuegos</li>
-        <li>Gratis hasta 100 dispositivos</li>
+    <li>Consulta los límites actuales de usuarios y dispositivos del plan gratuito.</li>
         <li>Ideal para acceso por línea de comandos</li>
         <li>Sobrecoste mínimo de ancho de banda</li>
         <li>El método más seguro</li>
@@ -444,7 +418,7 @@ systeminfo | findstr /B /C:"Nombre de host" /C:"Nombre del sistema operativo"</c
         <li>Integrado en Windows Pro+</li>
         <li>Sin software adicional en el anfitrión</li>
         <li>Entorno de escritorio completo</li>
-        <li>Requiere reenvío de puertos para acceso por internet</li>
+        <li>Usa una VPN privada para acceso por internet</li>
         <li>Riesgo de seguridad si se expone directamente</li>
         <li>Ideal para entornos puramente Windows</li>
         <li>Cliente Microsoft Remote Desktop</li>
@@ -504,7 +478,7 @@ systeminfo | findstr /B /C:"Nombre de host" /C:"Nombre del sistema operativo"</c
       <ul style="margin-top:8px;margin-left:20px;">
         <li><strong>Tailscale</strong>: Ambos dispositivos deben aparecer en línea en la consola de administración de Tailscale. Prueba a reiniciar el servicio de Tailscale.</li>
         <li><strong>NoMachine</strong>: Comprueba que NoMachine esté en ejecución en el anfitrión y que "Permitir conexiones" esté activado en la configuración del servidor.</li>
-        <li><strong>RDP</strong>: Comprueba que el Escritorio Remoto esté habilitado en la configuración de Windows y que el puerto 3389 no esté bloqueado por el router o el proveedor.</li>
+        <li><strong>RDP</strong>: Comprueba el firewall de Windows y la política de acceso VPN. No expongas RDP a internet.</li>
       </ul>
     </div>
     <div class="step">
@@ -533,7 +507,7 @@ systeminfo | findstr /B /C:"Nombre de host" /C:"Nombre del sistema operativo"</c
       &mdash; Si un cortafuegos bloquea la conexión:
       <ul style="margin-top:8px;margin-left:20px;">
         <li>En el Firewall de Windows Defender, comprueba que Tailscale, NoMachine y el Escritorio Remoto estén <strong>"Permitidos"</strong>.</li>
-        <li>En el cortafuegos del router, comprueba que los puertos necesarios estén abiertos: Tailscale (se gestiona automáticamente), NoMachine (puerto 4000), RDP (puerto 3389).</li>
+        <li>Comprueba el firewall de Windows y la política de acceso VPN. No expongas RDP a internet.</li>
         <li>En redes corporativas o educativas, el administrador puede estar bloqueando el tráfico VPN. Consulta con el administrador o prueba otra red.</li>
       </ul>
     </div>

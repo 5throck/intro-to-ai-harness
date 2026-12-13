@@ -22,7 +22,7 @@
   <a href="#tips">成功のヒント</a>
   <div class="nav-section">その他の章</div>
   <a href="../ch07/07_Co_Deck_Practice_ja.html">Ch 7 &middot; co-deck: AIプレゼンテーションの実践</a>
-  <a href="../ch11/11_Creating_Agents_ja.html">Ch 9 &middot; エージェントの作成と変更</a>
+  <a href="../ch11/11_Creating_Agents_ja.html">Ch 11 &middot; エージェントの作成と変更</a>
 </nav>
 <main>
  <article class="reading">
@@ -49,7 +49,7 @@
 
   <p>実務でコンサルティングプロジェクトを進めると、一般的に次のような流れになります。まず市場やトピックについて<strong>調査と分析</strong>を行い、その結果をレポートにまとめます。そして、このレポートをもとに<strong>発表資料（プレゼンテーション）</strong>を作成し、ステークホルダーに伝えます。</p>
 
-  <p>co-consultはこの流れのうち<strong>調査と分析</strong>を担当し、co-deckは<strong>発表資料の作成</strong>を担当します。両システムをつなげば、トピックをひとつ入力するだけで、分析レポートからプレゼンテーションまでの一連のプロセスを自動化できます。</p>
+  <p>co-consultは<strong>調査と分析</strong>を、co-deckは<strong>発表資料の作成</strong>を担当します。報告書と出典を確認し、co-deckの入力を手動で準備して必要な承認ゲートを通過します。</p>
 
   <h3>初心者のための例え話</h3>
 
@@ -176,9 +176,9 @@
 
   <h3>現在のハンドオフは手動方式</h3>
 
-  <p>co-consultとco-deckは、それぞれ独立したプロジェクトとして動作します。現時点では、両システム間の<strong>自動連携機能はまだ提供されていません</strong>。そのため、ユーザーが自分でファイルをコピーし、co-deckに依頼するという<strong>手動ハンドオフ</strong>の作業を経る必要があります。</p>
+  <p>co-consultとco-deckは独立したプロジェクトです。報告書と出典を確認してco-deck用の入力ファイルを新しく作成し、PMに手動で引き継ぎます。</p>
 
-  <p>ただし心配はいりません。手動ハンドオフは数分で終えられる簡単な作業です。ファイルをひとつコピーして、PMに一言頼むだけです。</p>
+  <p>報告書と出典を<code>deliverables/&lt;project&gt;/research_notes.md</code>に整理し、対象読者と目的をPMに伝えます。</p>
 
   <h3>ハンドオフの手順</h3>
 
@@ -330,7 +330,7 @@
       <!-- ===== Step 2: handoff ===== -->
       <rect x="180" y="130" width="100" height="45" rx="8" fill="var(--bg-note)" stroke="var(--accent-amber)" stroke-width="1.5"/>
       <text x="230" y="150" text-anchor="middle" font-size="11" font-weight="bold" style="fill:var(--text)">ハンドオフ</text>
-      <text x="230" y="166" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">ファイルコピー</text>
+      <text x="230" y="166" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">入力を準備</text>
       <line x1="230" y1="175" x2="230" y2="240" stroke="var(--accent-amber)" stroke-width="1.5"/>
       <text x="230" y="190" text-anchor="middle" font-size="9" font-weight="bold" style="fill:var(--accent-amber)">~2分</text>
 
@@ -389,7 +389,7 @@
 
   <ul>
     <li>co-consult報告書の出典と重要な統計を確認し、信頼できない内容を修正します。</li>
-    <li><strong>ハンドオフステップ</strong> &mdash; ファイルパスが正確か、ファイルの内容が完全にコピーされているかを確認します。ファイルが壊れていると、co-deckのPMが内容を読めません。</li>
+    <li><strong>ハンドオフステップ</strong> &mdash; 報告書の出典とco-deck入力ファイルのパス・内容を確認します。</li>
     <li><strong>Gate 2</strong> &mdash; slide_deck.mdのスライド順序が論理的か、各スライドの核となるメッセージが明確かを確認します。ここで修正を求めると、storylineエージェントが内容を再構成します。</li>
     <li><strong>Gate 5</strong> &mdash; サンプルPDFのレイアウト、フォントサイズ、色のコントラストを確認します。テキストが切れていたり読みにくかったりする場合は、ここでフィードバックします。</li>
   </ul>
@@ -517,8 +517,8 @@
   <p>co-deckでは<strong>Theme（HTML構造）</strong>と<strong>Style（CSSスタイル）</strong>を選択できます。ハンドオフを始める前にこの二つを決めておけば、PMがStage 0の設定作業を素早く進められます。</p>
 
   <ul>
-    <li><strong>Theme</strong> &mdash; <code>pitch-enhanced</code>（ビジネスプレゼンテーション）、<code>outline</code>（講義・教育向け）など全5種</li>
-    <li><strong>Style</strong> &mdash; 色、フォントなどの視覚スタイル（例: <code>premium-dark</code>、<code>academic</code>）など全5種</li>
+    <li><strong>Theme</strong> &mdash; <code>pitch-enhanced</code>（ビジネスプレゼンテーション）、<code>outline</code>（講義・教育向け）など全6種</li>
+    <li><strong>Style</strong> &mdash; 色、フォントなどの視覚スタイル（例: <code>premium-dark</code>、<code>academic</code>）など全6種</li>
   </ul>
 
   <div class="note">
@@ -572,9 +572,9 @@
       <div class="dir">&larr; 前の章</div>
       <div class="ttl">Ch 7 &middot; co-deck: AIプレゼンテーションの実践</div>
     </a>
-    <a href="../ch11/11_Creating_Agents_ja.html" class="next" style="margin-left:auto;">
+    <a href="../ch09/09_Design_Foundation_ja.html" class="next" style="margin-left:auto;">
       <div class="dir">次の章 &rarr;</div>
-      <div class="ttl">Ch 9 &middot; エージェントの作成と変更</div>
+      <div class="ttl">Ch 9 &middot; デザイン基盤</div>
     </a>
   </div>
    <footer>

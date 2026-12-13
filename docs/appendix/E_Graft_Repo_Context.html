@@ -45,7 +45,7 @@
   </div>
 
   <div class="note">
-    <strong>2026-11 새 소식:</strong> 도구 이름이 바뀌었습니다. trail은 graft 0.28의 벤더 리네임입니다(설치: <code>npm i -g @trailhq/trail-code</code>, graft 시절 패키지 <code>@nanonets/graft</code>도 여전히 설치됩니다). 이 별첨의 내용은 그대로 유효하고 명령어 접두사만 <code>trail</code>이 됩니다: <code>trail map</code>, <code>trail ask</code>, <code>trail grep</code>, <code>trail skeleton</code>, <code>trail callers</code>, <code>trail build</code>. MCP 도구 이름은 벤더의 graft 표기를 그대로 유지합니다(<code>graft_find_code</code>, <code>graft_find_all</code>, <code>graft_trace_calls</code>, <code>graft_file_api</code>, <code>graft_repo_map</code>) — 벤더 내부 표면이라 워크스페이스가 바꾸지 않습니다. 정책: ADR-0076, 마이그레이션 설계: 업스트림 워크스페이스의 <code>docs/designs/2026-10-31-graft-trail-migration-design.md</code>.
+    <strong>2026-11 새 소식:</strong> 도구 이름이 바뀌었습니다. trail은 graft 0.28의 벤더 리네임입니다(설치: <code>npm i -g @trailhq/trail-code</code>, graft 시절 패키지 <code>@nanonets/graft</code>도 여전히 설치됩니다). 이 별첨의 내용은 그대로 유효하고 명령어 접두사만 <code>trail</code>이 됩니다: <code>trail map</code>, <code>trail ask</code>, <code>trail grep</code>, <code>trail skeleton</code>, <code>trail callers</code>, <code>trail build</code>. 현재 MCP 도구 이름의 예시는 다음과 같습니다(<code>trail_find_code</code>, <code>trail_find_all</code>, <code>trail_trace_calls</code>, <code>trail_file_api</code>, <code>trail_repo_map</code>) — 설치된 호스트와 버전에서 제공하는 이름을 확인하세요. 정책: ADR-0076, 마이그레이션 설계: 업스트림 워크스페이스의 <code>docs/designs/2026-10-31-graft-trail-migration-design.md</code>.
   </div>
 
   <!-- ============================================================
@@ -62,7 +62,7 @@
   <p>trail은 두 가지 방식으로 쓸 수 있습니다:</p>
   <ul>
     <li><strong>CLI</strong> — 터미널에서 <code>trail &lt;subcommand&gt;</code> 형태로 직접 실행</li>
-    <li><strong>MCP 도구</strong> — 호스트(Claude Code 등)가 <code>graft_find_code</code>, <code>graft_find_all</code>, <code>graft_trace_calls</code>, <code>graft_file_api</code>, <code>graft_repo_map</code> 같은 도구를 노출하는 경우, 같은 그래프를 도구 호출로 조회(도구 이름은 벤더의 graft 표기를 유지)</li>
+    <li><strong>MCP 도구</strong> — 호스트(Claude Code 등)가 <code>trail_find_code</code>, <code>trail_find_all</code>, <code>trail_trace_calls</code>, <code>trail_file_api</code>, <code>trail_repo_map</code> 같은 도구를 노출하는 경우, 같은 그래프를 도구 호출로 조회(설치된 호스트의 도구 이름 확인)</li>
   </ul>
 
   <div class="note">
@@ -195,17 +195,17 @@ trail callers formatCurrency --depth all</code></pre>
         </tr>
       </thead>
       <tbody>
-        <tr><td><code>trail ask</code></td><td><code>graft_find_code</code></td></tr>
-        <tr><td><code>trail grep</code></td><td><code>graft_find_all</code></td></tr>
-        <tr><td><code>trail callers</code></td><td><code>graft_trace_calls</code></td></tr>
-        <tr><td><code>trail skeleton</code></td><td><code>graft_file_api</code></td></tr>
-        <tr><td><code>trail map</code></td><td><code>graft_repo_map</code></td></tr>
+        <tr><td><code>trail ask</code></td><td><code>trail_find_code</code></td></tr>
+        <tr><td><code>trail grep</code></td><td><code>trail_find_all</code></td></tr>
+        <tr><td><code>trail callers</code></td><td><code>trail_trace_calls</code></td></tr>
+        <tr><td><code>trail skeleton</code></td><td><code>trail_file_api</code></td></tr>
+        <tr><td><code>trail map</code></td><td><code>trail_repo_map</code></td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="tip-box">
-    호출 관계(누가 무엇을 부르는지) 같은 엣지 정보는 <strong>그래프에만 존재</strong>합니다 — 노드 마크다운 파일을 직접 읽어서는 알 수 없습니다. <code>trail callers</code> / <code>graft_trace_calls</code>가 이런 엣지를 읽는 유일한 방법입니다.
+    호출 관계(누가 무엇을 부르는지) 같은 엣지 정보는 <strong>그래프에만 존재</strong>합니다 — 노드 마크다운 파일을 직접 읽어서는 알 수 없습니다. <code>trail callers</code> / <code>trail_trace_calls</code>가 이런 엣지를 읽는 유일한 방법입니다.
   </div>
 
   <!-- ============================================================
@@ -260,7 +260,7 @@ trail callers formatCurrency --depth all</code></pre>
     <strong>2026-09-20부터:</strong> 새 프로젝트를 만들 때(<code>new-project.ts</code>)는 스캐폴딩 과정에서 그래프가 자동으로 빌드됩니다. 전역 설치된 명령을 먼저 사용하고, 없으면 <code>bunx</code>로 대체 실행합니다. 즉 새로 만든 프로젝트는 처음부터 <code>trail ask</code>로 질문할 수 있습니다.
   </div>
     <p><strong>2026-10 업데이트:</strong> 워크스페이스 자체는 더 이상 graft 통합 파일을 템플릿으로 배포하지 않습니다. 스킬은 frontmatter에 <code>mirror: false</code>, <code>l2_propagate: false</code>로 표시되고, 스캐폴딩된 <code>AGENTS.md</code>에는 미리 렌더링된 graft 블록이 들어가지 않습니다 &mdash; 그래프 표면은 도구 소유이므로 체크아웃에서 <code>trail init</code>을 한 번 실행하면 생성됩니다. 위의 스캐폴딩 시점 그래프 빌드는 이전과 동일하게 동작합니다.</p>
-    <p><strong>2026-11 업데이트:</strong> 스킬도 벤더 리네임을 따라 <code>skills/graft</code>가 <code>skills/trail</code>로 바뀌었습니다. <code>trail init</code>(<code>trail upgrade</code> 안에서도 실행됨)가 저장소 단위 마이그레이션을 마무리합니다 — 명령어 블록 마커 교체, 그래프 인덱스를 <code>.trail/cache/</code>로 이동, 헬퍼 훅을 <code>.trail/hook.cjs</code>로 교체, 추적 중이던 <code>.mcp.json</code> 시드 삭제. 체크아웃 상태는 <code>trail check</code>와 <code>ls .trail/cache/INDEX.md</code>로 확인하세요.</p>
+    <p><strong>2026-11 업데이트:</strong> 스킬도 벤더 리네임을 따라 <code>skills/graft</code>가 <code>skills/trail</code>로 바뀌었습니다. <code>trail init</code>(<code>trail upgrade</code> 안에서도 실행됨)가 저장소 단위 마이그레이션을 마무리합니다 — 명령어 블록 마커 교체, 그래프 인덱스를 <code>.trail/cache/</code>로 이동, 헬퍼 훅을 <code>.trail/hook.cjs</code>로 교체, 추적 중이던 <code>.mcp.json</code> 시드 삭제. 인덱스 존재 여부는 <code>ls .trail/cache/INDEX.md</code>로 확인하고, 변경과 학습 기록의 충돌은 <code>trail check</code>로 검사하세요.</p>
 
   <div class="flow-box">
     요약하면: <strong>이해하거나 수정할 때 → trail ask</strong>, <strong>전부 찾을 때 → trail grep</strong>, <strong>API를 훑을 때 → trail skeleton</strong>, <strong>영향 범위를 볼 때 → trail callers</strong>, <strong>낯선 저장소를 처음 볼 때 → trail map</strong>. 이 다섯 가지만 기억하면 충분합니다.

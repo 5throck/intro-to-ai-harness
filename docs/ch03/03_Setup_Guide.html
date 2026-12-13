@@ -50,7 +50,7 @@
 
   <h3>필수 구독</h3>
 
-  <p>멀티 에이전트 하네스는 Claude Code를 기반으로 동작하며, Claude Code를 사용하려면 <strong>Claude Pro 또는 Claude Max 구독</strong>이 필요합니다.</p>
+  <p>Claude Code의 사용 가능 플랜과 지원되는 인증 방식은 <a href="https://code.claude.com/docs/en/setup#authenticate">공식 인증 안내</a>에서 확인하세요. Desktop 채팅의 Free 이용 가능 여부와 Claude Code 자격은 별도입니다.</p>
 
   <table>
     <thead>
@@ -113,7 +113,7 @@
       </tr>
       <tr>
         <td>운영체제</td>
-        <td>Windows 10, macOS 12, Ubuntu 20.04</td>
+        <td>Windows 10, macOS 13, Ubuntu 22.04</td>
         <td>최신 버전 권장</td>
       </tr>
     </tbody>
@@ -459,14 +459,31 @@
 
   <p>setup 폴더에 준비된 검증 스크립트를 실행하면 모든 도구의 설치 상태를 한 번에 확인할 수 있습니다.</p>
 
+  <p>검증 스크립트는 Git, GitHub CLI, Bun 외에 Python, uv 및 설정된 도구도 검사합니다. 최신 필수·선택 항목은 setup 저장소를 확인하세요.</p>
+
+  <p>실습용 setup 폴더의 부모에서 setup-repo가 없을 때만 복제합니다.</p>
+
   <div class="code-block">
-<pre><code>git clone https://github.com/5throck/setup.git
-cd setup
-bun setup-common.ts       # 설치 검증 스크립트 실행</code></pre>
+<pre><code>git clone https://github.com/5throck/setup.git setup-repo</code></pre>
 <button class="copy-btn">복사</button>
 </div>
 
-  <p>검증 스크립트는 Git, GitHub CLI, Bun의 설치 여부와 버전, 그리고 GitHub 인증 상태를 확인합니다.</p>
+  <p>setup-repo가 이미 있거나 방금 복제한 경우, 먼저 원격 주소를 확인하세요.</p>
+
+  <div class="code-block">
+<pre><code>git -C setup-repo remote get-url origin</code></pre>
+<button class="copy-btn">복사</button>
+</div>
+
+  <p>결과가 https://github.com/5throck/setup.git 또는 같은 저장소의 SSH 주소가 아니면 중단하세요. 맞으면 검증을 실행합니다. 이미 setup-repo 안에 있다면 원격 주소를 확인한 뒤 마지막 명령만 실행하세요.</p>
+
+  <div class="code-block">
+<pre><code>cd setup-repo
+bun setup-common.ts</code></pre>
+<button class="copy-btn">복사</button>
+</div>
+
+
 
   <h3>검증 결과 예시</h3>
 

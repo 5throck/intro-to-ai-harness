@@ -50,7 +50,7 @@
 
   <h3>必要なサブスクリプション</h3>
 
-  <p>マルチエージェントハーネスはClaude Code上に構築されており、Claude Codeを使用するには<strong>Claude ProまたはClaude Maxサブスクリプション</strong>が必要です。</p>
+  <p>Claude Codeで利用できるプランと認証方法は<a href="https://code.claude.com/docs/en/setup#authenticate">公式認証ガイド</a>で確認してください。Desktopの無料チャットとClaude Codeの利用資格は別です。</p>
 
   <table>
     <thead>
@@ -113,7 +113,7 @@
       </tr>
       <tr>
         <td>オペレーティングシステム</td>
-        <td>Windows 10、macOS 12、Ubuntu 20.04</td>
+        <td>Windows 10、macOS 13、Ubuntu 22.04</td>
         <td>最新バージョンを推奨</td>
       </tr>
     </tbody>
@@ -459,14 +459,31 @@
 
   <p>セットアップフォルダの検証スクリプトは、すべてのツールのインストール状態を一度にチェックします。</p>
 
+  <p>検証スクリプトはGit、GitHub CLI、BunのほかPython、uv、設定されたツールも検査します。必須・任意の最新条件はsetupリポジトリを確認してください。</p>
+
+  <p>実習用setupフォルダーの親から、setup-repoがまだない場合だけクローンします。</p>
+
   <div class="code-block">
-<pre><code>git clone https://github.com/5throck/setup.git
-cd setup
-bun setup-common.ts       # インストール検証スクリプトを実行</code></pre>
+<pre><code>git clone https://github.com/5throck/setup.git setup-repo</code></pre>
 <button class="copy-btn">コピー</button>
 </div>
 
-  <p>検証スクリプトは、Git、GitHub CLI、Bunがインストールされているか、そのバージョンを表示し、GitHub認証ステータスを確認します。</p>
+  <p>setup-repoが既存でもクローン直後でも、まずリモートを確認します。</p>
+
+  <div class="code-block">
+<pre><code>git -C setup-repo remote get-url origin</code></pre>
+<button class="copy-btn">コピー</button>
+</div>
+
+  <p>結果がhttps://github.com/5throck/setup.gitまたは同じリポジトリのSSHアドレスでなければ中止してください。一致すれば検証を実行します。すでにsetup-repo内の場合もリモートを確認し、最後のコマンドだけを実行します。</p>
+
+  <div class="code-block">
+<pre><code>cd setup-repo
+bun setup-common.ts</code></pre>
+<button class="copy-btn">コピー</button>
+</div>
+
+
 
   <h3>検証結果の例</h3>
 

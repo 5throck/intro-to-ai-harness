@@ -45,7 +45,7 @@
   </div>
 
   <div class="note">
-    <strong>2026-11の新情報：</strong>ツールの名前が変わりました。trailはgraft 0.28のベンダーによるリネームです（インストール: <code>npm i -g @trailhq/trail-code</code>。graft時代のパッケージ<code>@nanonets/graft</code>も引き続き解決されます）。この付録の内容はそのまま有効で、コマンドの接頭辞が<code>trail</code>に変わるだけです: <code>trail map</code>、<code>trail ask</code>、<code>trail grep</code>、<code>trail skeleton</code>、<code>trail callers</code>、<code>trail build</code>。MCPツール名はベンダーのgraft表記をそのまま維持します（<code>graft_find_code</code>、<code>graft_find_all</code>、<code>graft_trace_calls</code>、<code>graft_file_api</code>、<code>graft_repo_map</code>）— ベンダー内部のサーフェスであり、こちらでは改名しません。ポリシー: ADR-0076、移行設計: 上流ワークスペースの<code>docs/designs/2026-10-31-graft-trail-migration-design.md</code>。
+    <strong>2026-11の新情報：</strong>ツールの名前が変わりました。trailはgraft 0.28のベンダーによるリネームです（インストール: <code>npm i -g @trailhq/trail-code</code>。graft時代のパッケージ<code>@nanonets/graft</code>も引き続き解決されます）。この付録の内容はそのまま有効で、コマンドの接頭辞が<code>trail</code>に変わるだけです: <code>trail map</code>、<code>trail ask</code>、<code>trail grep</code>、<code>trail skeleton</code>、<code>trail callers</code>、<code>trail build</code>。現在のMCPツール名の例は次のとおりです（<code>trail_find_code</code>、<code>trail_find_all</code>、<code>trail_trace_calls</code>、<code>trail_file_api</code>、<code>trail_repo_map</code>）— インストールしたホストとバージョンで公開される名前を確認してください。ポリシー: ADR-0076、移行設計: 上流ワークスペースの<code>docs/designs/2026-10-31-graft-trail-migration-design.md</code>。
   </div>
 
   <!-- ============================================================
@@ -62,7 +62,7 @@
   <p>trailは2つの方法で使えます：</p>
   <ul>
     <li><strong>CLI</strong> — ターミナルで<code>trail &lt;subcommand&gt;</code>の形式で直接実行</li>
-    <li><strong>MCPツール</strong> — ホスト（Claude Codeなど）が<code>graft_find_code</code>、<code>graft_find_all</code>、<code>graft_trace_calls</code>、<code>graft_file_api</code>、<code>graft_repo_map</code>のようなツールを公開している場合、同じグラフをツール呼び出しで照会（ツール名はベンダーのgraft表記を維持）</li>
+    <li><strong>MCPツール</strong> — ホスト（Claude Codeなど）が<code>trail_find_code</code>、<code>trail_find_all</code>、<code>trail_trace_calls</code>、<code>trail_file_api</code>、<code>trail_repo_map</code>のようなツールを公開している場合、同じグラフをツール呼び出しで照会（インストールしたホストのツール名を確認）</li>
   </ul>
 
   <div class="note">
@@ -195,17 +195,17 @@ trail callers formatCurrency --depth all</code></pre>
         </tr>
       </thead>
       <tbody>
-        <tr><td><code>trail ask</code></td><td><code>graft_find_code</code></td></tr>
-        <tr><td><code>trail grep</code></td><td><code>graft_find_all</code></td></tr>
-        <tr><td><code>trail callers</code></td><td><code>graft_trace_calls</code></td></tr>
-        <tr><td><code>trail skeleton</code></td><td><code>graft_file_api</code></td></tr>
-        <tr><td><code>trail map</code></td><td><code>graft_repo_map</code></td></tr>
+        <tr><td><code>trail ask</code></td><td><code>trail_find_code</code></td></tr>
+        <tr><td><code>trail grep</code></td><td><code>trail_find_all</code></td></tr>
+        <tr><td><code>trail callers</code></td><td><code>trail_trace_calls</code></td></tr>
+        <tr><td><code>trail skeleton</code></td><td><code>trail_file_api</code></td></tr>
+        <tr><td><code>trail map</code></td><td><code>trail_repo_map</code></td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="tip-box">
-    呼び出し関係（誰が何を呼んでいるか）のようなエッジ情報は<strong>グラフにのみ存在</strong>します — ノードのMarkdownファイルを直接読んでもわかりません。<code>trail callers</code> / <code>graft_trace_calls</code>がこのエッジを読む唯一の方法です。
+    呼び出し関係（誰が何を呼んでいるか）のようなエッジ情報は<strong>グラフにのみ存在</strong>します — ノードのMarkdownファイルを直接読んでもわかりません。<code>trail callers</code> / <code>trail_trace_calls</code>がこのエッジを読む唯一の方法です。
   </div>
 
   <!-- ============================================================
@@ -260,7 +260,7 @@ trail callers formatCurrency --depth all</code></pre>
     <strong>2026-09-20から:</strong> 新しいプロジェクトを作るとき(<code>new-project.ts</code>)は、スキャフォールディングの過程でグラフが自動的にビルドされます。グローバルにインストールされたコマンドをまず使い、なければ<code>bunx</code>で代替実行します。つまり、新しく作ったプロジェクトは最初から<code>trail ask</code>で質問できます。
   </div>
     <p><strong>2026-10アップデート：</strong>ワークスペース自体はgraftの統合ファイルをテンプレートとして同梱しなくなりました。スキルはfrontmatterに<code>mirror: false</code>と<code>l2_propagate: false</code>を持ち、スキャフォールドされた<code>AGENTS.md</code>には事前レンダリングされたgraftブロックが入らなくなっています &mdash; グラフのサーフェスはツール所有のため、チェックアウトで一度<code>trail init</code>を実行すれば生成されます。上記のスキャフォールディング時のグラフビルドは以前と同じく動作します。</p>
-    <p><strong>2026-11アップデート：</strong>スキルもベンダーのリネームに従い、<code>skills/graft</code>が<code>skills/trail</code>に変わりました。<code>trail init</code>（<code>trail upgrade</code>の中でも実行されます）がリポジトリ単位のマイグレーションを仕上げます — 命令ブロックのマーカー交換、グラフインデックスの<code>.trail/cache/</code>への移動、ヘルパーフックの<code>.trail/hook.cjs</code>への置き換え、バージョン管理されていた<code>.mcp.json</code>シードの削除。チェックアウトの状態は<code>trail check</code>と<code>ls .trail/cache/INDEX.md</code>で確認できます。</p>
+    <p><strong>2026-11アップデート：</strong>スキルもベンダーのリネームに従い、<code>skills/graft</code>が<code>skills/trail</code>に変わりました。<code>trail init</code>（<code>trail upgrade</code>の中でも実行されます）がリポジトリ単位のマイグレーションを仕上げます — 命令ブロックのマーカー交換、グラフインデックスの<code>.trail/cache/</code>への移動、ヘルパーフックの<code>.trail/hook.cjs</code>への置き換え、バージョン管理されていた<code>.mcp.json</code>シードの削除。インデックスの存在は<code>ls .trail/cache/INDEX.md</code>で確認し、変更と保存済みの学習の衝突は<code>trail check</code>で検査します。</p>
 
   <div class="flow-box">
     まとめると：<strong>理解・修正するとき → trail ask</strong>、<strong>すべて探すとき → trail grep</strong>、<strong>APIをざっと見るとき → trail skeleton</strong>、<strong>影響範囲を見るとき → trail callers</strong>、<strong>初めてのリポジトリを見るとき → trail map</strong>。この5つだけ覚えれば十分です。

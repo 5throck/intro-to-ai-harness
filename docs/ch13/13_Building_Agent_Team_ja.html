@@ -207,7 +207,7 @@
 
   <ul>
     <li><strong>AIレイヤー（Steps 1〜5）</strong> &mdash; Claude（AI）が直接実行するステップです。要件インタビュー、ベンチマーク、診断、提案書の生成、ユーザー承認ゲートを含みます。</li>
-    <li><strong>スクリプトレイヤー（Steps 6〜14）</strong> &mdash; ユーザーが承認した提案書JSONをもとに、<code>bun scripts/team-builder.ts</code>スクリプトがエージェントファイルを自動生成し、システムに登録します。</li>
+    <li><strong>スクリプトレイヤー（Steps 6〜14）</strong> &mdash; ユーザーが承認した提案書JSONをもとに、<code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>スクリプトがエージェントファイルを自動生成し、システムに登録します。</li>
   </ul>
 
   <div class="warning-box">
@@ -394,7 +394,7 @@
   <p>提案書が完成すると、Claudeはユーザーに提案書全体を示して<strong>明示的な承認</strong>を求めます。このステップは<strong>必須ゲート(Mandatory Gate)</strong>であるため、ユーザーが&ldquo;approve&rdquo;と明示的に答えるまで次のステップには進みません。</p>
 
   <div class="warning-box">
-    <strong>承認ゲートのルール：</strong> Claudeは提案書を示した後、「承認」「修正」「キャンセル」のいずれかを選ぶよう案内します。ユーザーが&ldquo;approve&rdquo;と答えると提案書をJSONファイルとして保存し、ユーザーが<code>bun scripts/team-builder.ts</code>を実行するよう案内します。Claudeがスクリプトを直接実行することはありません。
+    <strong>承認ゲートのルール：</strong> Claudeは提案書を示した後、「承認」「修正」「キャンセル」のいずれかを選ぶよう案内します。ユーザーが&ldquo;approve&rdquo;と答えると提案書をJSONファイルとして保存し、ユーザーが<code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>を実行するよう案内します。Claudeがスクリプトを直接実行することはありません。
   </div>
 
   <!-- インラインSVG: 5ステップワークフローダイアグラム -->
@@ -463,7 +463,7 @@
 
   <h3>提案書JSONの構造</h3>
 
-  <p>team-builderが生成する提案書は<strong>JSON形式</strong>で保存されます。このJSONはスクリプトレイヤー（<code>bun scripts/team-builder.ts</code>）の入力として使われます。提案書の主なフィールドは次のとおりです。</p>
+  <p>team-builderが生成する提案書は<strong>JSON形式</strong>で保存されます。このJSONはスクリプトレイヤー（<code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>）の入力として使われます。提案書の主なフィールドは次のとおりです。</p>
 
   <table style="width:100%;border-collapse:collapse;margin:16px 0;">
     <thead>
@@ -514,7 +514,7 @@
 
   <h3>提案書JSONの例</h3>
 
-  <p>次は提案書JSONを簡略化した例です。</p>
+  <p>次は提案書JSONを簡略化した例です。 この省略例はそのまま実行できません。実際の提案書は未使用の変更項目も空配列として含め、検証スキーマを満たす必要があります。</p>
 
   <div class="code-block">
 <pre><code>{
@@ -627,7 +627,7 @@
 
   <h3>提案書JSONから実際のファイルへ</h3>
 
-  <p>ユーザーがStep 5で提案書を承認すると、Claudeは提案書をJSONファイルとして保存します（<code>memory/team-builder-proposal-YYYY-MM-DD.json</code>）。その後ユーザーが<code>bun scripts/team-builder.ts</code>スクリプトを実行すると、スクリプトがJSONを読み込んで<strong>次の作業を自動的に</strong>行います。</p>
+  <p>ユーザーがStep 5で提案書を承認すると、Claudeは提案書をJSONファイルとして保存します（<code>memory/team-builder-proposal-YYYY-MM-DD.json</code>）。その後ユーザーが<code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>スクリプトを実行すると、スクリプトがJSONを読み込んで<strong>次の作業を自動的に</strong>行います。</p>
 
   <div class="step-list">
     <ol>
@@ -757,10 +757,10 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
     <div class="col">
       <h4>Standard</h4>
       <ul>
-        <li><strong>エージェント数:</strong> 5個</li>
+        <li><strong>エージェント数:</strong> 6個</li>
         <li><strong>特徴:</strong> 標準的な多機能チーム</li>
         <li><strong>適する場合:</strong> ほとんどの一般的なプロジェクト</li>
-        <li><strong>構成:</strong> PM + 4個の専門エージェント</li>
+        <li><strong>構成:</strong> PM + 5個の専門エージェント</li>
         <li><strong>利点:</strong> 役割分担が明確で拡張性が高い</li>
       </ul>
     </div>
@@ -770,10 +770,10 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
     <div class="col">
       <h4>Complex Transformation</h4>
       <ul>
-        <li><strong>エージェント数:</strong> 8個</li>
+        <li><strong>エージェント数:</strong> 11個</li>
         <li><strong>特徴:</strong> 大規模な複合チーム</li>
         <li><strong>適する場合:</strong> 組織変革、大型プロジェクト</li>
-        <li><strong>構成:</strong> PM + 7個の専門エージェント</li>
+        <li><strong>構成:</strong> PM + 10個の専門エージェント</li>
         <li><strong>利点:</strong> 複雑な作業を段階的かつ体系的に処理できる</li>
       </ul>
     </div>
@@ -932,7 +932,7 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
         承認 &mdash; 提案書の内容に同意したら&ldquo;approve&rdquo;と答えましょう。Claudeが提案書をJSONファイルとして保存します。
       </li>
       <li>
-        <strong>結果の確認</strong> &mdash; Claudeの案内に従って<code>bun scripts/team-builder.ts</code>を実行し、生成されたエージェントファイルとAGENTS.mdの更新を確認しましょう。
+        <strong>結果の確認</strong> &mdash; Claudeの案内に従って<code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>を実行し、生成されたエージェントファイルとAGENTS.mdの更新を確認しましょう。
       </li>
     </ol>
   </div>
@@ -972,7 +972,7 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
       <li><strong>team-builder</strong>スキルは、AIレイヤー(Claudeが実行)とスクリプトレイヤー(自動スクリプトが実行)の二つのレイヤーで構成されます。安全のため、ユーザーの承認なしにファイルが生成されることはありません。</li>
       <li><strong>5ステップワークフロー:</strong> 要件インタビュー(6つの必須質問) &rarr; ベンチマーク(Web検索) &rarr; 現在のチーム診断(エージェント/スキル/依存関係) &rarr; 提案書生成(JSON) &rarr; ユーザー承認(必須ゲート)。</li>
       <li><strong>提案書JSON</strong>には、作成/転換/削除するエージェント、作成するスキル、ワークフローの段階などの情報が入ります。Claudeが自動生成するため、ユーザーが直接書く必要はありません。</li>
-      <li><strong>スクリプトレイヤー</strong>は、<code>bun scripts/team-builder.ts</code>が提案書JSONを読み込んで、エージェントファイル生成、AGENTS.md登録、スキルインストール、ワークフロー設定、検証を自動実行します。</li>
+      <li><strong>スクリプトレイヤー</strong>は、<code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>が提案書JSONを読み込んで、エージェントファイル生成、AGENTS.md登録、スキルインストール、ワークフロー設定、検証を自動実行します。</li>
       <li><strong>既存パターン</strong>(Quick Assessment, Standard, Complex Transformation, Specialized Expert)を参考にすれば、新しいチーム構成の良い出発点になります。</li>
     </ul>
   </div>
@@ -987,11 +987,11 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
   <div class="chapter-nav">
     <a href="../ch12/12_Creating_Skills_ja.html" class="prev">
       <div class="dir">&larr; 前の章</div>
-      <div class="ttl">Ch 10 &middot; スキルの作成と変更</div>
+      <div class="ttl">Ch 12 &middot; スキルの作成と変更</div>
     </a>
     <a href="../ch14/14_Workflows_Automation_ja.html" class="next" style="margin-left:auto;">
       <div class="dir">次の章 &rarr;</div>
-      <div class="ttl">Ch 12 &middot; ワークフローと自動化</div>
+      <div class="ttl">Ch 14 &middot; ワークフローと自動化</div>
     </a>
   </div>
    <footer>

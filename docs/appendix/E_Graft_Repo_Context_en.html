@@ -45,7 +45,7 @@
   </div>
 
   <div class="note">
-    <strong>What's new (2026-11):</strong> the tool was renamed. trail is the vendor rename of graft 0.28 (install: <code>npm i -g @trailhq/trail-code</code>; the graft-era package <code>@nanonets/graft</code> still resolves). Everything this appendix teaches carries over — the commands just say <code>trail</code> now: <code>trail map</code>, <code>trail ask</code>, <code>trail grep</code>, <code>trail skeleton</code>, <code>trail callers</code>, <code>trail build</code>. The MCP tool names keep the vendor's graft spelling (<code>graft_find_code</code>, <code>graft_find_all</code>, <code>graft_trace_calls</code>, <code>graft_file_api</code>, <code>graft_repo_map</code>) — vendor-internal surface, not ours to rename. Policy: ADR-0076; migration design: <code>docs/designs/2026-10-31-graft-trail-migration-design.md</code> in the upstream workspace.
+    <strong>What's new (2026-11):</strong> the tool was renamed. trail is the vendor rename of graft 0.28 (install: <code>npm i -g @trailhq/trail-code</code>; the graft-era package <code>@nanonets/graft</code> still resolves). Everything this appendix teaches carries over — the commands just say <code>trail</code> now: <code>trail map</code>, <code>trail ask</code>, <code>trail grep</code>, <code>trail skeleton</code>, <code>trail callers</code>, <code>trail build</code>. Current MCP tool names include (<code>trail_find_code</code>, <code>trail_find_all</code>, <code>trail_trace_calls</code>, <code>trail_file_api</code>, <code>trail_repo_map</code>). Check the installed host and version for the names it exposes. Policy: ADR-0076; migration design: <code>docs/designs/2026-10-31-graft-trail-migration-design.md</code> in the upstream workspace.
   </div>
 
   <!-- ============================================================
@@ -62,7 +62,7 @@
   <p>trail can be used two ways:</p>
   <ul>
     <li><strong>CLI</strong> — run <code>trail &lt;subcommand&gt;</code> directly from the terminal</li>
-    <li><strong>MCP tools</strong> — when the host (e.g. Claude Code) exposes tools like <code>graft_find_code</code>, <code>graft_find_all</code>, <code>graft_trace_calls</code>, <code>graft_file_api</code>, and <code>graft_repo_map</code>, the same graph is queried through tool calls instead (the tool names keep the vendor's graft spelling)</li>
+    <li><strong>MCP tools</strong> — when the host (e.g. Claude Code) exposes tools like <code>trail_find_code</code>, <code>trail_find_all</code>, <code>trail_trace_calls</code>, <code>trail_file_api</code>, and <code>trail_repo_map</code>, the same graph is queried through tool calls instead (confirm the tool names in your installed host)</li>
   </ul>
 
   <div class="note">
@@ -195,17 +195,17 @@ trail callers formatCurrency --depth all</code></pre>
         </tr>
       </thead>
       <tbody>
-        <tr><td><code>trail ask</code></td><td><code>graft_find_code</code></td></tr>
-        <tr><td><code>trail grep</code></td><td><code>graft_find_all</code></td></tr>
-        <tr><td><code>trail callers</code></td><td><code>graft_trace_calls</code></td></tr>
-        <tr><td><code>trail skeleton</code></td><td><code>graft_file_api</code></td></tr>
-        <tr><td><code>trail map</code></td><td><code>graft_repo_map</code></td></tr>
+        <tr><td><code>trail ask</code></td><td><code>trail_find_code</code></td></tr>
+        <tr><td><code>trail grep</code></td><td><code>trail_find_all</code></td></tr>
+        <tr><td><code>trail callers</code></td><td><code>trail_trace_calls</code></td></tr>
+        <tr><td><code>trail skeleton</code></td><td><code>trail_file_api</code></td></tr>
+        <tr><td><code>trail map</code></td><td><code>trail_repo_map</code></td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="tip-box">
-    Call edges — who calls what — live <strong>only in the graph</strong>, not in the node markdown files themselves. <code>trail callers</code> / <code>graft_trace_calls</code> is the only way to read them.
+    Call edges — who calls what — live <strong>only in the graph</strong>, not in the node markdown files themselves. <code>trail callers</code> / <code>trail_trace_calls</code> is the only way to read them.
   </div>
 
   <!-- ============================================================
@@ -260,7 +260,7 @@ trail callers formatCurrency --depth all</code></pre>
     <strong>As of 2026-09-20:</strong> when you create a new project (<code>new-project.ts</code>), the graph is built automatically during scaffolding. It first uses the globally installed command and falls back to <code>bunx</code> if that is missing. In other words, a freshly scaffolded project can answer <code>trail ask</code> questions from day one.
   </div>
     <p><strong>Update (2026-10):</strong> the workspace itself no longer carries graft’s integration files. The skill is marked <code>mirror: false</code> and <code>l2_propagate: false</code> in its frontmatter, and scaffolded <code>AGENTS.md</code> files no longer receive a pre-rendered graft block &mdash; graph surfaces are tool-owned, so run <code>trail init</code> once in a checkout to materialize them. The scaffold-time graph build described above still works the same way.</p>
-    <p><strong>Update (2026-11):</strong> the skill itself was renamed with the vendor: <code>skills/graft</code> became <code>skills/trail</code> upstream, and <code>trail init</code> (which also runs inside <code>trail upgrade</code>) finishes the per-repo migration — it swaps the instruction-block markers, moves the graph index to <code>.trail/cache/</code>, replaces helper hooks with <code>.trail/hook.cjs</code>, and deletes the tracked <code>.mcp.json</code> seed. Verify a checkout with <code>trail check</code> and <code>ls .trail/cache/INDEX.md</code>.</p>
+    <p><strong>Update (2026-11):</strong> the skill itself was renamed with the vendor: <code>skills/graft</code> became <code>skills/trail</code> upstream, and <code>trail init</code> (which also runs inside <code>trail upgrade</code>) finishes the per-repo migration — it swaps the instruction-block markers, moves the graph index to <code>.trail/cache/</code>, replaces helper hooks with <code>.trail/hook.cjs</code>, and deletes the tracked <code>.mcp.json</code> seed. Check that the index exists with <code>ls .trail/cache/INDEX.md</code>; use <code>trail check</code> to check branch changes against saved learnings.</p>
 
   <div class="flow-box">
     In short: <strong>understand or edit → trail ask</strong>, <strong>find everything → trail grep</strong>, <strong>skim an API → trail skeleton</strong>, <strong>trace blast radius → trail callers</strong>, <strong>new to a repo → trail map</strong>. Those five are all you need to remember.

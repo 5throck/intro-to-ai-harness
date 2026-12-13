@@ -349,7 +349,7 @@
 
   <h3>L0 Source (Workspace Root) — The Original Source</h3>
 
-  <p><strong>L0 Source</strong> is the workspace root directory itself. It is the <strong>only place where edits are made</strong>, and the starting point from which changes are delivered to every other layer.</p>
+  <p><strong>L0 Source</strong> is the workspace root directory itself. It owns common source assets; variants and projects may also edit files they own. Delivery between layers follows the applicable explicit update procedures.</p>
 
   <ul>
     <li><strong>Common agents</strong> — Basic agents such as the PM agent that every project uses</li>
@@ -391,7 +391,7 @@
   <p><strong>L3</strong> is the actual project layer located at <code>Projects/*/</code>. Each L3 project is <strong>scaffolded</strong> from an L2 variant template. Each project operates independently and allows local customization.</p>
 
   <ul>
-    <li><code>docs/context.md</code> — The project's advanced settings (immutable after project creation)</li>
+    <li><code>docs/context.md</code> — Project-specific settings and maintained context</li>
     <li>Project-specific agents, skills, and scripts</li>
     <li>variant.json — Metadata copied from L2</li>
     <li>The space where real work output is produced</li>
@@ -409,7 +409,7 @@
       <rect x="30" y="10" width="600" height="70" rx="12" fill="none" stroke="var(--accent-purple)" stroke-width="2"/>
       <text x="330" y="35" text-anchor="middle" font-size="15" font-weight="bold" style="fill:var(--text)">L0 Source — Workspace Root</text>
       <text x="330" y="53" text-anchor="middle" font-size="11" style="fill:var(--text-dim)">Common agents · Common skills · Core scripts · AGENTS.md</text>
-      <text x="330" y="70" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">Original source of all layers (the only edit location)</text>
+      <text x="330" y="70" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">Source of common assets</text>
 
       <!-- L0 → L1 arrow -->
       <line x1="330" y1="80" x2="330" y2="108" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#arrowInherit)"/>
@@ -478,7 +478,7 @@
       <!-- Legend -->
       <rect x="30" y="420" width="630" height="80" rx="8" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="4,2"/>
       <text x="345" y="442" text-anchor="middle" font-size="12" font-weight="bold" style="fill:var(--text-dim)">Summary</text>
-      <text x="50" y="462" font-size="10" style="fill:var(--text-dim)">L0 (Source): Workspace root — the only edit location</text>
+      <text x="50" y="462" font-size="10" style="fill:var(--text-dim)">L0 (Source): Workspace root — common asset source</text>
       <text x="50" y="478" font-size="10" style="fill:var(--text-dim)">L1 (Common): templates/common/ — shared by every variant</text>
       <text x="370" y="462" font-size="10" style="fill:var(--text-dim)">L2 (Variant): templates/co-*/ — purpose-specific templates</text>
       <text x="370" y="478" font-size="10" style="fill:var(--text-dim)">L3 (Project): Projects/*/ — scaffolded actual projects</text>

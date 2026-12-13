@@ -597,25 +597,15 @@ Output must include:
   <p>Cuando el archivo del agente esté escrito y registrado en AGENTS.md, hay que ejecutar la <strong>verificación programática</strong>. Esta comprobación automática confirma si el sistema puede reconocer el agente y si funcionará correctamente.</p>
 
   <div class="code-block">
-<pre><code># Verificar todos los agentes
+<pre><code># Auditar los ciclos de vida de agentes
 bun scripts/agent-lifecycle-audit.ts
 
-# Verificar un solo agente
-bun scripts/agent-verify.ts &lt;agent-name&gt;</code></pre>
+# Comparar archivos y referencias del registro
+bun scripts/agent-verify.ts</code></pre>
 <button type="button" class="copy-btn">Copiar</button>
 </div>
 
-  <h3>Qué se comprueba</h3>
-
-  <p>El script de verificación revisa los siguientes puntos.</p>
-
-  <ul>
-    <li><strong>Completitud de los campos del frontmatter</strong> &mdash; comprueba que los campos obligatorios (lifecycle.phase, lifecycle.governance, etc.) existen y tienen valores correctos</li>
-    <li><strong>AGENTS.md</strong> &mdash; Comprobar coherencia de roster y definición</li>
-    <li><strong>Integridad de las referencias de handoff</strong> &mdash; comprueba que los agentes citados en handoff_to y handoff_from existen realmente</li>
-    <li><strong>Detección de agentes huérfanos (orphan)</strong> &mdash; busca archivos de agente no registrados en AGENTS.md</li>
-    <li><strong>Estructura del mapa de tiers</strong> &mdash; comprueba que el campo tier tiene el formato correcto</li>
-  </ul>
+  <p><code>agent-verify.ts</code> compara todos los archivos de <code>agents/</code> con las referencias en <code>AGENTS.md</code> y <code>CONSTITUTION.md</code>, y comprueba los bloques compartidos del PM. No admite filtrar por nombre. Revisa por separado el frontmatter y los handoffs mediante auditorías de ciclo de vida y revisión manual. Un resultado satisfactorio no garantiza el comportamiento en ejecución.</p>
 
   <h3>Pasos de la verificación</h3>
 
@@ -848,9 +838,9 @@ Output structure:
   <!-- CHAPTER NAVIGATION                                            -->
   <!-- ============================================================ -->
   <div class="chapter-nav">
-    <a href="../ch08/08_Integrated_Pipeline_es.html" class="prev">
+    <a href="../ch10/10_I18n_Operations_es.html" class="prev">
       <div class="dir">&larr; Capítulo anterior</div>
-      <div class="ttl">Cap. 8 &middot; Pipeline combinado co-consult + co-deck</div>
+      <div class="ttl">Cap. 10 &middot; Operaciones de internacionalización</div>
     </a>
     <a href="../ch12/12_Creating_Skills_es.html" class="next" style="margin-left:auto;">
       <div class="dir">Siguiente capítulo &rarr;</div>

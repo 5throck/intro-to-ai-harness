@@ -45,7 +45,7 @@
   </div>
 
   <div class="note">
-    <strong>Novedades (2026-11):</strong> la herramienta cambió de nombre. trail es el cambio de nombre del proveedor para graft 0.28 (instalación: <code>npm i -g @trailhq/trail-code</code>; el paquete de la era graft <code>@nanonets/graft</code> sigue resolviéndose). Todo lo que enseña este apéndice sigue vigente — los comandos solo dicen <code>trail</code> ahora: <code>trail map</code>, <code>trail ask</code>, <code>trail grep</code>, <code>trail skeleton</code>, <code>trail callers</code>, <code>trail build</code>. Los nombres de las herramientas MCP conservan la ortografía graft del proveedor (<code>graft_find_code</code>, <code>graft_find_all</code>, <code>graft_trace_calls</code>, <code>graft_file_api</code>, <code>graft_repo_map</code>) — superficie interna del proveedor, no debemos renombrarla. Política: ADR-0076; diseño de migración: <code>docs/designs/2026-10-31-graft-trail-migration-design.md</code> en el workspace upstream.
+    <strong>Novedades (2026-11):</strong> la herramienta cambió de nombre. trail es el cambio de nombre del proveedor para graft 0.28 (instalación: <code>npm i -g @trailhq/trail-code</code>; el paquete de la era graft <code>@nanonets/graft</code> sigue resolviéndose). Todo lo que enseña este apéndice sigue vigente — los comandos solo dicen <code>trail</code> ahora: <code>trail map</code>, <code>trail ask</code>, <code>trail grep</code>, <code>trail skeleton</code>, <code>trail callers</code>, <code>trail build</code>. Entre los nombres actuales de herramientas MCP figuran (<code>trail_find_code</code>, <code>trail_find_all</code>, <code>trail_trace_calls</code>, <code>trail_file_api</code>, <code>trail_repo_map</code>) — comprueba los nombres que ofrece el host y la versión instalados. Política: ADR-0076; diseño de migración: <code>docs/designs/2026-10-31-graft-trail-migration-design.md</code> en el workspace upstream.
   </div>
 
   <!-- ============================================================
@@ -62,7 +62,7 @@
   <p>trail se puede usar de dos formas:</p>
   <ul>
     <li><strong>CLI</strong> — ejecutar <code>trail &lt;subcommand&gt;</code> directamente desde la terminal</li>
-    <li><strong>Herramientas MCP</strong> — cuando el host (p. ej. Claude Code) expone herramientas como <code>graft_find_code</code>, <code>graft_find_all</code>, <code>graft_trace_calls</code>, <code>graft_file_api</code> y <code>graft_repo_map</code>, se consulta el mismo grafo mediante llamadas a herramientas (los nombres conservan la ortografía graft del proveedor)</li>
+    <li><strong>Herramientas MCP</strong> — cuando el host (p. ej. Claude Code) expone herramientas como <code>trail_find_code</code>, <code>trail_find_all</code>, <code>trail_trace_calls</code>, <code>trail_file_api</code> y <code>trail_repo_map</code>, se consulta el mismo grafo mediante llamadas a herramientas (comprueba los nombres en el host instalado)</li>
   </ul>
 
   <div class="note">
@@ -195,17 +195,17 @@ trail callers formatCurrency --depth all</code></pre>
         </tr>
       </thead>
       <tbody>
-        <tr><td><code>trail ask</code></td><td><code>graft_find_code</code></td></tr>
-        <tr><td><code>trail grep</code></td><td><code>graft_find_all</code></td></tr>
-        <tr><td><code>trail callers</code></td><td><code>graft_trace_calls</code></td></tr>
-        <tr><td><code>trail skeleton</code></td><td><code>graft_file_api</code></td></tr>
-        <tr><td><code>trail map</code></td><td><code>graft_repo_map</code></td></tr>
+        <tr><td><code>trail ask</code></td><td><code>trail_find_code</code></td></tr>
+        <tr><td><code>trail grep</code></td><td><code>trail_find_all</code></td></tr>
+        <tr><td><code>trail callers</code></td><td><code>trail_trace_calls</code></td></tr>
+        <tr><td><code>trail skeleton</code></td><td><code>trail_file_api</code></td></tr>
+        <tr><td><code>trail map</code></td><td><code>trail_repo_map</code></td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="tip-box">
-    Información de bordes —quién llama a qué— vive <strong>solo en el grafo</strong>, no en los archivos markdown de los nodos. <code>trail callers</code> / <code>graft_trace_calls</code> es la única forma de leerlos.
+    Información de bordes —quién llama a qué— vive <strong>solo en el grafo</strong>, no en los archivos markdown de los nodos. <code>trail callers</code> / <code>trail_trace_calls</code> es la única forma de leerlos.
   </div>
 
   <!-- ============================================================
@@ -260,7 +260,7 @@ trail callers formatCurrency --depth all</code></pre>
     <strong>Desde el 2026-09-20:</strong> al crear un proyecto nuevo (<code>new-project.ts</code>), el grafo se construye automáticamente durante el scaffolding. Primero usa el comando instalado globalmente y, si no está, recurra a <code>bunx</code>. Es decir, un proyecto recién creado puede responder preguntas con <code>trail ask</code> desde el primer día.
   </div>
     <p><strong>Actualización (2026-10):</strong> el workspace ya no distribuye los archivos de integración de graft como plantillas. La skill lleva <code>mirror: false</code> y <code>l2_propagate: false</code> en su frontmatter, y los <code>AGENTS.md</code> generados ya no incluyen un bloque de graft prerenderizado &mdash; las superficies del grafo son propiedad de la herramienta: ejecute <code>trail init</code> una vez en el checkout para materializarlas. La construcción del grafo durante el scaffolding descrita arriba funciona igual que antes.</p>
-    <p><strong>Actualización (2026-11):</strong> la skill también adoptó el nuevo nombre del proveedor: <code>skills/graft</code> pasó a ser <code>skills/trail</code> upstream, y <code>trail init</code> (que también se ejecuta dentro de <code>trail upgrade</code>) completa la migración por repositorio — intercambia los marcadores del bloque de instrucciones, mueve el índice del grafo a <code>.trail/cache/</code>, reemplaza los hooks auxiliares por <code>.trail/hook.cjs</code> y borra la semilla <code>.mcp.json</code> bajo control de versiones. Verifica un checkout con <code>trail check</code> y <code>ls .trail/cache/INDEX.md</code>.</p>
+    <p><strong>Actualización (2026-11):</strong> la skill también adoptó el nuevo nombre del proveedor: <code>skills/graft</code> pasó a ser <code>skills/trail</code> upstream, y <code>trail init</code> (que también se ejecuta dentro de <code>trail upgrade</code>) completa la migración por repositorio — intercambia los marcadores del bloque de instrucciones, mueve el índice del grafo a <code>.trail/cache/</code>, reemplaza los hooks auxiliares por <code>.trail/hook.cjs</code> y borra la semilla <code>.mcp.json</code> bajo control de versiones. Comprueba que el índice existe con <code>ls .trail/cache/INDEX.md</code> y usa <code>trail check</code> para detectar conflictos entre los cambios y aprendizajes guardados.</p>
 
   <div class="flow-box">
     En resumen: <strong>entender o editar → trail ask</strong>, <strong>encontrar todo → trail grep</strong>, <strong>repasar una API → trail skeleton</strong>, <strong>rastrear el alcance → trail callers</strong>, <strong>repositorio nuevo → trail map</strong>. Solo necesitas recordar estos cinco.

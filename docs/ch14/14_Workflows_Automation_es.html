@@ -78,7 +78,7 @@
         <li>Commit message generated for you</li>
         <li>El push ocurre como parte del pipeline</li>
         <li>PR created with a single command</li>
-        <li>L0 changes propagate to all variants</li>
+        <li>Los activos comunes L0 se publican en L1; la sincronización L1→L2 y la actualización L3 son explícitas</li>
         <li>Result: consistent, reliable, repeatable</li>
       </ul>
     </div>
@@ -654,7 +654,7 @@ git log --oneline</code></pre>
 
   <p><strong>Entrega Continua</strong> significa preparar automáticamente los cambios de código para su lanzamiento. Después de que las pruebas pasan, el sistema puede implementar los cambios en producción con una mínima intervención manual. La palabra clave es "entrega" — los cambios están preparados y listos para ser enviados, pero un humano aún aprueba el lanzamiento final.</p>
 
-  <p>En el harness de IA, CD significa que una vez que un PR es aprobado y fusionado, el workspace actualizado está automáticamente disponible para todos los miembros del equipo y variantes.</p>
+  <p>Los cambios fusionados llegan al repositorio. La sincronización L1→L2 y la actualización de L3 siguen políticas separadas y solicitudes explícitas.</p>
 
   <h3>Ejemplo de GitHub Actions</h3>
 

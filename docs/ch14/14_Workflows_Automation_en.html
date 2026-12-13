@@ -78,7 +78,7 @@
         <li>Commit message generated for you</li>
         <li>Push happens as part of the pipeline</li>
         <li>PR created with a single command</li>
-        <li>L0 changes propagate to all variants</li>
+        <li>L0 common assets publish to L1; L1→L2 sync and L3 refresh are explicit</li>
         <li>Result: consistent, reliable, repeatable</li>
       </ul>
     </div>
@@ -654,7 +654,7 @@ git log --oneline</code></pre>
 
   <p><strong>Continuous Delivery</strong> means automatically preparing code changes for release. After tests pass, the system can deploy the changes to production with minimal manual intervention. The key word is "delivery" &mdash; the changes are prepared and ready to ship, but a human still approves the final release.</p>
 
-  <p>In the AI harness, CD means that once a PR is approved and merged, the updated workspace is automatically available to all team members and variants.</p>
+  <p>Merged changes land in the repository. L1→L2 synchronization and L3 refresh follow separate policies and explicit requests.</p>
 
   <h3>GitHub Actions Example</h3>
 

@@ -641,7 +641,7 @@
         <strong>エージェント削除</strong> &mdash; <code>agentsToDelete</code>一覧のエージェントファイルを削除する前に、そのエージェントが所有するスキルを新しいオーナーへ移譲します。
       </li>
       <li>
-        <strong>AGENTS.md登録</strong> &mdash; 生成されたエージェントをAGENTS.mdのエージェントロスターテーブルとサブエージェントディスパッチテーブルに登録します。
+        team builderはAGENTS.mdへの行追加を試みますが、両方のrosterへの正確な登録を保証しません。実行後、所有文書のrosterとmetadataを確認・修正します。
       </li>
       <li>
         <strong>スキルインストール</strong> &mdash; <code>skillsToCreate</code>一覧のスキルディレクトリとSKILL.mdファイルを生成し、VERSION_MANIFEST.mdに登録します。
@@ -656,7 +656,8 @@
   </div>
 
 
-    <div class="code-block">
+    <div class="warn">警告: 提案のagentsToDeleteは実際のファイルを削除します。実行前に削除一覧を確認してください。ユーザーがハード削除を明示的に要求しない限り、原則は削除ではなくdeprecatedです。</div>
+  <div class="code-block">
 <pre><code># スクリプトレイヤーの実行コマンド
 bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code></pre>
 <button type="button" class="copy-btn">コピー</button>
@@ -664,24 +665,8 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
 
   <h3 id="how-script-works">スクリプトの動作方式</h3>
 
-  <p>上記のコマンドでスクリプトを実行すると、提案書JSONを読み込み、<strong>決められた安全な順序</strong>に従って変更を実行し、各ステップごとにチェックポイントログを記録します:</p>
+  <p>スクリプトは承認済み提案JSONを検証し、エージェント・スキル・phaseの変更を適用します。実行順序と削除対象は現在のスクリプトで確認し、実行前に提案と承認範囲をレビューします。実行後はroster、metadata、検証結果を確認します。</p>
 
-  <div class="step-list">
-    <ol>
-      <li><strong>ドライラン検証</strong> &mdash; 変更なしでJSONをパースし、必須フィールドをすべて点検します。</li>
-      <li><strong>エージェント削除</strong> &mdash; 削除対象としてマークされたエージェントファイルを削除します（スキル移譲完了後）。</li>
-      <li><strong>エージェント転換</strong> &mdash; 既存エージェントの名前を変え、用途を変更します。</li>
-      <li><strong>エージェント作成</strong> &mdash; テンプレートから新しい<code>agents/&lt;name&gt;.md</code>ファイルを生成します。</li>
-      <li><strong>スキル作成</strong> &mdash; 新しい<code>skills/&lt;name&gt;/SKILL.md</code>スタブファイルを生成します。</li>
-      <li><strong>スキル変更</strong> &mdash; 指定された変更を既存のスキルファイルに適用します。</li>
-      <li><strong>スキル再割り当て</strong> &mdash; スキルフロントマターの<code>owner</code>フィールドを更新します。</li>
-      <li><strong>AGENTS.md登録</strong> &mdash; 新規エージェントをエージェントロスターテーブルとサブエージェントディスパッチテーブルに追加します。</li>
-      <li><strong>フェーズテーブル更新</strong> &mdash; ディスパッチトリガーとフェーズゲートのマッピングを調整します。</li>
-      <li><strong>変更履歴の記録</strong> &mdash; 要約を<code>memory/YYYY-MM-DD.md</code>に記録します。</li>
-    </ol>
-  </div>
-
-  <!-- インラインSVG: AIレイヤー → スクリプトレイヤーの流れ図 -->
   <div class="diagram-frame" style="max-width:700px;margin:24px auto;">
     <svg width="100%" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AIレイヤーからスクリプトレイヤーへの流れ図">
       <defs>

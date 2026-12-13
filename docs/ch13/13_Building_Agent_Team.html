@@ -641,7 +641,7 @@
         <strong>에이전트 삭제</strong> &mdash; <code>agentsToDelete</code> 목록의 에이전트 파일을 삭제하기 전에, 해당 에이전트가 소유한 스킬을 새 소유자에게 이전합니다.
       </li>
       <li>
-        <strong>AGENTS.md 등록</strong> &mdash; 생성된 에이전트를 AGENTS.md의 에이전트 로스터 테이블과 서브에이전트 디스패치 테이블에 등록합니다.
+        팀 생성 스크립트는 AGENTS.md 행을 삽입하려고 시도하지만 두 roster의 정확한 등록을 보장하지 않습니다. 실행 후 실제 소유 문서의 roster와 metadata를 확인·수정합니다.
       </li>
       <li>
         <strong>스킬 설치</strong> &mdash; <code>skillsToCreate</code> 목록의 스킬 디렉토리와 SKILL.md 파일을 생성하고, VERSION_MANIFEST.md에 등록합니다.
@@ -656,7 +656,8 @@
   </div>
 
     
-    <div class="code-block">
+    <div class="warn">경고: 제안의 agentsToDelete 목록은 실제 파일을 삭제합니다. 실행 전 삭제 대상을 검토하세요. 사용자가 하드 삭제를 명시적으로 요청하지 않았다면 기본값은 deprecated 유지입니다.</div>
+  <div class="code-block">
 <pre><code># 스크립트 레이어 실행 명령어
 bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code></pre>
 <button type="button" class="copy-btn">복사</button>
@@ -664,24 +665,8 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
 
   <h3 id="how-script-works">스크립트 동작 방식</h3>
 
-  <p>위 명령어로 스크립트를 실행하면, 제안서 JSON을 읽어 <strong>정해진 안전한 순서</strong>에 따라 변경을 실행하며 각 단계마다 체크포인트 로그를 기록합니다:</p>
+  <p>스크립트는 승인된 제안 JSON을 검증하고 에이전트·스킬 및 phase 변경을 적용합니다. 동작 순서와 삭제 대상은 현재 스크립트를 확인하고, 실행 전에 제안 내용과 승인 범위를 검토하세요. 실행 후 roster와 metadata, 검증 결과를 확인합니다.</p>
 
-  <div class="step-list">
-    <ol>
-      <li><strong>드라이런 검증</strong> &mdash; 변경 없이 JSON을 파싱하고 필수 필드를 모두 점검합니다.</li>
-      <li><strong>에이전트 삭제</strong> &mdash; 삭제 대상으로 표시된 에이전트 파일을 제거합니다 (스킬 이전 완료 후).</li>
-      <li><strong>에이전트 전환</strong> &mdash; 기존 에이전트의 이름을 바꾸고 용도를 변경합니다.</li>
-      <li><strong>에이전트 생성</strong> &mdash; 템플릿으로부터 새 <code>agents/&lt;name&gt;.md</code> 파일을 생성합니다.</li>
-      <li><strong>스킬 생성</strong> &mdash; 새 <code>skills/&lt;name&gt;/SKILL.md</code> 스텁 파일을 생성합니다.</li>
-      <li><strong>스킬 수정</strong> &mdash; 지정된 변경 사항을 기존 스킬 파일에 적용합니다.</li>
-      <li><strong>스킬 재할당</strong> &mdash; 스킬 프론트매터의 <code>owner</code> 필드를 갱신합니다.</li>
-      <li><strong>AGENTS.md 등록</strong> &mdash; 새 에이전트를 에이전트 로스터 테이블과 서브에이전트 디스패치 테이블에 추가합니다.</li>
-      <li><strong>단계 테이블 업데이트</strong> &mdash; 디스패치 트리거와 단계 게이트 매핑을 조정합니다.</li>
-      <li><strong>변경 이력 기록</strong> &mdash; 요약을 <code>memory/YYYY-MM-DD.md</code>에 기록합니다.</li>
-    </ol>
-  </div>
-
-  <!-- 인라인 SVG: AI 레이어 → 스크립트 레이어 흐름도 -->
   <div class="diagram-frame" style="max-width:700px;margin:24px auto;">
     <svg width="100%" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 레이어에서 스크립트 레이어로의 흐름도">
       <defs>

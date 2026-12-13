@@ -511,7 +511,7 @@ finishing a document.</code></pre>
   <ul>
     <li>Guiding the steps needed when creating a new skill</li>
     <li>Checking that frontmatter fields are written correctly</li>
-    <li>Guiding system registration (AGENTS.md, VERSION_MANIFEST.md)</li>
+      <li>Update the skill file and lifecycle registration for its ownership scope and validate the complete registry.</li>
     <li>Providing instructions for running validation scripts</li>
   </ul>
 
@@ -555,7 +555,7 @@ finishing a document.</code></pre>
       <rect x="460" y="140" width="175" height="58" rx="10" fill="var(--bg-note)" stroke="var(--accent-purple)" stroke-width="2"/>
       <text x="462" y="157" font-size="11" font-weight="bold" style="fill:var(--accent-purple)">Step 4</text>
       <text x="547" y="174" text-anchor="middle" font-size="12" font-weight="bold" style="fill:var(--text)">Register in system</text>
-      <text x="547" y="190" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">AGENTS.md + VERSION_MANIFEST</text>
+      <text x="547" y="190" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">Follow lifecycle procedure and registry</text>
 
       <!-- Arrow 4→5 (left) -->
       <line x1="460" y1="169" x2="425" y2="169" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrowSlm)"/>
@@ -589,7 +589,7 @@ finishing a document.</code></pre>
       <text x="100" y="314" font-size="11" style="fill:var(--text)">Write Overview, When to Use, Steps, Expected Outputs, Examples sections in order.</text>
 
       <text x="50" y="338" font-size="11" style="fill:var(--accent-purple)">Step 4:</text>
-      <text x="100" y="338" font-size="11" style="fill:var(--text)">Register the skill in the AGENTS.md Skills table and in docs/VERSION_MANIFEST.md.</text>
+      <text x="100" y="338" font-size="11" style="fill:var(--text)">Update the skill file and lifecycle registration for its ownership scope and validate the complete registry.</text>
 
       <text x="50" y="362" font-size="11" style="fill:var(--accent)">Step 5:</text>
       <text x="100" y="362" font-size="11" style="fill:var(--text)">Run bun scripts/skill-lifecycle-audit.ts to validate frontmatter and structure.</text>
@@ -621,7 +621,7 @@ finishing a document.</code></pre>
         <strong>Write the body</strong> &mdash; compose the Overview, When to Use, Steps, Expected Outputs, and Examples sections. Make Steps especially clear and numbered.
       </li>
       <li>
-        <strong>Register in the system</strong> &mdash; add the skill to the AGENTS.md Skills table (&sect;6) and record its version information in <code>docs/VERSION_MANIFEST.md</code>. Only after this step does the system recognize the skill.
+        <strong>Follow lifecycle procedure and registry</strong> &mdash; Update the skill file and lifecycle registration for its ownership scope and validate the complete registry.
       </li>
       <li>
         Validate &mdash; run <code>bun scripts/skill-lifecycle-audit.ts</code> to automatically check for missing frontmatter fields, file structure errors, missing required sections, etc. Fix any errors and re-validate.
@@ -710,47 +710,9 @@ finishing a document.</code></pre>
   <!-- ============================================================ -->
   <!-- SECTION 7: Registration & Deployment                          -->
   <!-- ============================================================ -->
-  <h2 id="register">Registration &amp; Deployment</h2>
-
-  <h3>Where to Register</h3>
-
-  <p>Once the skill is written, you must <strong>register it in two places</strong> so the system can recognize it. Skip this and the PM will not find the skill, so it will never be dispatched.</p>
-
-  <div class="step-list">
-    <ol>
-      <li>
-        <strong>AGENTS.md Skills table (&sect;6)</strong> &mdash; add the skill's name, file location, version, and status to the Skills table in the workspace-root AGENTS.md. This table acts as the skill registry.
-      </li>
-      <li>
-        <strong>docs/VERSION_MANIFEST.md</strong> &mdash; record the skill's version information and status. It tracks version history and shows at a glance which skills are active. VERSION_MANIFEST.md is the <strong>SSOT (Single Source of Truth)</strong> for skill versions.
-      </li>
-    </ol>
-  </div>
-
-  <h3>AGENTS.md Registration Example</h3>
-
-  <p>Add a row like this to the AGENTS.md Skills table.</p>
-
-  
-    
-    <div class="code-block">
-<pre><code>| my-reviewer | `skills/my-reviewer/SKILL.md` | quality | Checks readability, consistency, completeness | active | 1.0.0 |</code></pre>
-<button type="button" class="copy-btn">Copy</button>
-</div>
-
-  <h3>VERSION_MANIFEST.md Registration Example</h3>
-
-  
-    
-    <div class="code-block">
-<pre><code>- **name:** my-reviewer
-  **path:** skills/my-reviewer/SKILL.md
-  **version:** 1.0.0
-  **status:** active
-  **owner:** pm
-  **type:** quality</code></pre>
-<button type="button" class="copy-btn">Copy</button>
-</div>
+  <h2 id="register">Registration & Deployment</h2>
+  <p>Follow skill-lifecycle-manager to create skills/&lt;name&gt;/SKILL.md and lifecycle records in the correct ownership scope. Workspace AGENTS.md §6 is a pointer and curated subset, while docs/VERSION_MANIFEST.md is the complete version registry. Run the required generation and validation commands and check project delivery rules. Discovery and dispatch depend on matching triggers and available platform tools.</p>
+  <div class="code-block"><pre><code>bun scripts/skill-lifecycle-audit.ts</code></pre><button type="button" class="copy-btn">Copy</button></div>
 
   <h3>Deployment: sync-skills.ts</h3>
 
@@ -792,7 +754,7 @@ bun scripts/sync-skills.ts</code></pre>
         <strong>Write the body</strong> &mdash; below the frontmatter, write the Overview, When to Use, Steps, Expected Outputs, and Examples sections.
       </li>
       <li>
-        <strong>Register in AGENTS.md</strong> &mdash; add the <code>my-reviewer</code> skill to the AGENTS.md Skills table.
+        <strong>Follow lifecycle procedure and registry</strong> &mdash; Update the skill file and lifecycle registration for its ownership scope and validate the complete registry.
       </li>
       <li>
         <strong>Run the validation script</strong> &mdash; run <code>bun scripts/skill-lifecycle-audit.ts</code> to validate the skill structure. Fix any errors.
@@ -939,7 +901,7 @@ Activate this skill when:
       <li>The body is recommended to consist of Overview, When to Use, Steps, Expected Outputs, and Examples sections.</li>
       <li><strong>skill-lifecycle-manager</strong> guides the 6-step process: create directory → frontmatter → body → register → validate → test.</li>
       <li><strong>skill-creator</strong> is an advanced tool supporting test-driven iterative authoring in the Claude Code CLI environment.</li>
-      <li>Registration happens in two places: the AGENTS.md Skills table and VERSION_MANIFEST.md.</li>
+      <li>Update the skill file and lifecycle registration for its ownership scope and validate the complete registry.</li>
     </ul>
   </div>
 

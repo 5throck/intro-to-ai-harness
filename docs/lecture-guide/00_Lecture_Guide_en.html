@@ -102,7 +102,7 @@
   <p>Convey the L0→L1→L2 hierarchy and the variant concept. For beginners, the analogy "a template system that stamps out projects from a standard repository" works well. Use a table to clarify the different roles of AGENTS.md and CLAUDE.md.</p>
 
   <h3>Ch 6: co-consult — AI Consulting in Practice (core afternoon lab)</h3>
-  <p>This chapter is dedicated to using an existing variant. Participants run a market analysis project by talking with the PM agent. Emphasize how each phase of the 7-phase workflow progresses automatically and how the Phase 2 approval gate requests user approval.</p>
+  <p>This chapter is dedicated to using an existing variant. Participants run a market analysis project by talking with the PM agent. Emphasize how each phase of the 7-phase workflow progresses automatically and how the Phase 3 approval gate requests user approval.</p>
   <p>Have them confirm that deliverables (<code>deliverables/reports/</code>) are actually generated, and reinforce: "The AI didn't do this alone — agents divided roles and collaborated."</p>
   <span class="badge badge-do">Participant activity</span> Let participants pick one of the four team-composition scenarios (Quick Assessment, Standard, Complex Transformation, Specialized Expert) and talk with the PM agent about it.
 
@@ -114,26 +114,26 @@
   <p>An integration lab that passes the Ch 6 report into the Ch 7 input. Show the full flow — "topic in → finished deck in 30–45 minutes" — and have participants compare the agent compositions of the two systems.</p>
   <span class="badge badge-do">Participant activity</span> Let participants feed their Ch 6 report directly into co-deck in Ch 7 to experience the value of integration first-hand.
 
-  <h3 id="color-system-instructor-note">Chapter 9 · Design Foundations and Accessibility</h3><p>Teach color as a contract for state and action, not decoration. Ask participants whether error, selection, and next action are clear in grayscale.</p><h3>Chapter 10 · i18n Design and Content Quality</h3><p>Have participants review message keys, long strings, date and currency formatting, and error states as well as natural wording.</p><h3>Ch 9: Creating &amp; Modifying Agents</h3>
+  <h3 id="color-system-instructor-note">Chapter 9 · Design Foundations and Accessibility</h3><p>Teach color as a contract for state and action, not decoration. Ask participants whether error, selection, and next action are clear in grayscale.</p><h3>Chapter 10 · i18n Design and Content Quality</h3><p>Have participants review message keys, long strings, date and currency formatting, and error states as well as natural wording.</p><h3>Ch 11: Creating &amp; Modifying Agents</h3>
   <p>Cover the agent file format (frontmatter, role definition, Tier) and use agent-lifecycle-manager to write, register, and validate a simple specialist agent. For beginners, the analogy "résumé (frontmatter) + job manual (body)" works well.</p>
   <span class="badge badge-do">Participant activity</span> Have participants register the <code>agents/my-analyst.md</code> they created in the lab into AGENTS.md and validate it with <code>bun scripts/agent-lifecycle-audit.ts</code>.
 
-  <h3>Ch 10: Creating &amp; Modifying Skills</h3>
+  <h3>Ch 12: Creating &amp; Modifying Skills</h3>
   <p>Cover the skill file format (frontmatter, triggers, steps) and use skill-lifecycle-manager + skill-creator to write and test a custom skill. Use the "cook's recipe" analogy for the relationship between agents and skills.</p>
   <span class="badge badge-do">Participant activity</span> Have participants register the <code>skills/my-reviewer/SKILL.md</code> they created in the lab and invoke it to verify it works.
 
-  <h3>Ch 11: Building Your Own Agent Team</h3>
+  <h3>Ch 13: Building Your Own Agent Team</h3>
   <p>Cover team-builder's AI-layer 5-step workflow (requirements interview → benchmarking → current team diagnosis → proposal generation → approval) and the script layer (<code>bun scripts/team-builder.ts</code>).</p>
   <p>If participants decide their domain in advance, the interview goes fast. Have them review the proposal and complete approval (MANDATORY GATE).</p>
   <span class="badge badge-do">Participant activity</span> Have participants get a custom agent team proposal for their domain (marketing, education, research, etc.) and complete the approval step.
 
-  <h3>Ch 12: Understanding Workflows &amp; Automation</h3>
+  <h3>Ch 14: Understanding Workflows &amp; Automation</h3>
   <p>Explain /sync, Git/GitHub PR automation, hooks, CI/CD basics, and how dev-sync.ts works. Start beginners with the analogy "automation = delegating repetitive work to a system."</p>
   <p>Frame this chapter as a <strong>concept-awareness / follow-up study module</strong> rather than a hands-on lab. Keep it concept-focused and point CLI-savvy participants to Appendix B for deeper material. For interested participants, offer an optional post-class exercise (commit a sample project with /sync, verify hook behavior) and emphasize automation as a self-directed next-step area.</p>
 
-  <h3>Ch 13: Next Steps + Wrap-Up</h3>
-  <p>Wrap up with the learning roadmap, community, application scenarios, and FAQ. Review the whole day and connect everything built in Ch 1–12 (projects, lab deliverables, agents, skills, team proposal).</p>
-  <span class="badge badge-do">Participant activity</span> Have participants present the team proposal from Ch 11 and ask, "Do you want to actually build this team next?" to reinforce motivation for continued learning.
+  <h3>Ch 15: Next Steps + Wrap-Up</h3>
+  <p>Wrap up with the learning roadmap, community, application scenarios, and FAQ. Review the whole day and connect everything built in Ch 1–14 (projects, lab deliverables, agents, skills, team proposal).</p>
+  <span class="badge badge-do">Participant activity</span> Have participants present the team proposal from Ch 13 and ask, "Do you want to actually build this team next?" to reinforce motivation for continued learning.
 
   <h2 id="recap">Chapter Comprehension Questions</h2>
   <p>Ask the following questions at the end of each chapter to check understanding. The goal is not getting the right answer — it's having participants explain in their own words.</p>
@@ -186,7 +186,7 @@
   <div class="quiz">
     <div class="quiz-title">Ch 6 Comprehension Check</div>
     <ol>
-      <li>What role does the Phase 2 approval gate play in the co-consult workflow?</li>
+      <li>What role does the Phase 3 approval gate play in the co-consult workflow?</li>
       <li>What is the difference between the four team-composition scenarios?</li>
       <li>Where are the deliverables stored?</li>
     </ol>
@@ -210,8 +210,9 @@
     </ol>
   </div>
 
+  <div class="quiz" id="design-chapter-check"><div class="quiz-title">Chapter 9 · Design Foundations and Accessibility Check</div><ol><li>Why separate raw palette, semantic tokens, and component tokens?</li><li>Which cues must accompany color so an error and next action remain understandable?</li><li>Why put standard components and screen states in both the AI request and review criteria?</li></ol></div><div class="quiz" id="i18n-chapter-check"><div class="quiz-title">Chapter 10 · i18n Design and Content Quality Check</div><ol><li>How do locale and a country profile differ?</li><li>Why use formatting APIs rather than string concatenation for date, time, number, and currency?</li><li>Why review both structural parity and the rendered screen before shipping translations?</li></ol></div>
   <div class="quiz">
-    <div class="quiz-title">Ch 9 Comprehension Check</div>
+    <div class="quiz-title">Ch 11 Comprehension Check</div>
     <ol>
       <li>What goes into an agent file's frontmatter?</li>
       <li>What does Tier (High/Medium/Low) determine?</li>
@@ -220,7 +221,7 @@
   </div>
 
   <div class="quiz">
-    <div class="quiz-title">Ch 10 Comprehension Check</div>
+    <div class="quiz-title">Ch 12 Comprehension Check</div>
     <ol>
       <li>What role does a skill file's metadata.triggers play?</li>
       <li>What is the relationship between agents and skills?</li>
@@ -228,9 +229,9 @@
     </ol>
   </div>
 
-  <div class="quiz" id="design-chapter-check"><div class="quiz-title">Chapter 9 · Design Foundations and Accessibility Check</div><ol><li>Why separate raw palette, semantic tokens, and component tokens?</li><li>Which cues must accompany color so an error and next action remain understandable?</li><li>Why put standard components and screen states in both the AI request and review criteria?</li></ol></div><div class="quiz" id="i18n-chapter-check"><div class="quiz-title">Chapter 10 · i18n Design and Content Quality Check</div><ol><li>How do locale and a country profile differ?</li><li>Why use formatting APIs rather than string concatenation for date, time, number, and currency?</li><li>Why review both structural parity and the rendered screen before shipping translations?</li></ol></div>
+
   <div class="quiz">
-    <div class="quiz-title">Ch 11 Comprehension Check</div>
+    <div class="quiz-title">Ch 13 Comprehension Check</div>
     <ol>
       <li>Recite the 5 steps of team-builder's AI layer in order.</li>
       <li>Why is proposal approval a MANDATORY GATE?</li>
@@ -239,7 +240,7 @@
   </div>
 
   <div class="quiz">
-    <div class="quiz-title">Ch 12 Comprehension Check</div>
+    <div class="quiz-title">Ch 14 Comprehension Check</div>
     <ol>
       <li>What does the /sync command handle in one go?</li>
       <li>Why do you need a PR (Pull Request) in Git/GitHub?</li>
@@ -248,7 +249,7 @@
   </div>
 
   <div class="quiz">
-    <div class="quiz-title">Ch 13 Comprehension Check</div>
+    <div class="quiz-title">Ch 15 Comprehension Check</div>
     <ol>
       <li>Summarize what you built today (project, deliverables, agents, skills, team proposal) in one sentence each.</li>
       <li>What will you learn next?</li>

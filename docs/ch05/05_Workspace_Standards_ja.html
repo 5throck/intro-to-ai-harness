@@ -348,7 +348,7 @@
 
   <h3>L0 Source (Workspace Root) — 元ソース</h3>
 
-  <p><strong>L0 Source</strong>はワークスペースのルートディレクトリそのものです。すべてのエージェント、スキル、スクリプトが書かれる<strong>唯一の編集場所</strong>であり、変更が他のすべてのレイヤーへ伝わる出発点です。</p>
+  <p><strong>L0 Source</strong>はワークスペースのルートディレクトリそのものです。共通資産の原本を管理します。バリアントとプロジェクトも、それぞれが所有するファイルを編集できます。層間の配布は所定の明示的な更新手順に従います。</p>
 
   <ul>
     <li><strong>共通エージェント</strong> — PMエージェントなど全プロジェクトが使う基本エージェント</li>
@@ -390,7 +390,7 @@
   <p><strong>L3</strong>は<code>Projects/*/</code>にある実プロジェクト層です。L2 variantテンプレートをもとに<strong>スキャフォールディング（scaffolding）</strong>された個別プロジェクトです。各プロジェクトは独立して運営され、ローカルでのカスタマイズが可能です。</p>
 
   <ul>
-    <li><code>docs/context.md</code> — プロジェクトの高度な設定（プロジェクト生成後は不変）</li>
+    <li><code>docs/context.md</code> — プロジェクト固有の設定と維持されるコンテキスト</li>
     <li>プロジェクト専用のエージェント、スキル、スクリプト</li>
     <li>variant.json — L2からコピーされたメタデータ</li>
     <li>実際の作業成果物が生まれる空間</li>
@@ -408,7 +408,7 @@
       <rect x="30" y="10" width="600" height="70" rx="12" fill="none" stroke="var(--accent-purple)" stroke-width="2"/>
       <text x="330" y="35" text-anchor="middle" font-size="15" font-weight="bold" style="fill:var(--text)">L0 Source — Workspace Root</text>
       <text x="330" y="53" text-anchor="middle" font-size="11" style="fill:var(--text-dim)">共通エージェント · 共通スキル · コアスクリプト · AGENTS.md</text>
-      <text x="330" y="70" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">全レイヤーの元ソース（唯一の編集場所）</text>
+      <text x="330" y="70" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">共通資産の元ソース</text>
 
       <!-- L0 → L1矢印 -->
       <line x1="330" y1="80" x2="330" y2="108" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#arrowInherit)"/>
@@ -477,7 +477,7 @@
       <!-- 凡例 -->
       <rect x="30" y="420" width="630" height="80" rx="8" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="4,2"/>
       <text x="345" y="442" text-anchor="middle" font-size="12" font-weight="bold" style="fill:var(--text-dim)">まとめ</text>
-      <text x="50" y="462" font-size="10" style="fill:var(--text-dim)">L0（元ソース）：ワークスペースルート — 唯一の編集場所</text>
+      <text x="50" y="462" font-size="10" style="fill:var(--text-dim)">L0（元ソース）：ワークスペースルート — 共通資産の原本</text>
       <text x="50" y="478" font-size="10" style="fill:var(--text-dim)">L1（共通）：templates/common/ — 全バリアントが共有</text>
       <text x="370" y="462" font-size="10" style="fill:var(--text-dim)">L2（バリアント）：templates/co-*/ — 目的別テンプレート</text>
       <text x="370" y="478" font-size="10" style="fill:var(--text-dim)">L3（プロジェクト）：Projects/*/ — スキャフォールドされた実プロジェクト</text>

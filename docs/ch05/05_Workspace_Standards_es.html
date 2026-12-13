@@ -348,7 +348,7 @@
 
   <h3>L0 Source (Workspace Root) — La fuente original</h3>
 
-  <p><strong>L0 Source</strong> es el propio directorio raíz del workspace. Es el <strong>único lugar donde se edita</strong>, y el punto de partida desde el que los cambios llegan a todas las demás capas.</p>
+  <p><strong>L0 Source</strong> es el propio directorio raíz del workspace. Es la fuente de los recursos comunes; las variantes y los proyectos también editan los archivos que les pertenecen. La entrega entre capas sigue los procedimientos de actualización explícitos que correspondan.</p>
 
   <ul>
     <li><strong>Agentes comunes</strong> — Agentes básicos como el agente PM que usa cualquier proyecto</li>
@@ -390,7 +390,7 @@
   <p><strong>L3</strong> es la capa de proyectos reales situada en <code>Projects/*/</code>. Cada proyecto L3 se genera mediante <strong>scaffolding</strong> a partir de una plantilla variant L2. Cada proyecto funciona de forma independiente y admite personalización local.</p>
 
   <ul>
-    <li><code>docs/context.md</code> — La configuración avanzada del proyecto (inmutable tras su creación)</li>
+    <li><code>docs/context.md</code> — La configuración y el contexto mantenido del proyecto</li>
     <li>Agentes, skills y scripts propios del proyecto</li>
     <li>variant.json — Metadatos copiados de L2</li>
     <li>El espacio donde se produce el resultado real del trabajo</li>
@@ -408,7 +408,7 @@
       <rect x="30" y="10" width="600" height="70" rx="12" fill="none" stroke="var(--accent-purple)" stroke-width="2"/>
       <text x="330" y="35" text-anchor="middle" font-size="15" font-weight="bold" style="fill:var(--text)">L0 Source — Workspace Root</text>
       <text x="330" y="53" text-anchor="middle" font-size="11" style="fill:var(--text-dim)">Agentes comunes · Skills comunes · Scripts núcleo · AGENTS.md</text>
-      <text x="330" y="70" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">Fuente original de todas las capas (único lugar de edición)</text>
+      <text x="330" y="70" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">Fuente de los recursos comunes</text>
 
       <!-- Flecha L0 → L1 -->
       <line x1="330" y1="80" x2="330" y2="108" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#arrowInherit)"/>
@@ -477,7 +477,7 @@
       <!-- Leyenda -->
       <rect x="30" y="420" width="630" height="80" rx="8" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="4,2"/>
       <text x="345" y="442" text-anchor="middle" font-size="12" font-weight="bold" style="fill:var(--text-dim)">Resumen</text>
-      <text x="50" y="462" font-size="10" style="fill:var(--text-dim)">L0 (fuente): raíz del workspace — único lugar de edición</text>
+      <text x="50" y="462" font-size="10" style="fill:var(--text-dim)">L0 (fuente): raíz del workspace — fuente de recursos comunes</text>
       <text x="50" y="478" font-size="10" style="fill:var(--text-dim)">L1 (común): templates/common/ — compartido por todas las variantes</text>
       <text x="370" y="462" font-size="10" style="fill:var(--text-dim)">L2 (variante): templates/co-*/ — plantillas por finalidad</text>
       <text x="370" y="478" font-size="10" style="fill:var(--text-dim)">L3 (proyecto): Projects/*/ — proyectos reales generados</text>

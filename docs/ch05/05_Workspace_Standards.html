@@ -349,7 +349,7 @@
 
   <h3>L0 Source (Workspace Root) — 원본 소스</h3>
 
-  <p><strong>L0 Source</strong>는 워크스페이스 루트 디렉토리 자체입니다. 모든 에이전트, 스킬, 스크립트가 작성되는 <strong>유일한 편집 위치</strong>이며, 변경이 다른 모든 레이어로 전달되는 출발점입니다.</p>
+  <p><strong>L0 Source</strong>는 워크스페이스 루트 디렉토리 자체입니다. 공통 자산의 원본이지만, variant와 프로젝트도 각자 소유한 파일을 편집합니다. 계층 간 전달은 해당 절차와 명시적 갱신 규칙을 따릅니다.</p>
 
   <ul>
     <li><strong>공통 에이전트</strong> — PM 에이전트 등 모든 프로젝트가 사용하는 기본 에이전트</li>
@@ -391,7 +391,7 @@
   <p><strong>L3</strong>는 <code>Projects/*/</code>에 위치한 실제 프로젝트 레이어입니다. L2 variant 템플릿을 기반으로 <strong>스캐폴딩(scaffolding)</strong>된 개별 프로젝트입니다. 각 프로젝트는 독립적으로 운영되며, 로컬 커스터마이징이 가능합니다.</p>
 
   <ul>
-    <li><code>docs/context.md</code> — 프로젝트의 심화 설정 (프로젝트 생성 후 불변)</li>
+    <li><code>docs/context.md</code> — 프로젝트별 설정과 유지관리되는 컨텍스트</li>
     <li>프로젝트 전용 에이전트, 스킬, 스크립트</li>
     <li>variant.json — L2에서 복사된 메타데이터</li>
     <li>실제 작업 산출물이 생성되는 공간</li>
@@ -409,7 +409,7 @@
       <rect x="30" y="10" width="600" height="70" rx="12" fill="none" stroke="var(--accent-purple)" stroke-width="2"/>
       <text x="330" y="35" text-anchor="middle" font-size="15" font-weight="bold" style="fill:var(--text)">L0 Source — Workspace Root</text>
       <text x="330" y="53" text-anchor="middle" font-size="11" style="fill:var(--text-dim)">공통 에이전트 · 공통 스킬 · 코어 스크립트 · AGENTS.md</text>
-      <text x="330" y="70" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">모든 레이어의 원본 소스 (유일한 편집 위치)</text>
+      <text x="330" y="70" text-anchor="middle" font-size="10" style="fill:var(--text-dim)">공통 자산의 원본 소스</text>
 
       <!-- L0 → L1 화살표 -->
       <line x1="330" y1="80" x2="330" y2="108" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#arrowInherit)"/>
@@ -478,7 +478,7 @@
       <!-- 범례 -->
       <rect x="30" y="420" width="630" height="80" rx="8" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="4,2"/>
       <text x="345" y="442" text-anchor="middle" font-size="12" font-weight="bold" style="fill:var(--text-dim)">요약</text>
-      <text x="50" y="462" font-size="10" style="fill:var(--text-dim)">L0 (원본): 워크스페이스 루트 — 유일한 편집 위치</text>
+      <text x="50" y="462" font-size="10" style="fill:var(--text-dim)">L0 (원본): 워크스페이스 루트 — 공통 자산 원본</text>
       <text x="50" y="478" font-size="10" style="fill:var(--text-dim)">L1 (공통): templates/common/ — 모든 variant가 공유</text>
       <text x="370" y="462" font-size="10" style="fill:var(--text-dim)">L2 (variant): templates/co-*/ — 목적별 템플릿</text>
       <text x="370" y="478" font-size="10" style="fill:var(--text-dim)">L3 (프로젝트): Projects/*/ — 스캐폴딩된 실제 프로젝트</text>

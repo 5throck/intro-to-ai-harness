@@ -18,16 +18,18 @@ A beginner-friendly multilingual handbook (Korean · English · Japanese · Espa
 - **Ch. 6 · co-consult: AI Consulting in Practice** — 7-Phase workflow, team composition scenarios
 - **Ch. 7 · co-deck: AI Presentation in Practice** — 11-Stage pipeline, theme/style, Gate approval
 - **Ch. 8 · Combined co-consult + co-deck Pipeline** — Report + presentation integration exercise
+- **Ch. 9 · Design Foundations** — Design quality and accessibility
+- **Ch. 10 · i18n Operations** — Multilingual architecture and content quality
 - **Ch. 11 · Creating & Modifying Agents** — Agent file format, agent-lifecycle-manager
 - **Ch. 12 · Creating & Modifying Skills** — Skill file format, skill-lifecycle-manager
 - **Ch. 13 · Building Your Own Agent Team** — team-builder 5-step workflow
 - **Ch. 14 · Understanding Workflows & Automation** — /sync command, Git/GitHub, Hook, CI/CD
 - **Ch. 15 · Next Steps** — Community, learning resources, use cases, FAQ
-- **Appendices** — Remote Access Setup, Claude Code CLI Guide, Low-Cost AI Backend Integration
+- **Appendices A–G** — Remote access, Claude Code CLI, low-cost backends, Korean open data, repository context, Hermes Agents, and workspace architecture
 - **Course Overview & Lecture Guide** — Learning objectives, day-by-day schedule, facilitator notes
 
 ## 🎯 Target Versions
-- Claude Code 2026-08 / Claude Desktop App (latest) / `ai-workspace-standards` main (2026-09)
+- Examples reflect the handbook’s documented environment. Tool capabilities and workspace policies change; check the linked official documentation and the current [`ai-workspace-standards`](https://github.com/5throck/ai-workspace-standards) before applying them.
 
 ## 📜 License
 - **Handbook content**: [CC BY-NC-SA 4.0](LICENSE) (Attribution-NonCommercial-ShareAlike 4.0 International)

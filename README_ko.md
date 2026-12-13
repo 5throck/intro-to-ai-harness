@@ -18,16 +18,18 @@ AI 초보자를 위한 다국어(한국어·영어·일본어·스페인어) 핸
 - **6장 · co-consult: AI 컨설팅 실습** — 7단계(Phase) 워크플로우, 팀 구성 시나리오
 - **7장 · co-deck: AI 프레젠테이션 실습** — 11단계(Stage) 파이프라인, theme/style, Gate 승인
 - **8장 · co-consult + co-deck 통합 파이프라인** — 보고서 + 발표자료 통합 실습
+- **9장 · 디자인 기초** — 디자인 품질과 접근성
+- **10장 · 다국어 운영** — 다국어 구조와 콘텐츠 품질
 - **11장 · 에이전트 만들기와 수정** — 에이전트 파일 형식, agent-lifecycle-manager
 - **12장 · 스킬 만들기와 수정** — 스킬 파일 형식, skill-lifecycle-manager
 - **13장 · 나만의 에이전트 팀 구성하기** — team-builder 5단계 워크플로우
 - **14장 · 워크플로우와 자동화 이해** — /sync 명령, Git/GitHub, Hook, CI/CD
 - **15장 · 다음 단계** — 커뮤니티, 학습 자료, 응용 시나리오, FAQ
-- **별첨** — 원격 접속 환경 설정, Claude Code CLI 사용법, 저비용 AI 백엔드 연동
+- **별첨 A–G** — 원격 접속, Claude Code CLI, 저비용 백엔드, 한국 공공데이터, 저장소 컨텍스트, Hermes Agents, 워크스페이스 아키텍처
 - **강의 개요 & 강의 진행 가이드** — 학습 목표, 일자별 일정, 진행자 노트
 
 ## 🎯 대상 버전
-- Claude Code 2026-08 / Claude Desktop App (최신) / `ai-workspace-standards` main (2026-09)
+- 예제는 핸드북에서 설명하는 환경을 기준으로 합니다. 도구 기능과 운영 규칙은 바뀔 수 있으므로 적용 전에 공식 문서와 현재 [`ai-workspace-standards`](https://github.com/5throck/ai-workspace-standards)를 확인하세요.
 
 ## 📜 라이선스
 - **핸드북 콘텐츠**: [CC BY-NC-SA 4.0](LICENSE) (저작자표시-비영리-동일조건변경허락 4.0 국제)

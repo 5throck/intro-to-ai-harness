@@ -207,7 +207,7 @@
 
   <ul>
     <li><strong>AI 레이어 (Steps 1~5)</strong> &mdash; Claude(AI)가 직접 수행하는 단계입니다. 요구사항 인터뷰, 벤치마킹, 진단, 제안서 생성, 사용자 승인 게이트를 포함합니다.</li>
-    <li><strong>스크립트 레이어 (Steps 6~14)</strong> &mdash; 사용자가 승인한 제안서 JSON을 기반으로 <code>bun scripts/team-builder.ts</code> 스크립트가 자동으로 에이전트 파일을 생성하고 시스템에 등록합니다.</li>
+    <li><strong>스크립트 레이어 (Steps 6~14)</strong> &mdash; 사용자가 승인한 제안서 JSON을 기반으로 <code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code> 스크립트가 자동으로 에이전트 파일을 생성하고 시스템에 등록합니다.</li>
   </ul>
 
   <div class="warning-box">
@@ -394,7 +394,7 @@
   <p>제안서가 완성되면 Claude는 사용자에게 전체 제안서를 보여주고 <strong>명시적인 승인</strong>을 요청합니다. 이 단계는 <strong>필수 게이트(Mandatory Gate)</strong>이므로, 사용자가 &ldquo;approve&rdquo;라고 명시적으로 답변하기 전까지 다음 단계로 진행되지 않습니다.</p>
 
   <div class="warning-box">
-    <strong>승인 게이트 규칙:</strong> Claude는 제안서를 보여준 뒤 &ldquo;승인&rdquo;, &ldquo;수정&rdquo;, &ldquo;취소&rdquo; 중 하나를 선택하도록 안내합니다. 사용자가 &ldquo;approve&rdquo;라고 하면 제안서를 JSON 파일로 저장하고, 사용자가 <code>bun scripts/team-builder.ts</code>를 실행하도록 안내합니다. Claude가 스크립트를 직접 실행하지는 않습니다.
+    <strong>승인 게이트 규칙:</strong> Claude는 제안서를 보여준 뒤 &ldquo;승인&rdquo;, &ldquo;수정&rdquo;, &ldquo;취소&rdquo; 중 하나를 선택하도록 안내합니다. 사용자가 &ldquo;approve&rdquo;라고 하면 제안서를 JSON 파일로 저장하고, 사용자가 <code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>를 실행하도록 안내합니다. Claude가 스크립트를 직접 실행하지는 않습니다.
   </div>
 
   <!-- 인라인 SVG: 5-step 워크플로우 다이어그램 -->
@@ -463,7 +463,7 @@
 
   <h3>제안서 JSON 구조</h3>
 
-  <p>team-builder가 생성하는 제안서는 <strong>JSON 형식</strong>으로 저장됩니다. 이 JSON은 스크립트 레이어(<code>bun scripts/team-builder.ts</code>)의 입력으로 사용됩니다. 제안서의 주요 필드는 다음과 같습니다.</p>
+  <p>team-builder가 생성하는 제안서는 <strong>JSON 형식</strong>으로 저장됩니다. 이 JSON은 스크립트 레이어(<code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>)의 입력으로 사용됩니다. 제안서의 주요 필드는 다음과 같습니다.</p>
 
   <table style="width:100%;border-collapse:collapse;margin:16px 0;">
     <thead>
@@ -514,7 +514,7 @@
 
   <h3>제안서 JSON 예시</h3>
 
-  <p>다음은 제안서 JSON의 축약된 예시입니다.</p>
+  <p>다음은 제안서 JSON의 축약된 예시입니다. 이 예시는 축약되어 그대로 실행할 수 없습니다. 실제 제안서에는 사용하지 않는 항목도 빈 배열로 포함해 검증 스키마를 충족해야 합니다.</p>
 
   <div class="code-block">
 <pre><code>{
@@ -627,7 +627,7 @@
 
   <h3>제안서 JSON에서 실제 파일로</h3>
 
-  <p>사용자가 Step 5에서 제안서를 승인하면, Claude는 제안서를 JSON 파일로 저장합니다(<code>memory/team-builder-proposal-YYYY-MM-DD.json</code>). 이후 사용자가 <code>bun scripts/team-builder.ts</code> 스크립트를 실행하면, 스크립트가 JSON을 읽어 <strong>자동으로 다음 작업</strong>을 수행합니다.</p>
+  <p>사용자가 Step 5에서 제안서를 승인하면, Claude는 제안서를 JSON 파일로 저장합니다(<code>memory/team-builder-proposal-YYYY-MM-DD.json</code>). 이후 사용자가 <code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code> 스크립트를 실행하면, 스크립트가 JSON을 읽어 <strong>자동으로 다음 작업</strong>을 수행합니다.</p>
 
   <div class="step-list">
     <ol>
@@ -932,7 +932,7 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
         승인 &mdash; 제안서 내용에 동의하면 &ldquo;approve&rdquo;라고 답변하세요. Claude가 제안서를 JSON 파일로 저장합니다.
       </li>
       <li>
-        <strong>결과 확인</strong> &mdash; Claude의 안내에 따라 <code>bun scripts/team-builder.ts</code>를 실행하고, 생성된 에이전트 파일과 AGENTS.md 업데이트를 확인하세요.
+        <strong>결과 확인</strong> &mdash; Claude의 안내에 따라 <code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>를 실행하고, 생성된 에이전트 파일과 AGENTS.md 업데이트를 확인하세요.
       </li>
     </ol>
   </div>
@@ -972,7 +972,7 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
       <li><strong>team-builder</strong> 스킬은 AI 레이어(Claude가 수행)와 스크립트 레이어(자동 스크립트가 수행)의 두 레이어로 구성됩니다. 안전을 위해 사용자 승인 없이는 파일이 생성되지 않습니다.</li>
       <li><strong>5-step 워크플로우:</strong> 요구사항 인터뷰(6개 필수 질문) &rarr; 벤치마킹(웹 검색) &rarr; 현재 팀 진단(에이전트/스킬/종속성) &rarr; 제안서 생성(JSON) &rarr; 사용자 승인(필수 게이트).</li>
       <li><strong>제안서 JSON</strong>은 생성/전환/삭제할 에이전트, 생성할 스킬, 워크플로우 단계 등의 정보를 담습니다. Claude가 자동으로 생성하므로 사용자가 직접 작성할 필요는 없습니다.</li>
-      <li><strong>스크립트 레이어</strong>는 <code>bun scripts/team-builder.ts</code>가 제안서 JSON을 읽어 에이전트 파일 생성, AGENTS.md 등록, 스킬 설치, 워크플로우 설정, 검증을 자동 수행합니다.</li>
+      <li><strong>스크립트 레이어</strong>는 <code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>가 제안서 JSON을 읽어 에이전트 파일 생성, AGENTS.md 등록, 스킬 설치, 워크플로우 설정, 검증을 자동 수행합니다.</li>
       <li><strong>기존 패턴</strong>(Quick Assessment, Standard, Complex Transformation, Specialized Expert)을 참고하면 새 팀 구성의 좋은 출발점이 됩니다.</li>
     </ul>
   </div>

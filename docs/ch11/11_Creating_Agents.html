@@ -601,25 +601,15 @@ Output must include:
   <p>에이전트 파일 작성과 AGENTS.md 등록이 완료되면, <strong>프로그램 방식의 검증</strong>을 실행해야 합니다. 이 검증은 에이전트가 시스템에서 정상적으로 인식되고 동작할 수 있는지 확인하는 자동화된 점검 과정입니다.</p>
 
   <div class="code-block">
-<pre><code># 전체 에이전트 검증
+<pre><code># 전체 에이전트와 생명주기 검증
 bun scripts/agent-lifecycle-audit.ts
 
-# 특정 에이전트만 검증
-bun scripts/agent-verify.ts &lt;agent-name&gt;</code></pre>
+# 에이전트 파일과 등록 문서 대조
+bun scripts/agent-verify.ts</code></pre>
 <button type="button" class="copy-btn">복사</button>
 </div>
 
-  <h3>검증 항목</h3>
-
-  <p>검증 스크립트는 다음 항목을 점검합니다.</p>
-
-  <ul>
-    <li><strong>프론트매터 필드 완성도</strong> — 필수 필드(lifecycle.phase, lifecycle.governance 등)가 모두 존재하고 올바른 값인지 확인</li>
-    <li><strong>AGENTS.md</strong> &mdash; 등록과 에이전트 정의의 일치 여부 확인</li>
-    <li><strong>핸드오프 참조 무결성</strong> — handoff_to, handoff_from에 명시된 에이전트 이름이 실제로 존재하는지 확인</li>
-    <li><strong>고아 에이전트(Orphan) 감지</strong> — AGENTS.md에 등록되지 않은 에이전트 파일이 있는지 확인</li>
-    <li><strong>티어 매핑 구조</strong> — tier 필드가 올바른 형식으로 작성되었는지 확인</li>
-  </ul>
+  <p><code>agent-verify.ts</code>는 전체 <code>agents/</code> 파일과 <code>AGENTS.md</code>·<code>CONSTITUTION.md</code>의 참조를 대조하고 PM 공유 블록을 확인합니다. 에이전트 이름 인자는 지원하지 않습니다. 프론트매터와 핸드오프는 별도 생명주기 검사 및 수동 검토로 확인하세요. 검사 통과는 실행 성공을 보장하지 않습니다.</p>
 
   <h3>검증 실행 단계</h3>
 
@@ -853,9 +843,9 @@ Output structure:
   <!-- CHAPTER NAVIGATION                                            -->
   <!-- ============================================================ -->
   <div class="chapter-nav">
-    <a href="../ch08/08_Integrated_Pipeline.html" class="prev">
+    <a href="../ch10/10_I18n_Operations.html" class="prev">
       <div class="dir">← 이전 장</div>
-      <div class="ttl">8장 · co-consult + co-deck 통합 파이프라인</div>
+      <div class="ttl">10장 · 국제화 운영</div>
     </a>
     <a href="../ch12/12_Creating_Skills.html" class="next" style="margin-left:auto;">
       <div class="dir">다음 장 →</div>

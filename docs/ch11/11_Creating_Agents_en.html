@@ -601,25 +601,15 @@ Output must include:
   <p>Once the agent file is written and registered in AGENTS.md, you must run <strong>programmatic verification</strong>. This automated check confirms whether the agent can be recognized and operate correctly within the system.</p>
 
   <div class="code-block">
-<pre><code># Verify all agents
+<pre><code># Audit agent lifecycles
 bun scripts/agent-lifecycle-audit.ts
 
-# Verify a single agent
-bun scripts/agent-verify.ts &lt;agent-name&gt;</code></pre>
+# Compare agent files and registry references
+bun scripts/agent-verify.ts</code></pre>
 <button type="button" class="copy-btn">Copy</button>
 </div>
 
-  <h3>What Gets Checked</h3>
-
-  <p>The verification script checks the following items.</p>
-
-  <ul>
-    <li><strong>Frontmatter field completeness</strong> &mdash; confirms required fields (lifecycle.phase, lifecycle.governance, etc.) all exist with correct values</li>
-    <li><strong>AGENTS.md</strong> &mdash; Check roster and definition consistency</li>
-    <li><strong>Handoff reference integrity</strong> &mdash; confirms agents named in handoff_to and handoff_from actually exist</li>
-    <li><strong>Orphan detection</strong> &mdash; finds agent files not registered in AGENTS.md</li>
-    <li><strong>Tier mapping structure</strong> &mdash; confirms the tier field is written in the correct format</li>
-  </ul>
+  <p><code>agent-verify.ts</code> compares all <code>agents/</code> files with references in <code>AGENTS.md</code> and <code>CONSTITUTION.md</code> and checks shared PM blocks. It does not accept an agent-name filter. Check frontmatter and handoffs separately with lifecycle audits and manual review. A passing check does not guarantee runtime behavior.</p>
 
   <h3>Verification Steps</h3>
 
@@ -853,9 +843,9 @@ Output structure:
   <!-- CHAPTER NAVIGATION                                            -->
   <!-- ============================================================ -->
   <div class="chapter-nav">
-    <a href="../ch08/08_Integrated_Pipeline_en.html" class="prev">
+    <a href="../ch10/10_I18n_Operations_en.html" class="prev">
       <div class="dir">&larr; Previous Chapter</div>
-      <div class="ttl">Ch 8 &middot; Combined co-consult + co-deck Pipeline</div>
+      <div class="ttl">Ch 10 &middot; Internationalization Operations</div>
     </a>
     <a href="../ch12/12_Creating_Skills_en.html" class="next" style="margin-left:auto;">
       <div class="dir">Next Chapter &rarr;</div>

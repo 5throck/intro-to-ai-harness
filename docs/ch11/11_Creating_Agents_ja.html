@@ -597,25 +597,15 @@ Output must include:
   <p>エージェントファイルの作成とAGENTS.mdへの登録が済んだら、<strong>プログラムによる検証</strong>を実行する必要があります。この検証は、エージェントがシステムで正しく認識され動作できるかを確認する自動チェックです。</p>
 
   <div class="code-block">
-<pre><code># 全エージェントの検証
+<pre><code># エージェントのライフサイクルを監査
 bun scripts/agent-lifecycle-audit.ts
 
-# 特定エージェントだけ検証
-bun scripts/agent-verify.ts &lt;agent-name&gt;</code></pre>
+# エージェントファイルと登録文書の参照を照合
+bun scripts/agent-verify.ts</code></pre>
 <button type="button" class="copy-btn">コピー</button>
 </div>
 
-  <h3>検証項目</h3>
-
-  <p>検証スクリプトは次の項目をチェックします。</p>
-
-  <ul>
-    <li><strong>フロントマターのフィールド完全性</strong> &mdash; 必須フィールド（lifecycle.phase、lifecycle.governanceなど）がすべて存在し正しい値か確認</li>
-    <li><strong>AGENTS.md</strong> &mdash; rosterと定義の整合性を確認</li>
-    <li><strong>ハンドオフ参照の整合性</strong> &mdash; handoff_to、handoff_fromに書かれたエージェント名が実際に存在するか確認</li>
-    <li><strong>孤立エージェント（Orphan）の検出</strong> &mdash; AGENTS.mdに登録されていないエージェントファイルがないか確認</li>
-    <li><strong>ティアマッピング構造</strong> &mdash; tierフィールドが正しい形式で書かれているか確認</li>
-  </ul>
+  <p><code>agent-verify.ts</code>は全<code>agents/</code>ファイルと<code>AGENTS.md</code>・<code>CONSTITUTION.md</code>の参照を照合し、PM共有ブロックを確認します。エージェント名による絞り込みはできません。フロントマターとハンドオフは別のライフサイクル監査と手動レビューで確認してください。合格しても実行時の動作は保証されません。</p>
 
   <h3>検証の実行手順</h3>
 
@@ -848,9 +838,9 @@ Output structure:
   <!-- CHAPTER NAVIGATION                                            -->
   <!-- ============================================================ -->
   <div class="chapter-nav">
-    <a href="../ch08/08_Integrated_Pipeline_ja.html" class="prev">
+    <a href="../ch10/10_I18n_Operations_ja.html" class="prev">
       <div class="dir">&larr; 前の章</div>
-      <div class="ttl">Ch 8 &middot; co-consult + co-deck統合パイプライン</div>
+      <div class="ttl">Ch 10 &middot; 国際化運用</div>
     </a>
     <a href="../ch12/12_Creating_Skills_ja.html" class="next" style="margin-left:auto;">
       <div class="dir">次の章 &rarr;</div>

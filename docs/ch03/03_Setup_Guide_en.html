@@ -50,7 +50,7 @@
 
   <h3>Required Subscriptions</h3>
 
-  <p>The multi-agent harness is built on Claude Code, and using Claude Code requires a <strong>Claude Pro or Claude Max subscription</strong>.</p>
+  <p>Check supported Claude Code plans and authentication paths in the <a href="https://code.claude.com/docs/en/setup#authenticate">official authentication guide</a>. Free Desktop chat and Claude Code eligibility are separate.</p>
 
   <table>
     <thead>
@@ -113,7 +113,7 @@
       </tr>
       <tr>
         <td>Operating System</td>
-        <td>Windows 10, macOS 12, Ubuntu 20.04</td>
+        <td>Windows 10, macOS 13, Ubuntu 22.04</td>
         <td>Latest version recommended</td>
       </tr>
     </tbody>
@@ -459,14 +459,31 @@
 
   <p>The verification script in the setup folder checks the installation status of all tools at once.</p>
 
+  <p>The verification script checks Python, uv and configured tools as well as Git, GitHub CLI and Bun. Consult the setup repository for current required and optional checks.</p>
+
+  <p>From the parent of the practice setup folder, clone only if setup-repo does not already exist.</p>
+
   <div class="code-block">
-<pre><code>git clone https://github.com/5throck/setup.git
-cd setup
-bun setup-common.ts       # Run the installation verification script</code></pre>
+<pre><code>git clone https://github.com/5throck/setup.git setup-repo</code></pre>
 <button class="copy-btn">Copy</button>
 </div>
 
-  <p>The verification script checks whether Git, GitHub CLI, and Bun are installed, displays their versions, and verifies your GitHub authentication status.</p>
+  <p>Whether setup-repo was already present or just cloned, check its remote first.</p>
+
+  <div class="code-block">
+<pre><code>git -C setup-repo remote get-url origin</code></pre>
+<button class="copy-btn">Copy</button>
+</div>
+
+  <p>Stop unless the result is https://github.com/5throck/setup.git or the same repository’s SSH address. If it matches, run verification. If already inside setup-repo, check its remote and run only the final command.</p>
+
+  <div class="code-block">
+<pre><code>cd setup-repo
+bun setup-common.ts</code></pre>
+<button class="copy-btn">Copy</button>
+</div>
+
+
 
   <h3>Sample Verification Results</h3>
 

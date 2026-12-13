@@ -50,7 +50,7 @@
 
   <h3>Suscripciones requeridas</h3>
 
-  <p>El harness multi-agente está construido sobre Claude Code, y usar Claude Code requiere una <strong>Claude Pro or Claude Max subscription</strong>.</p>
+  <p>Consulta los planes y métodos de autenticación admitidos en la <a href="https://code.claude.com/docs/en/setup#authenticate">guía oficial de autenticación</a> de Claude Code. El chat gratuito de Desktop y el acceso a Claude Code son condiciones distintas.</p>
 
   <table>
     <thead>
@@ -113,7 +113,7 @@
       </tr>
       <tr>
         <td>Operating System</td>
-        <td>Windows 10, macOS 12, Ubuntu 20.04</td>
+        <td>Windows 10, macOS 13, Ubuntu 22.04</td>
         <td>Latest version recommended</td>
       </tr>
     </tbody>
@@ -459,14 +459,31 @@
 
   <p>El script de verificación en la carpeta de configuración comprueba el estado de instalación de todas las herramientas a la vez.</p>
 
+  <p>El script comprueba Python, uv y herramientas configuradas además de Git, GitHub CLI y Bun. Consulta el repositorio setup para conocer los controles obligatorios y opcionales actuales.</p>
+
+  <p>Desde el directorio padre de la carpeta setup de práctica, clona solo si setup-repo aún no existe.</p>
+
   <div class="code-block">
-<pre><code>git clone https://github.com/5throck/setup.git
-cd setup
-bun setup-common.ts       # Ejecutar el script de verificación de la instalación</code></pre>
+<pre><code>git clone https://github.com/5throck/setup.git setup-repo</code></pre>
 <button class="copy-btn">Copiar</button>
 </div>
 
-  <p>El script de verificación comprueba si Git, GitHub CLI y Bun están instalados, muestra sus versiones y verifica tu estado de autenticación de GitHub.</p>
+  <p>Tanto si setup-repo ya existía como si acabas de clonarlo, comprueba primero su remoto.</p>
+
+  <div class="code-block">
+<pre><code>git -C setup-repo remote get-url origin</code></pre>
+<button class="copy-btn">Copiar</button>
+</div>
+
+  <p>Detente si el resultado no es https://github.com/5throck/setup.git o la dirección SSH del mismo repositorio. Si coincide, ejecuta la verificación. Si ya estás dentro de setup-repo, verifica su remoto y ejecuta solo el último comando.</p>
+
+  <div class="code-block">
+<pre><code>cd setup-repo
+bun setup-common.ts</code></pre>
+<button class="copy-btn">Copiar</button>
+</div>
+
+
 
   <h3>Resultados de verificación de ejemplo</h3>
 

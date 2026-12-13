@@ -207,7 +207,7 @@
 
   <ul>
     <li><strong>Capa de IA (Steps 1~5)</strong> &mdash; pasos que Claude (la IA) ejecuta directamente. Incluye la entrevista de requisitos, el benchmarking, el diagnóstico, la generación de la propuesta y la puerta de aprobación del usuario.</li>
-    <li><strong>Capa de script (Steps 6~14)</strong> &mdash; a partir del JSON de propuesta aprobado por el usuario, el script <code>bun scripts/team-builder.ts</code> genera automáticamente los archivos de agentes y los registra en el sistema.</li>
+    <li><strong>Capa de script (Steps 6~14)</strong> &mdash; a partir del JSON de propuesta aprobado por el usuario, el script <code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code> genera automáticamente los archivos de agentes y los registra en el sistema.</li>
   </ul>
 
   <div class="warning-box">
@@ -394,7 +394,7 @@
   <p>Cuando la propuesta esté lista, Claude te muestra la propuesta completa y solicita la <strong>aprobación explícita</strong>. Como este paso es una <strong>puerta obligatoria (Mandatory Gate)</strong>, no se avanza al siguiente hasta que respondes explícitamente &ldquo;approve&rdquo;.</p>
 
   <div class="warning-box">
-    <strong>Reglas de la puerta de aprobación:</strong> tras mostrar la propuesta, Claude te guía para elegir entre &ldquo;aprobar&rdquo;, &ldquo;modificar&rdquo; o &ldquo;cancelar&rdquo;. Si dices &ldquo;approve&rdquo;, la propuesta se guarda como archivo JSON y se te indica que ejecutes <code>bun scripts/team-builder.ts</code>. Claude no ejecuta el script por su cuenta.
+    <strong>Reglas de la puerta de aprobación:</strong> tras mostrar la propuesta, Claude te guía para elegir entre &ldquo;aprobar&rdquo;, &ldquo;modificar&rdquo; o &ldquo;cancelar&rdquo;. Si dices &ldquo;approve&rdquo;, la propuesta se guarda como archivo JSON y se te indica que ejecutes <code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>. Claude no ejecuta el script por su cuenta.
   </div>
 
   <!-- SVG en línea: diagrama del workflow de 5 pasos -->
@@ -463,7 +463,7 @@
 
   <h3>Estructura del JSON de propuesta</h3>
 
-  <p>La propuesta que genera team-builder se guarda en <strong>formato JSON</strong>. Este JSON sirve como entrada de la capa de script (<code>bun scripts/team-builder.ts</code>). Los campos principales de la propuesta son los siguientes.</p>
+  <p>La propuesta que genera team-builder se guarda en <strong>formato JSON</strong>. Este JSON sirve como entrada de la capa de script (<code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>). Los campos principales de la propuesta son los siguientes.</p>
 
   <table style="width:100%;border-collapse:collapse;margin:16px 0;">
     <thead>
@@ -514,7 +514,7 @@
 
   <h3>Ejemplo de JSON de propuesta</h3>
 
-  <p>El siguiente es un ejemplo abreviado del JSON de propuesta.</p>
+  <p>El siguiente es un ejemplo abreviado del JSON de propuesta. Este ejemplo abreviado no se puede ejecutar tal cual. La propuesta real debe cumplir el esquema de validación, incluidos arrays vacíos para las categorías de cambios no utilizadas.</p>
 
   <div class="code-block">
 <pre><code>{
@@ -627,7 +627,7 @@
 
   <h3>Del JSON de propuesta a los archivos reales</h3>
 
-  <p>Cuando apruebas la propuesta en el Step 5, Claude guarda la propuesta como archivo JSON (<code>memory/team-builder-proposal-YYYY-MM-DD.json</code>). Después, cuando ejecutas el script <code>bun scripts/team-builder.ts</code>, este lee el JSON y <strong>realiza automáticamente las siguientes tareas</strong>.</p>
+  <p>Cuando apruebas la propuesta en el Step 5, Claude guarda la propuesta como archivo JSON (<code>memory/team-builder-proposal-YYYY-MM-DD.json</code>). Después, cuando ejecutas el script <code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>, este lee el JSON y <strong>realiza automáticamente las siguientes tareas</strong>.</p>
 
   <div class="step-list">
     <ol>
@@ -932,7 +932,7 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
         Aprobación &mdash; si estás de acuerdo con el contenido de la propuesta, responde &ldquo;approve&rdquo;. Claude guardará la propuesta como archivo JSON.
       </li>
       <li>
-        <strong>Comprueba los resultados</strong> &mdash; sigue las indicaciones de Claude para ejecutar <code>bun scripts/team-builder.ts</code> y verifica los archivos de agentes generados y la actualización de AGENTS.md.
+        <strong>Comprueba los resultados</strong> &mdash; sigue las indicaciones de Claude para ejecutar <code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code> y verifica los archivos de agentes generados y la actualización de AGENTS.md.
       </li>
     </ol>
   </div>
@@ -973,7 +973,7 @@ elaboración de cuestionarios y revisión de calidad
       <li>La skill <strong>team-builder</strong> se compone de dos capas: la capa de IA (ejecutada por Claude) y la capa de script (ejecutada por un script automático). Por seguridad, ningún archivo se crea sin la aprobación del usuario.</li>
       <li><strong>Workflow de 5 pasos:</strong> entrevista de requisitos (6 preguntas obligatorias) &rarr; benchmarking (búsqueda web) &rarr; diagnóstico del equipo actual (agentes/skills/dependencias) &rarr; generación de la propuesta (JSON) &rarr; aprobación del usuario (puerta obligatoria).</li>
       <li>El <strong>JSON de propuesta</strong> contiene los agentes a crear/convertir/eliminar, las skills a crear, las fases del workflow, etc. Lo genera Claude automáticamente, así que no tienes que redactarlo tú.</li>
-      <li>La <strong>capa de script</strong> —<code>bun scripts/team-builder.ts</code>— lee el JSON de propuesta y ejecuta automáticamente la creación de archivos de agentes, el registro en AGENTS.md, la instalación de skills, la configuración del workflow y la verificación.</li>
+      <li>La <strong>capa de script</strong> —<code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>— lee el JSON de propuesta y ejecuta automáticamente la creación de archivos de agentes, el registro en AGENTS.md, la instalación de skills, la configuración del workflow y la verificación.</li>
       <li>Apoyarse en los <strong>patrones existentes</strong> (Quick Assessment, Standard, Complex Transformation, Specialized Expert) es un excelente punto de partida para componer un equipo nuevo.</li>
     </ul>
   </div>

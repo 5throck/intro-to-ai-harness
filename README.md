@@ -9,6 +9,17 @@ A beginner-friendly multilingual handbook (Korean · English · Japanese · Espa
 
 > **Note:** The online handbook is available in Korean, English, Japanese, and Spanish via the in-page language switcher.
 
+## 💻 Local Setup
+
+The workshop setup scripts are maintained in the separate [5throck/setup](https://github.com/5throck/setup) repository. Clone it to get started:
+
+```bash
+git clone https://github.com/5throck/setup.git
+cd setup
+```
+
+Follow the [Setup Guide](https://5throck.github.io/intro-to-ai-harness/setup/SETUP_en.html) for the full walkthrough and platform-specific steps.
+
 ## 📚 Curriculum / Contents
 - **Ch. 1 · Why AI Agent Teams?** — AI trends, single AI vs multi-agent, harness concept
 - **Ch. 2 · Getting Started with Claude Desktop App** — Installation, subscription, projects, first conversation, Artifacts
@@ -27,6 +38,10 @@ A beginner-friendly multilingual handbook (Korean · English · Japanese · Espa
 - **Ch. 15 · Next Steps** — Community, learning resources, use cases, FAQ
 - **Appendices A–G** — Remote access, Claude Code CLI, low-cost backends, Korean open data, repository context, Hermes Agents, and workspace architecture
 - **Course Overview & Lecture Guide** — Learning objectives, day-by-day schedule, facilitator notes
+
+## 📖 Continue Learning
+
+After this introduction, explore the [Multi-Agent Harness Engineering Handbook](https://5throck.github.io/multi-agent-harness-handbook/) for deeper coverage of governance, workspace variants, and hands-on multi-agent workflows.
 
 ## 🎯 Target Versions
 - Examples reflect the handbook’s documented environment. Tool capabilities and workspace policies change; check the linked official documentation and the current [`ai-workspace-standards`](https://github.com/5throck/ai-workspace-standards) before applying them.

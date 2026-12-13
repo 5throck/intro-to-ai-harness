@@ -9,6 +9,17 @@ AI初心者向けの多言語（韓国語・英語・日本語・スペイン語
 
 > **注記:** オンラインハンドブックはページ内の言語切り替えメニューから韓国語・英語・日本語・スペイン語で閲覧できます。
 
+## 💻 実習環境の準備
+
+実習環境のセットアップスクリプトは、別の [5throck/setup](https://github.com/5throck/setup) リポジトリで管理されています。まずリポジトリをクローンします。
+
+```bash
+git clone https://github.com/5throck/setup.git
+cd setup
+```
+
+全体の手順とOS別の操作は、[セットアップガイド](https://5throck.github.io/intro-to-ai-harness/setup/SETUP_ja.html)を参照してください。
+
 ## 📚 カリキュラム / 目次
 - **第1章 · なぜAIエージェントチームが必要なのか？** — AIトレンド、単一AI vs マルチエージェント、ハーネスの概念
 - **第2章 · Claude Desktop Appの使い始め方** — インストール、サブスクリプション、プロジェクト、初回対話、Artifacts
@@ -27,6 +38,10 @@ AI初心者向けの多言語（韓国語・英語・日本語・スペイン語
 - **第15章 · 次のステップ** — コミュニティ、学習リソース、活用シナリオ、FAQ
 - **付録 A–G** — リモートアクセス、Claude Code CLI、低コストバックエンド、韓国のオープンデータ、リポジトリコンテキスト、Hermes Agents、ワークスペースアーキテクチャ
 - **コース概要 & 講義ガイド** — 学習目標、日程別スケジュール、進行ノート
+
+## 📖 次の学習ステップ
+
+入門を終えたら、[Multi-Agent Harness Engineering Handbook](https://5throck.github.io/multi-agent-harness-handbook/)でガバナンス、ワークスペースのバリアント、マルチエージェントの実習をさらに学べます。
 
 ## 🎯 対象バージョン
 - 例はハンドブックで説明する環境に基づきます。ツールの機能と運用規則は変わるため、適用前に公式ドキュメントと現在の [`ai-workspace-standards`](https://github.com/5throck/ai-workspace-standards) を確認してください。

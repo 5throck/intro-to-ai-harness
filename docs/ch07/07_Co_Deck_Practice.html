@@ -395,7 +395,7 @@
       <!-- Stage 1.5 -->
       <text x="24" y="292" font-size="9" font-weight="bold" style="fill:var(--accent-amber)">Stage 1.5 — Source Verifier (선택적)</text>
       <text x="24" y="306" font-size="9" style="fill:var(--text-dim)">source-verifier가 출처의 URL 접근성과 내용 일치 여부를 검증합니다.</text>
-      <text x="24" y="318" font-size="9" style="fill:var(--text-dim)">Trust Score를 산출하며, 70% 미만이면 프로젝트가 일시 중단됩니다.</text>
+      <text x="24" y="318" font-size="9" style="fill:var(--text-dim)">90% 미만 또는 핵심 출처 실패 시 재조사합니다.</text>
 
       <!-- Stage 2-3 -->
       <text x="24" y="340" font-size="9" font-weight="bold" style="fill:var(--accent-amber)">Stage 2-3 — Content</text>
@@ -442,7 +442,7 @@
   </div>
 
   <div class="note">
-    Stage 1.5, 3.5, 4는 <strong>선택적/자동 단계</strong>입니다. 사용자는 <strong>Gate 2 (내용 승인)</strong>와 <strong>Gate 5 (샘플 PDF 승인)</strong>에서만 승인합니다. 나머지 Stage는 PM이 에이전트를 자동으로 디스패치하여 진행합니다.
+    Stage 1.5 출처 검증과 Stage 3.5 이미지·도표 작업은 선택 사항입니다. <strong>Stage 4의 design_spec.md 작성은 필수</strong>이며 Gate 3 검토는 선택 사항입니다. 사용자 승인은 Gate 2와 Gate 5에서 필수입니다.
   </div>
 
   <h3>Stage별 핵심 산출물</h3>
@@ -459,7 +459,7 @@
       </li>
       <li>
         <strong>Stage 1.5 — Source Verifier (소스 검증, 선택적)</strong><br>
-        <code>source-verifier</code> 에이전트가 수집된 출처의 URL 접근성과 내용 일치 여부를 검증합니다. Trust Score를 산출하며, 70% 미만이면 프로젝트가 일시 중단됩니다.
+        에이전트는 URL 접근성과 내용 일치 여부를 확인하고 Trust Score를 생성합니다.
       </li>
       <li>
         <strong>Stage 2-3 — Content (스토리라인 + 슬라이드 데크)</strong><br>
@@ -577,6 +577,10 @@
         <td><code>visual-heavy</code></td>
         <td>비주얼 중심 스타일. 이미지가 많은 프레젠테이션에 적합</td>
       </tr>
+      <tr>
+        <td><code>white-bubble</code></td>
+        <td>zen 전용 흰색 버블 스타일</td>
+      </tr>
     </tbody>
   </table>
 
@@ -665,7 +669,7 @@
         <td>Gate 1.5</td>
         <td>Stage 1.5 완료 후</td>
         <td>source-verification.md의 Trust Score</td>
-        <td>Trust Score를 출력하고 70% 이상이면 자동 진행</td>
+        <td>90% 미만 또는 핵심 출처 실패 시 재조사합니다.</td>
       </tr>
       <tr>
         <td>Gate 3</td>
@@ -687,7 +691,8 @@
   <ul>
     <li><strong>Gate 2:</strong> 사용자가 슬라이드 내용(구조, 각 슬라이드 텍스트, 이미지/다이어그램 계획)을 확인하고 명시적으로 "승인"합니다. 수정 요청이 있으면 해당 부분을 수정한 후 다시 승인을 받습니다.</li>
     <li><strong>Gate 5:</strong> 사용자가 샘플 PDF의 레이아웃(폰트, 여백, 색상, 배치)을 확인하고 명시적으로 "승인"합니다. 레이아웃 문제가 있으면 수정 후 다시 승인을 받습니다.</li>
-    <li><strong>Gate 1.5:</strong> Trust Score가 70% 이상이면 자동 통과. 70% 미만이면 프로젝트가 중단되고, PM이 사용자에게 알립니다.</li>
+    <li><strong>Gate 1.5:</strong> 재시도 정책은 90% 미만 또는 핵심 출처 실패 시 재조사하며 두 차례 후에도 미해결이면 PM에 에스컬레이션합니다.</li>
+    <li>별도 에이전트 보고서는 70–90%를 주의로 분류하고 두 차례 후에도 70% 미만이면 에스컬레이션한다고 설명합니다. 실제 설정과 PM 판단을 확인하세요.</li>
   </ul>
 
   <div class="warn">

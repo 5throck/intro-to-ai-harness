@@ -395,7 +395,7 @@
       <!-- Stage 1.5 -->
       <text x="24" y="292" font-size="9" font-weight="bold" style="fill:var(--accent-amber)">Stage 1.5 — Source Verifier（任意）</text>
       <text x="24" y="306" font-size="9" style="fill:var(--text-dim)">source-verifierが出典のURLアクセシビリティと内容の一致を検証します。</text>
-      <text x="24" y="318" font-size="9" style="fill:var(--text-dim)">信頼スコア（Trust Score）を算出し、70%未満ならプロジェクトが一時停止します。</text>
+      <text x="24" y="318" font-size="9" style="fill:var(--text-dim)">90%未満または重要な出典の失敗時は再調査します。</text>
 
       <!-- Stage 2-3 -->
       <text x="24" y="340" font-size="9" font-weight="bold" style="fill:var(--accent-amber)">Stage 2-3 — Content</text>
@@ -442,7 +442,7 @@
   </div>
 
   <div class="note">
-    Stage 1.5、3.5、4は<strong>任意/自動の段階</strong>です。ユーザーが承認するのは<strong>Gate 2（内容承認）</strong>と<strong>Gate 5（サンプルPDF承認）</strong>だけです。残りのStageはPMが自動でエージェントをディスパッチして進めます。
+    Stage 1.5の出典検証とStage 3.5の画像・図の作業は任意です。<strong>Stage 4のdesign_spec.md作成は必須</strong>で、Gate 3レビューは任意です。Gate 2とGate 5ではユーザー承認が必須です。
   </div>
 
   <h3>Stageごとの核心成果物</h3>
@@ -459,7 +459,7 @@
       </li>
       <li>
         <strong>Stage 1.5 — Source Verifier（ソース検証・任意）</strong><br>
-        <code>source-verifier</code>エージェントが収集した出典のURLアクセシビリティと内容の一致を検証します。信頼スコア（Trust Score）を算出し、70%未満ならプロジェクトが一時停止します。
+        エージェントはURLのアクセス可否と内容の一致を検証し、Trust Scoreを作成します。
       </li>
       <li>
         <strong>Stage 2-3 — Content（ストーリーライン + スライドデッキ）</strong><br>
@@ -577,6 +577,10 @@
         <td><code>visual-heavy</code></td>
         <td>ビジュアル中心のスタイル。画像の多いプレゼンテーションに適合</td>
       </tr>
+      <tr>
+        <td><code>white-bubble</code></td>
+        <td>zenテーマ専用の白いバブルスタイル</td>
+      </tr>
     </tbody>
   </table>
 
@@ -665,7 +669,7 @@
         <td>Gate 1.5</td>
         <td>Stage 1.5完了後</td>
         <td>source-verification.mdの信頼スコア（Trust Score）</td>
-        <td>スコアを表示し、70%以上なら自動進行</td>
+        <td>90%未満または重要な出典の失敗時は再調査します。</td>
       </tr>
       <tr>
         <td>Gate 3</td>
@@ -687,7 +691,8 @@
   <ul>
     <li><strong>Gate 2:</strong> ユーザーがスライド内容（構造、各スライドの文章、画像/ダイアグラム計画）を確認し、明示的に「承認」します。修正依頼があれば該当部分を修正したうえで再度承認を受けます。</li>
     <li><strong>Gate 5:</strong> ユーザーがサンプルPDFのレイアウト（フォント、余白、色、配置）を確認し、明示的に「承認」します。レイアウト問題があれば修正後に再度承認を受けます。</li>
-    <li><strong>Gate 1.5:</strong> 信頼スコアが70%以上なら自動通過。70%未満ならプロジェクトが中断され、PMがユーザーに知らせます。</li>
+    <li><strong>Gate 1.5:</strong> 再試行方針では90%未満または主要出典の失敗時に再調査し、2回の再試行後も未解決ならPMに報告します。</li>
+    <li>別のエージェント報告書は70–90%を注意と分類し、2回の再試行後も70%未満ならPMに報告すると説明します。実際の設定とPMの判断を確認してください。</li>
   </ul>
 
   <div class="warn">

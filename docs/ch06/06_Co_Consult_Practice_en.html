@@ -644,7 +644,7 @@
 
   <h3>Output Location</h3>
 
-  <p>All deliverables are stored in the <code>deliverables/reports/</code> directory. From the project root, access it via the following path.</p>
+  <p>Find final reports in <code>deliverables/reports/</code>, research and analysis in <code>deliverables/research/</code>, and sources in <code>deliverables/references/</code>. Actual filenames depend on the engagement.</p>
 
   <div class="prompt-box">
     <code>Projects/co-consult/deliverables/reports/</code>
@@ -707,7 +707,8 @@
         <strong>Review the findings document</strong><br>
         Check the research results. It contains collected sources, key data points, and reference links.
         <div class="prompt-box">
-          <code>cat findings_market.md</code>
+          <code>ls ../research</code><br>
+          <code>ls ../references</code>
           <button type="button" class="copy-btn">Copy</button>
         </div>
         Or open it in VS Code.
@@ -728,7 +729,7 @@
         <strong>Check project_state.json</strong><br>
         You can view the overall project progress. It records which specialists have been dispatched, what they've produced, and whether the PM has checked in with you at each review point.
         <div class="prompt-box">
-          <code>cat project_state.json</code>
+          <code>cat ../../project_state.json</code>
           <button type="button" class="copy-btn">Copy</button>
         </div>
       </li>
@@ -748,7 +749,7 @@
     ...
   deliverables/
     reports/
-      findings_market.md    # strategy-analyst / industry-expert output
+      [report file]    # Example final report; the actual filename depends on the engagement
       narrative_framework.md # communications-lead output
       report.html            # communications-lead output
       report.pdf              # PM finalization

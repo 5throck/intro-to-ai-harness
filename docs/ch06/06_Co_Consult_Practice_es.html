@@ -572,11 +572,11 @@
           <code>bun scripts/new-project.ts "co-consult" --variant co-consult</code>
           <button type="button" class="copy-btn">Copiar</button>
         </div>
-        Esto crea <code>Proyectos/co-consult/</code> como su propio repositorio Git independiente, con los agentes, las skills y la configuración de la variante co-consult ya copiados.
+        Esto crea <code>Projects/co-consult/</code> como su propio repositorio Git independiente, con los agentes, las skills y la configuración de la variante co-consult ya copiados.
       </li>
       <li>
         <strong>Abre el proyecto en Claude Desktop App</strong><br>
-        Abre Claude Desktop App y abre la carpeta <code>Proyectos/co-consult/</code> como proyecto. Dile a Claude lo siguiente para iniciar el PM.
+        Abre Claude Desktop App y abre la carpeta <code>Projects/co-consult/</code> como proyecto. Dile a Claude lo siguiente para iniciar el PM.
         <div class="prompt-box">
           <code>"Quiero iniciar un proyecto nuevo."</code>
           <button type="button" class="copy-btn">Copiar</button>
@@ -644,10 +644,10 @@
 
   <h3>Ubicación de los resultados</h3>
 
-  <p>Todos los entregables se almacenan en el directorio <code>deliverables/reports/</code>. Desde la raíz del proyecto, accede a él mediante la siguiente ruta.</p>
+  <p>Consulta informes en <code>deliverables/reports/</code>, investigación en <code>deliverables/research/</code> y fuentes en <code>deliverables/references/</code>. Los nombres dependen del trabajo.</p>
 
   <div class="prompt-box">
-    <code>Proyectos/co-consult/deliverables/reports/</code>
+    <code>Projects/co-consult/deliverables/reports/</code>
     <button type="button" class="copy-btn">Copiar</button>
   </div>
 
@@ -696,9 +696,9 @@
     <ol>
       <li>
         <strong>Abre la carpeta del proyecto</strong><br>
-        Navega al directorio <code>Proyectos/co-consult/deliverables/reports/</code> en tu terminal.
+        Navega al directorio <code>Projects/co-consult/deliverables/reports/</code> en tu terminal.
         <div class="prompt-box">
-          <code>cd Proyectos/co-consult/deliverables/reports/</code><br>
+          <code>cd Projects/co-consult/deliverables/reports/</code><br>
           <code>ls</code>
           <button type="button" class="copy-btn">Copiar</button>
         </div>
@@ -707,7 +707,8 @@
         <strong>Revisa el documento de hallazgos</strong><br>
         Revisa los resultados de la investigación. Contiene las fuentes recopiladas, los datos clave y los enlaces de referencia.
         <div class="prompt-box">
-          <code>cat findings_market.md</code>
+          <code>ls ../research</code><br>
+          <code>ls ../references</code>
           <button type="button" class="copy-btn">Copiar</button>
         </div>
         O ábrelo en VS Code.
@@ -728,7 +729,7 @@
         <strong>Revisa project_state.json</strong><br>
         Puedes ver el progreso general del proyecto. Registra qué especialistas se han despachado, qué han producido y si el PM se ha puesto en contacto contigo en cada punto de revisión.
         <div class="prompt-box">
-          <code>cat project_state.json</code>
+          <code>cat ../../project_state.json</code>
           <button type="button" class="copy-btn">Copiar</button>
         </div>
       </li>
@@ -748,7 +749,7 @@
     ...
   deliverables/
     reports/
-      findings_market.md    # strategy-analyst / industry-expert output
+      [report file]    # Ejemplo de informe final; el nombre real depende del trabajo.
       narrative_framework.md # communications-lead output
       report.html            # communications-lead output
       report.pdf              # PM finalization

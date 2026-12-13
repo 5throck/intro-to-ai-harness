@@ -644,7 +644,7 @@
 
   <h3>成果物の場所</h3>
 
-  <p>すべての成果物は<code>deliverables/reports/</code>ディレクトリに保存されます。プロジェクトルートから以下のパスでアクセスします。</p>
+  <p>最終報告書は<code>deliverables/reports/</code>、調査・分析は<code>deliverables/research/</code>、出典は<code>deliverables/references/</code>に保存します。ファイル名は案件により異なります。</p>
 
   <div class="prompt-box">
     <code>Projects/co-consult/deliverables/reports/</code>
@@ -707,7 +707,8 @@
         <strong>調査結果ドキュメントを確認する</strong><br>
         リサーチ結果を確認します。収集された情報源、主要データポイント、参考リンクが含まれています。
         <div class="prompt-box">
-          <code>cat findings_market.md</code>
+          <code>ls ../research</code><br>
+          <code>ls ../references</code>
           <button type="button" class="copy-btn">コピー</button>
         </div>
         またはVS Codeで開きます。
@@ -728,7 +729,7 @@
         <strong>project_state.jsonを確認する</strong><br>
         プロジェクト全体の進捗を確認できます。どのスペシャリストがディスパッチされ、何を生産し、各レビューポイントでPMがチェックインしたかが記録されています。
         <div class="prompt-box">
-          <code>cat project_state.json</code>
+          <code>cat ../../project_state.json</code>
           <button type="button" class="copy-btn">コピー</button>
         </div>
       </li>
@@ -748,7 +749,7 @@
     ...
   deliverables/
     reports/
-      findings_market.md    # strategy-analyst / industry-expert 出力
+      [report file]    # 最終報告書の例。実際の名前は案件によります。
       narrative_framework.md # communications-lead 出力
       report.html            # communications-lead 出力
       report.pdf              # PM 確定処理

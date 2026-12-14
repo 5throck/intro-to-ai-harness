@@ -167,7 +167,7 @@ powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1 -WSL2 -WezTerm -Doc
       <tr><td><strong>gitleaks</strong></td><td>Secret scanner</td><td><code>brew install gitleaks</code></td><td>GitHub release tarball</td><td><code>winget Gitleaks.Gitleaks</code></td></tr>
       <tr><td><strong>python3</strong></td><td>Python runtime</td><td><code>brew install python3</code></td><td><code>apt install python3</code></td><td><code>winget Python.Python.3.13</code></td></tr>
       <tr><td><strong>uv</strong></td><td>Python package manager</td><td><code>brew install uv</code></td><td><code>astral.sh/uv/install.sh</code></td><td><code>winget astral-sh.uv</code></td></tr>
-      <tr><td><strong>claude</strong></td><td>Claude Code CLI</td><td colspan="3"><code>bun install -g @anthropic-ai/claude-code</code></td></tr>
+      <tr><td><strong>claude</strong></td><td>Claude Code CLI</td><td colspan="3"><code>claude.ai/install.sh</code> (native installer) · fallback: <code>bun install -g @anthropic-ai/claude-code</code> or <code>npm install -g @anthropic-ai/claude-code</code></td></tr>
       <tr><td><strong>codex</strong></td><td>Codex CLI</td><td><code>brew install --cask codex</code></td><td><code>chatgpt.com/codex/install.sh</code></td><td><code>winget OpenAI.Codex</code></td></tr>
       <tr><td><strong>agy</strong></td><td>Antigravity CLI</td><td><code>antigravity.google/cli/install.sh</code></td><td><code>antigravity.google/cli/install.sh</code></td><td><code>antigravity.google/cli/install.ps1</code></td></tr>
       <tr><td><strong>Google Chrome</strong></td><td>Browser</td><td><code>brew install --cask google-chrome</code></td><td>Direct .deb download</td><td><code>winget Google.Chrome</code></td></tr>
@@ -213,8 +213,8 @@ powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1 -WSL2 -WezTerm -Doc
   <button class="copy-btn">Copy</button>
 </div>
 
-  <p><strong><code>claude: command not found</code> after <code>bun install -g</code></strong></p>
-  <p>The script automatically retries with an npm fallback if bun fails. If the problem persists, check the path with <code>bun pm ls -g</code> and add it to your PATH.</p>
+  <p><strong><code>claude: command not found</code></strong></p>
+  <p>If the native installer fails, the script retries with <code>bun</code>, then <code>npm</code>. If the problem persists, check which step failed in the install log and verify the path with <code>bun pm ls -g</code>.</p>
 
   <p><strong><code>codex: command not found</code> after installation</strong></p>
   <p>The scripts install the standalone codex binary (brew cask on macOS, the official installer on Linux, winget on Windows) — no Node.js required. Restart your terminal so PATH picks up <code>~/.local/bin</code> (Linux) or the winget links directory (Windows).</p>

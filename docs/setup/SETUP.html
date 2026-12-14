@@ -167,7 +167,7 @@ powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1 -WSL2 -WezTerm -Doc
       <tr><td><strong>gitleaks</strong></td><td>시크릿 스캐너</td><td><code>brew install gitleaks</code></td><td>GitHub release tarball</td><td><code>winget Gitleaks.Gitleaks</code></td></tr>
       <tr><td><strong>python3</strong></td><td>Python 런타임</td><td><code>brew install python3</code></td><td><code>apt install python3</code></td><td><code>winget Python.Python.3.13</code></td></tr>
       <tr><td><strong>uv</strong></td><td>Python 패키지 매니저</td><td><code>brew install uv</code></td><td><code>astral.sh/uv/install.sh</code></td><td><code>winget astral-sh.uv</code></td></tr>
-      <tr><td><strong>claude</strong></td><td>Claude Code CLI</td><td colspan="3"><code>bun install -g @anthropic-ai/claude-code</code></td></tr>
+      <tr><td><strong>claude</strong></td><td>Claude Code CLI</td><td colspan="3"><code>claude.ai/install.sh</code>(네이티브 설치기) · 실패 시 <code>bun install -g @anthropic-ai/claude-code</code> → <code>npm install -g @anthropic-ai/claude-code</code></td></tr>
       <tr><td><strong>codex</strong></td><td>Codex CLI</td><td><code>brew install --cask codex</code></td><td><code>chatgpt.com/codex/install.sh</code></td><td><code>winget OpenAI.Codex</code></td></tr>
       <tr><td><strong>agy</strong></td><td>Antigravity CLI</td><td><code>antigravity.google/cli/install.sh</code></td><td><code>antigravity.google/cli/install.sh</code></td><td><code>antigravity.google/cli/install.ps1</code></td></tr>
       <tr><td><strong>Google Chrome</strong></td><td>브라우저</td><td><code>brew install --cask google-chrome</code></td><td>.deb 직접 다운로드</td><td><code>winget Google.Chrome</code></td></tr>
@@ -214,7 +214,7 @@ powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1 -WSL2 -WezTerm -Doc
 </div>
 
   <p><strong><code>bun install -g</code> 후 <code>claude: command not found</code></strong></p>
-  <p>스크립트가 bun 실패 시 npm fallback으로 자동 재시도한다. 여전히 문제가 있다면 <code>bun pm ls -g</code>로 경로를 확인한 뒤 PATH에 추가하세요.</p>
+  <p>네이티브 설치기가 실패하면 스크립트가 <code>bun</code> → <code>npm</code> 순서로 자동 재시도한다. 여전히 문제가 있으면 설치 로그에서 실패한 단계를 확인하고, <code>bun pm ls -g</code>로 경로를 확인한 뒤 PATH에 추가하세요.</p>
 
   <p><strong>설치 후 <code>codex: command not found</code></strong></p>
   <p>스크립트는 Node.js 없이 독립 실행형 codex 바이너리를 설치한다 (macOS는 brew cask, Linux는 공식 설치 스크립트, Windows는 winget). PATH가 <code>~/.local/bin</code>(Linux) 또는 winget links 디렉터리(Windows)를 인식하도록 터미널을 재시작하세요.</p>

@@ -555,7 +555,7 @@ dispatch_triggers:
   <div class="step-list">
     <ol>
       <li>
-        <strong>Nivel de herramienta (Tool-Level)</strong> &mdash; La propia herramienta de agentes rechaza las llamadas que se saltan al PM. Es la capa de aplicación más potente, como una puerta cerrada que solo se abre con la llave correcta. Desde octubre de 2026 esta capa se aplica en código: el hook <code>scripts/hooks/pm-dispatch-gate.ts</code> intercepta los despachos de especialistas (la herramienta <code>Agent</code> en Claude Code, <code>invoke_subagent</code> en Gemini CLI) y, si la sesión no conserva un marcador de rol PM vigente (escrito por <code>scripts/hooks/pm-role-bootstrap.ts</code> al arrancar la sesión, válido 24 horas), lo deriva a una confirmación humana en Claude Code o lo rechaza con un motivo en Gemini CLI. La compuerta es fail-open: los payloads inesperados pasan sin bloqueo.
+        <strong>Nivel de herramienta (Tool-Level)</strong> &mdash; La propia herramienta de agentes rechaza las llamadas que se saltan al PM. Es la capa de aplicación más potente, como una puerta cerrada que solo se abre con la llave correcta. Desde octubre de 2026 esta capa se aplica en código: el hook <code>scripts/hooks/pm-dispatch-gate.ts</code> intercepta los despachos de especialistas (la herramienta <code>Agent</code> en Claude Code, <code>invoke_subagent</code> en Gemini CLI) y, si la sesión no conserva un marcador de rol PM vigente (escrito por <code>scripts/hooks/pm-role-bootstrap.ts</code> al arrancar la sesión, válido 7 días y renovado con cada despacho aceptado), lo deriva a una confirmación humana en Claude Code o lo rechaza con un motivo en Gemini CLI. La compuerta es fail-open: los payloads inesperados pasan sin bloqueo.
       </li>
       <li>
         <strong>Nivel de prompt de sistema (System Prompt-Level)</strong> &mdash; La plataforma (Claude Code o Antigravity CLI) carga primero las reglas del PM, de modo que la IA sabe desde el principio que las solicitudes deben pasar por el PM.
@@ -564,7 +564,7 @@ dispatch_triggers:
         <strong>Nivel de archivo de agente (Agent File-Level)</strong> &mdash; Todos los archivos de definición de agentes especialistas incluyen una sección «PM-ONLY INVOCATION» que declara explícitamente que solo el PM puede despacharlos.
       </li>
       <li>
-        <strong>Nivel de gate de QA (QA Gate-Level)</strong> &mdash; Durante la auditoría de calidad de la Fase 6, el agente auditor detecta los intentos de saltarse al PM y los reporta como infracciones.
+        <strong>Nivel de gate de QA (QA Gate-Level)</strong> &mdash; Dentro de un proyecto, el PM ejecuta por sí mismo la compuerta de calidad de la Fase 6 (<code>scripts/qa-gate.ts</code>) y revisa el resultado; en la raíz del workspace, el agente auditor ejecuta y verifica esa compuerta. El agente auditor nunca se despacha a los proyectos.
       </li>
     </ol>
   </div>

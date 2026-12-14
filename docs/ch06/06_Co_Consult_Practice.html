@@ -31,7 +31,7 @@
   <div class="chapter-eyebrow">6장</div>
   <h1>co-consult: AI 컨설팅 실습</h1>
   <p class="lead">co-consult는 AI 에이전트 팀이 컨설팅 프로젝트를 수행하도록 역할과 절차를 미리 정해 둔 시스템이다. 이 장은 그 구조를 읽고, PM에게 요청을 넣어 간단한 시장 분석을 끝까지 진행한 뒤 산출물을 확인하는 데까지 다룬다.</p>
-  <p class="source-line">출처: <a href="https://github.com/5throck/ai-workspace-standards/blob/main/docs/governance/variant/co-consult/phases.md" target="_blank" rel="noopener noreferrer">co-consult 단계 정의</a></p>
+  <p class="source-line">출처: <a href="https://github.com/5throck/ai-workspace-standards/blob/main/templates/co-consult/docs/phase-definitions.md" target="_blank" rel="noopener noreferrer">co-consult 단계 정의</a></p>
   <div class="keypoints">
     <div class="kp-title">이 장에서 다루는 것</div>
     <ul>
@@ -88,8 +88,8 @@
       <ul>
         <li>전략 컨설팅 분석 및 보고서</li>
         <li>strategy-analyst, industry-expert, sme, communications-lead 등</li>
-        <li>PM 디스패치 기반 7단계(Phase 0~6) 워크플로우</li>
-        <li>산출물: 분석 보고서 HTML + PDF</li>
+        <li>PM 디스패치 기반 Phase 0~6 워크플로우(1.5 교차 검증 포함)</li>
+        <li>산출물: 분석 보고서 Markdown(DOCX/PDF 변환 지원)</li>
       </ul>
     </div>
   </div>
@@ -249,7 +249,7 @@
   <!-- ============================================================ -->
   <h2 id="phases">PM의 전문가 디스패치 방식</h2>
 
-  <p>co-consult의 도메인 흐름은 조사 → 분석 → 종합 → 산출물 → 전달입니다. 현재 단계는 0 착수, 1 조사, 2 분석, 3 해결책 설계와 승인, 4 산출물 작성, 5 검토, 6 전달입니다. PM은 작업에 맞춰 전문가를 배정하며 아래 그림의 과거 단계 표기는 예시입니다. <a href="https://github.com/5throck/ai-workspace-standards/blob/main/docs/governance/variant/co-consult/phases.md" target="_blank" rel="noopener noreferrer">co-consult phases</a></p>
+  <p>co-consult의 도메인 흐름은 조사 → 분석 → 종합 → 산출물 → 전달입니다. 단계는 0 착수, 1 조사·분석, 1.5 교차 검증, 2 설계 검토·승인, 3 산출물 작성, 4 조정·전달, 5 라이프사이클 마무리, 6 품질 보증·최종화입니다. PM은 작업에 맞춰 전문가를 배정합니다. <a href="https://github.com/5throck/ai-workspace-standards/blob/main/templates/co-consult/docs/phase-definitions.md" target="_blank" rel="noopener noreferrer">co-consult 단계 정의</a></p>
 
   <div class="diagram-frame" style="max-width:700px;margin:24px auto;">
     <svg width="100%" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="co-consult PM 디스패치 다이어그램">
@@ -331,7 +331,7 @@
   </div>
 
   <div class="note">
-    착수 시 요구사항을 정하고 PM의 요청에 따라 산출물을 검토합니다. 조사와 분석 결과를 검증하고, 3단계 해결책 설계의 승인 게이트에서 사용자 또는 클라이언트가 승인합니다. 필요하면 이전 단계로 돌아갈 수 있습니다.
+    착수 시 요구사항을 정하고 PM의 요청에 따라 산출물을 검토합니다. 조사와 분석 결과를 교차 검증(1.5단계)하고, 2단계 설계 검토·승인 게이트에서 사용자 또는 클라이언트가 승인합니다. 필요하면 이전 단계로 돌아갈 수 있습니다.
   </div>
 
   <!-- ============================================================ -->
@@ -568,14 +568,14 @@
         <div class="prompt-box">
           <code>git clone https://github.com/5throck/ai-workspace-standards.git</code><br>
           <code>cd ai-workspace-standards</code><br>
-          <code>bun scripts/new-project.ts "co-consult" --variant co-consult</code>
+          <code>bun scripts/new-project.ts "cafe-market-analysis" --variant co-consult</code>
           <button type="button" class="copy-btn">복사</button>
         </div>
-        이 명령은 <code>Projects/co-consult/</code>를 독립된 Git 저장소로 생성하고, co-consult variant의 에이전트·스킬·설정을 이미 복사해 넣습니다.
+        이 명령은 <code>Projects/cafe-market-analysis/</code>를 독립된 Git 저장소로 생성하고, co-consult variant의 에이전트·스킬·설정을 이미 복사해 넣습니다.
       </li>
       <li>
         <strong>Claude Desktop App에서 프로젝트 열기</strong><br>
-        Claude Desktop App을 실행하고, <code>Projects/co-consult/</code> 폴더를 프로젝트로 엽니다. Claude에게 다음과 같이 말하여 PM을 시작합니다.
+        Claude Desktop App을 실행하고, <code>Projects/cafe-market-analysis/</code> 폴더를 프로젝트로 엽니다. Claude에게 다음과 같이 말하여 PM을 시작합니다.
         <div class="prompt-box">
           <code>"새 프로젝트를 시작할게요."</code>
           <button type="button" class="copy-btn">복사</button>
@@ -599,7 +599,7 @@
           <li>요청 내용에 따라 PM이 산업별 맥락을 위해 <code>industry-expert</code>도 추가로 투입할 수 있습니다</li>
           <li><code>communications-lead</code> 에이전트가 분석 결과를 클라이언트에게 전달할 보고서 형태로 다듬습니다</li>
         </ul>
-        각 전문가가 작업을 마칠 때마다 PM이 진행 상황을 알려줍니다. 이때 <code>project_state.json</code> 파일이 자동으로 업데이트됩니다.
+        각 전문가가 작업을 마칠 때마다 PM이 진행 상황을 알려줍니다.
       </li>
       <li>
         <strong>진행 상황 검토 및 피드백</strong><br>
@@ -646,7 +646,7 @@
   <p>최종 보고서는 <code>deliverables/reports/</code>, 연구·분석은 <code>deliverables/research/</code>, 출처는 <code>deliverables/references/</code>에서 확인합니다. 파일명은 작업마다 다릅니다.</p>
 
   <div class="prompt-box">
-    <code>Projects/co-consult/deliverables/reports/</code>
+    <code>Projects/cafe-market-analysis/deliverables/reports/</code>
     <button type="button" class="copy-btn">복사</button>
   </div>
 
@@ -662,29 +662,24 @@
     </thead>
     <tbody>
       <tr>
-        <td><code>findings_*.md</code></td>
-        <td>리서치 결과, 시장/경쟁사 데이터, 분석 과정에서 수집한 출처</td>
-        <td><code>strategy-analyst</code> / <code>industry-expert</code></td>
+        <td><code>{topic}-{report-type}-{YYYY-MM-DD}_ko.md</code></td>
+        <td><code>deliverables/research/</code>의 리서치·분석 결과(시장/경쟁사 데이터, 수집 출처)</td>
+        <td><code>strategy-analyst</code> / <code>industry-expert</code> / <code>data-analyst</code></td>
       </tr>
       <tr>
-        <td><code>analysis_*.md</code></td>
-        <td>참여한 다른 전문 에이전트의 개별 분석 결과 (예: <code>sme</code>, <code>data-analyst</code>)</td>
+        <td><code>{topic}-change-assessment-{YYYY-MM-DD}_ko.md</code> 등</td>
+        <td>참여한 다른 전문 에이전트의 개별 분석 결과 (예: <code>change-management-partner</code>, <code>sme</code>)</td>
         <td>관련 전문가</td>
       </tr>
       <tr>
-        <td><code>narrative_framework.md</code></td>
-        <td>보고서의 전체 구조와 섹션별 내러티브 설계</td>
+        <td><code>{deliverable-type}-{YYYY-MM-DD}_ko.md</code></td>
+        <td><code>deliverables/reports/</code>의 클라이언트 전달용 최종 보고서</td>
         <td><code>communications-lead</code></td>
       </tr>
       <tr>
-        <td><code>report.html</code></td>
-        <td>HTML 형식의 최종 분석 보고서</td>
+        <td><code>*.docx</code> / <code>*.pdf</code></td>
+        <td><code>bun scripts/co-consult/md-to-report.ts &lt;보고서.md&gt;</code>로 변환한 배포용 파일(원본 Markdown과 같은 폴더에 생성)</td>
         <td><code>communications-lead</code></td>
-      </tr>
-      <tr>
-        <td><code>report.pdf</code></td>
-        <td>PDF 형식의 최종 분석 보고서</td>
-        <td>PM (최종화)</td>
       </tr>
     </tbody>
   </table>
@@ -695,15 +690,15 @@
     <ol>
       <li>
         <strong>프로젝트 폴더 열기</strong><br>
-        터미널에서 <code>Projects/co-consult/deliverables/reports/</code> 디렉토리로 이동합니다.
+        터미널에서 <code>Projects/cafe-market-analysis/deliverables/reports/</code> 디렉토리로 이동합니다.
         <div class="prompt-box">
-          <code>cd Projects/co-consult/deliverables/reports/</code><br>
+          <code>cd Projects/cafe-market-analysis/deliverables/reports/</code><br>
           <code>ls</code>
           <button type="button" class="copy-btn">복사</button>
         </div>
       </li>
       <li>
-        <strong>findings 문서 확인</strong><br>
+        <strong>리서치 문서 확인</strong><br>
         리서치 결과를 확인합니다. 수집된 출처, 핵심 데이터, 참고 링크가 포함되어 있습니다.
         <div class="prompt-box">
           <code>ls ../research</code><br>
@@ -713,22 +708,14 @@
         또는 VS Code에서 열어보세요.
       </li>
       <li>
-        <strong>보고서 HTML 확인</strong><br>
-        <code>report.html</code> 파일을 브라우저에서 열어 완성된 보고서를 확인합니다. 차트, 표, 다이어그램이 포함된 인터랙티브한 형태입니다.
-        <div class="prompt-box">
-          <code>open report.html</code>
-          <button type="button" class="copy-btn">복사</button>
-        </div>
+        <strong>최종 보고서 확인</strong><br>
+        <code>deliverables/reports/</code>에 있는 최종 보고서(<code>{deliverable-type}-{YYYY-MM-DD}_ko.md</code>)를 VS Code 같은 편집기로 엽니다. 섹션 구조와 근거 출처를 확인하세요.
       </li>
       <li>
-        <strong>PDF 확인</strong><br>
-        <code>report.pdf</code> 파일을 열어 인쇄용 보고서를 확인합니다. 공유나 보관에 적합한 형식입니다.
-      </li>
-      <li>
-        <strong>project_state.json 확인</strong><br>
-        프로젝트의 전체 진행 상태를 확인할 수 있습니다. 어떤 전문가가 디스패치되었는지, 무엇을 산출했는지, PM이 각 검토 시점에서 사용자와 확인했는지가 기록되어 있습니다.
+        <strong>배포용 파일 변환 (선택)</strong><br>
+        프로젝트 루트에서 보고서를 DOCX/PDF로 변환할 수 있습니다. 결과 파일은 원본 Markdown과 같은 폴더에 생성됩니다.
         <div class="prompt-box">
-          <code>cat ../../project_state.json</code>
+          <code>bun scripts/co-consult/md-to-report.ts deliverables/reports/&lt;보고서&gt;_ko.md</code>
           <button type="button" class="copy-btn">복사</button>
         </div>
       </li>
@@ -747,21 +734,23 @@
 │   ├── communications-lead.md
 │   └── ...
 ├── deliverables/
-│   └── reports/
-│       ├── [report file]    # 예시: 최종 보고서 파일(실제 이름은 작업에 따라 다름)
-│       ├── narrative_framework.md # communications-lead 산출물
-│       ├── report.html            # communications-lead 산출물
-│       └── report.pdf             # PM 최종화 산출물
-├── project_state.json          # 프로젝트 진행 상태
-├── consult-profile.md          # 프로젝트 설정
-└── memory/                     # 세션 기록
+│   ├── reports/               # 클라이언트 전달용 최종 보고서
+│   ├── research/              # 리서치·분석 결과
+│   ├── references/            # 출처·참고 자료
+│   ├── drafts/                # 작업 중 문서
+│   └── presentations/         # 발표 자료
+├── docs/
+│   ├── context.md             # 프로젝트 컨텍스트
+│   └── co-consult.context.md  # variant별 설정
+├── variant.json               # variant 메타데이터
+└── memory/                    # 세션 기록
     └── YYYY-MM-DD.md</code></pre>
 <button type="button" class="copy-btn">복사</button>
 </div>
   </div>
 
   <div class="note">
-    산출물은 Claude Desktop App의 Artifacts에서도 확인할 수 있습니다. Claude가 생성한 파일이나 다이어그램은 대화 화면에서 직접 미리보기 가능합니다. 또한 <code>project_state.json</code>을 통해 현재 프로젝트가 어느 Phase에 있는지 실시간으로 확인할 수 있습니다.
+    산출물은 Claude Desktop App의 Artifacts에서도 확인할 수 있습니다. Claude가 생성한 파일이나 다이어그램은 대화 화면에서 직접 미리보기 가능합니다.
   </div>
 
   <div class="tip-box">

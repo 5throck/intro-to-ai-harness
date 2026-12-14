@@ -114,7 +114,7 @@
     </svg>
   </div>
 
-  <p>Los seis servicios son <strong>gratuitos</strong>; cualquier desarrollador individual puede usarlos tras completar el registro. Los tiempos de aprobación difieren: DART y ECOS emiten la clave de inmediato, el Centro Nacional de Información Legal tarda 1&ndash;2 días hábiles, KRX y algunos conjuntos de datos del Portal de Datos Públicos requieren aprobación administrativa, y KOSIS no tiene un plazo documentado oficialmente, así que consulta los avisos del portal.</p>
+  <p>Los seis servicios son <strong>gratuitos</strong>; cualquier desarrollador individual puede usarlos tras completar el registro. Los tiempos de aprobación difieren: DART y ECOS emiten la clave de inmediato, el Centro Nacional de Información Legal tarda 1&ndash;2 días hábiles, KRX y algunos conjuntos de datos del Portal de Datos Públicos requieren aprobación administrativa, y KOSIS no tiene un plazo confirmado en la documentación oficial, así que consulta los avisos del portal.</p>
 
   <!-- ============================================================
        Section 2: Las claves de un vistazo
@@ -186,7 +186,7 @@
   <!-- ============================================================
        Section: DART
        ============================================================ -->
-  <h2 id="k-dart">4. API de divulgación electrónica DART</h2>
+  <h2 id="k-dart">3. API de divulgación electrónica DART</h2>
 
   <p>DART es la Open API del sistema de divulgación electrónica que opera el Servicio Financiero de Supervisión (금융감독원). Ofrece desde listas de divulgación de empresas cotizadas hasta perfiles corporativos, estados financieros e informes de hechos relevantes en <strong>formato legible por máquinas</strong>, lo que lo convierte en una buena fuente de datos para agentes de análisis corporativo.</p>
 
@@ -261,7 +261,7 @@
   <!-- ============================================================
        Section: ECOS
        ============================================================ -->
-  <h2 id="k-ecos">5. API del sistema de estadísticas ECOS</h2>
+  <h2 id="k-ecos">4. API del sistema de estadísticas ECOS</h2>
 
   <p><strong>k-ecos</strong> consulta el Sistema de Estadísticas Económicas del Banco de Corea (한국은행 경제통계시스템, ECOS) &mdash; la fuente primaria autorizada de las estadísticas monetarias y financieras de Corea: tasa base, tipos de cambio, masa monetaria, PIB y la consulta rápida de <code>100대 통계지표</code> (100 indicadores clave).</p>
 
@@ -278,7 +278,7 @@
   <!-- ============================================================
        Section: KRX
        ============================================================ -->
-  <h2 id="k-krx">6. API del Data Marketplace de KRX</h2>
+  <h2 id="k-krx">5. API del Data Marketplace de KRX</h2>
 
   <p><strong>k-krx</strong> consulta la OPEN API del Data Marketplace de KRX (한국거래소) &mdash; negociación diaria de KOSPI/KOSDAQ/KONEX, datos maestros de acciones, cotizaciones de ETF/ETN/ELW, series de índices, bonos, derivados y materias primas en un catálogo de 7 categorías / 31 servicios.</p>
 
@@ -301,7 +301,7 @@
   <!-- ============================================================
        Section: Centro Nacional de Información Legal
        ============================================================ -->
-  <h2 id="k-law">7. API del Centro Nacional de Información Legal</h2>
+  <h2 id="k-law">6. API del Centro Nacional de Información Legal</h2>
 
   <p>El Centro Nacional de Información Legal (국가법령정보센터) es el portal legal integrado que opera el Ministerio de Legislación Gubernamental (법제처, MOLEG). Además de las leyes vigentes, expone jurisprudencia, normas administrativas y reglamentos autonómicos mediante su Open API, por lo que es la fuente de datos de los skills de búsqueda y resumen de leyes.</p>
 
@@ -309,7 +309,7 @@
   <p>Regístrate en <a href="https://open.law.go.kr/" target="_blank">open.law.go.kr</a>, abre el menú superior <strong>OPEN API &gt; Solicitud de uso</strong> (활용신청) y envía la solicitud de la API que quieras usar. La aprobación suele tardar <strong>1&ndash;2 días hábiles</strong>.</p>
 
   <h3>El identificador OC</h3>
-  <p>El portal legal no emite una cadena de clave aparte. En su lugar, el <strong>ID de correo electrónico completo con el que te registraste</strong> (por ejemplo, <code>myname@example.com</code>) actúa como identificador OC. Guarda ese ID en <code>LAW_API_OC</code> y pásalo con el parámetro <code>OC=</code> en cada petición.</p>
+  <p>El portal legal no emite una cadena de clave aparte. En su lugar, el <strong>ID de correo electrónico con el que te registraste</strong> actúa como identificador OC. Si el portal espera la dirección completa (por ejemplo, <code>myname@example.com</code>) o solo la parte local (por ejemplo, <code>myname</code>) puede variar, así que confirma el valor aceptado en tu primera llamada, guárdalo en <code>LAW_API_OC</code> y pásalo con el parámetro <code>OC=</code>.</p>
 
   <div class="warn">
     Si omites <code>type=JSON</code>, la API devuelve una <strong>página HTML</strong> en lugar de JSON. Incluye siempre <code>type=JSON</code> en cada petición.
@@ -324,9 +324,9 @@
   </ul>
 
   <!-- ============================================================
-       Section 5: KOSIS
+       Section 7: KOSIS
        ============================================================ -->
-  <h2 id="k-kosis">8. API del portal estadístico KOSIS</h2>
+  <h2 id="k-kosis">7. API del portal estadístico KOSIS</h2>
 
   <p>KOSIS (국가통계포털) es el portal de estadísticas nacionales que opera Statistics Korea (통계청, KOSTAT). Expone tablas estadísticas oficiales de población, economía y sociedad mediante su Open API, y sirve como fuente de datos de los skills de consulta de estadísticas y análisis de series temporales.</p>
 
@@ -334,7 +334,7 @@
   <p>Regístrate en <a href="https://kosis.kr/openapi/" target="_blank">kosis.kr/openapi</a> y envía la solicitud de uso de la Open API desde el menú <strong>Solicitud de uso</strong> (활용신청).</p>
 
   <div class="note">
-    El <strong>proceso y el plazo de aprobación de KOSIS no están documentados oficialmente</strong>. Tras solicitarlo, consulta los avisos del portal y tu Mi Página para ver el estado. Las llamadas se rechazan hasta que se conceda la aprobación.
+    El <strong>proceso y el plazo de aprobación de KOSIS no se confirman en la documentación oficial</strong>. Tras solicitarlo, consulta los avisos del portal y tu Mi Página para ver el estado. Las llamadas se rechazan hasta que se conceda la aprobación.
   </div>
 
   <h3>Cómo hacer peticiones</h3>
@@ -355,7 +355,7 @@
   <!-- ============================================================
        Section: Portal de Datos Públicos
        ============================================================ -->
-  <h2 id="k-opendata">9. API del Portal de Datos Públicos (data.go.kr)</h2>
+  <h2 id="k-opendata">8. API del Portal de Datos Públicos (data.go.kr)</h2>
 
   <p><strong>k-opendata</strong> consulta el Portal de Datos Públicos (공공데이터포털, data.go.kr). Este portal es una puerta de enlace compartida que aloja las Open API de docenas de agencias gubernamentales coreanas bajo un único sistema de cuenta y clave de servicio. Una sola clave de servicio del portal autentica contra <strong>todos</strong> los conjuntos de datos publicados allí, pero cada conjunto de datos individual (agencia + API) requiere igualmente su propia <strong>solicitud de uso</strong> (활용신청) antes de que las llamadas reales funcionen. Este manual cubre la API de estadísticas de comercio del Servicio de Aduanas de Corea (관세청) como ejemplo representativo &mdash; úsala cuando necesites cifras de importación/exportación a nivel de código HS que KOSIS no puede ofrecer.</p>
 
@@ -380,7 +380,7 @@
   <!-- ============================================================
        Section: Configuración de variables de entorno
        ============================================================ -->
-  <h2 id="env-config">10. Configuración de variables de entorno</h2>
+  <h2 id="env-config">9. Configuración de variables de entorno</h2>
 
   <p>Configura las claves copiando el <code>.env.sample</code> del proyecto a <code>.env</code>. Todas las claves coreanas &mdash; <code>DART_API_KEY</code>, <code>ECOS_API_KEY</code>, <code>KRX_API_KEY</code>, <code>LAW_API_OC</code>, <code>KOSIS_API_KEY</code>, <code>DATA_GO_KR_API_KEY</code> &mdash; ya vienen prelistadas dentro del bloque marcador <code># &gt;&gt;&gt; country-scoped:KR</code>; <strong>solo rellena sus valores y no añadas líneas duplicadas</strong>.</p>
 
@@ -431,7 +431,7 @@ export DATA_GO_KR_API_KEY="tu-clave-de-servicio-del-portal-de-datos-publicos"</c
   <!-- ============================================================
        Section: Verificación
        ============================================================ -->
-  <h2 id="verify">11. Verificación</h2>
+  <h2 id="verify">10. Verificación</h2>
 
   <p>Una llamada curl por servicio confirma que las claves están bien configuradas. Cada comando lee las variables de entorno, así que ejecútalos en la misma terminal donde las configuraste.</p>
 
@@ -480,9 +480,9 @@ curl -fsS --get 'https://kosis.kr/openapi/statisticsList.do' \
   <p><strong>Resultado esperado:</strong> un array JSON con filas de la lista de estadísticas.</p>
 
   <!-- ============================================================
-       Section 8: Solución de problemas
+       Section 11: Solución de problemas
        ============================================================ -->
-  <h2 id="troubleshooting">12. Solución de problemas</h2>
+  <h2 id="troubleshooting">11. Solución de problemas</h2>
 
   <p>La tabla siguiente recoge los síntomas habituales y cómo corregirlos.</p>
 
@@ -544,9 +544,9 @@ curl -fsS --get 'https://kosis.kr/openapi/statisticsList.do' \
   </table>
 
   <!-- ============================================================
-       Section 9: Licencias y atribución
+       Section 12: Licencias y atribución
        ============================================================ -->
-  <h2 id="license">13. Licencias y atribución</h2>
+  <h2 id="license">12. Licencias y atribución</h2>
 
   <p>Comprueba el proveedor, los términos y la licencia de cada conjunto de datos. Algunos tipos KOGL restringen el uso comercial o la modificación, y pueden existir derechos de terceros. Citar la fuente no autoriza todos los usos. Las leyes y otros materiales pueden tener un régimen jurídico diferente. <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp" target="_blank" rel="noopener noreferrer">KOGL</a></p>
 

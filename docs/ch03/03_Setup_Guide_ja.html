@@ -456,7 +456,14 @@ cd setup-repo</code></pre>
 <button class="copy-btn">コピー</button>
 </div>
 
-  <p>結果がhttps://github.com/5throck/setup.gitまたは同じリポジトリのSSHアドレスでなければ中止してください。一致すれば検証を実行します。すでにsetup-repo内の場合もリモートを確認し、最後のコマンドだけを実行します。</p>
+  <p>結果がhttps://github.com/5throck/setup.gitまたは同じリポジトリのSSHアドレスでなければ中止してください。一致すれば既存のsetup-repoを最新の状態にします。cloneに失敗し、以前取得したsetup-repoで続行する場合も同じコマンドを実行します。</p>
+
+  <div class="code-block">
+<pre><code>git -C setup-repo pull --ff-only</code></pre>
+<button class="copy-btn">コピー</button>
+</div>
+
+  <p>そのうえで検証を実行します。すでにsetup-repo内にいる場合は、<code>cd</code>せずに<code>bun setup-common.ts</code>だけを実行してください。</p>
 
   <div class="code-block">
 <pre><code>cd setup-repo

@@ -51,7 +51,7 @@
        ============================================================ -->
   <h2 id="what-is-graft">1. trailとは何か</h2>
 
-  <p>trailはリポジトリをスキャンし、ファイルごとに「このファイルが何をするか、どのシンボルを定義しているか、誰が呼び出しているか」を整理した小さなMarkdownノードのグラフを作成します。このグラフは<code>.trail/cache/</code>ディレクトリに保存され（<code>trail init</code>をまだ実行していないgraft時代のチェックアウトは<code>graft/</code>をそのまま使います）、コードが変わるたびにgitと共に更新されます。</p>
+  <p>trailはリポジトリをスキャンし、ファイルごとに「このファイルが何をするか、どのシンボルを定義しているか、誰が呼び出しているか」を整理した小さなMarkdownノードのグラフを作成します。このグラフは<code>.trail/cache/</code>ディレクトリに保存されます（<code>trail init</code>をまだ実行していないgraft時代のチェックアウトは<code>graft/</code>をそのまま使います）。再生成できるキャッシュなのでコミットしません（<code>.gitignore</code>）。問い合わせツールは答える前にグラフを自動で更新するため、編集直後でも最新のコードを反映します。</p>
 
   <div class="flow-box">
     grepは<strong>「この文字列がどこにあるか」</strong>だけを教えてくれます。trailは<strong>「この概念がどこで定義され、どう動作し、誰が使っているか」</strong>まであらかじめ整理された地図です。初めて訪れる街を路地ごとに歩き回るのと、すでに作られた地図を見るのとの違いです。
@@ -232,8 +232,8 @@ trail callers formatCurrency --depth all</code></pre>
     </div>
     <div class="step">
       <div class="step-content">
-        <div class="step-label">ステップ4: 大きな変更後にグラフを更新</div>
-        <p>コードを大きく変更した後は、<code>trail build</code>でグラフを最新状態に合わせます。</p>
+        <div class="step-label">ステップ4: 更新は通常不要</div>
+        <p>グラフは問い合わせツールが答える前に自動で更新します。CIの鮮度検査や大規模な再生成が必要なときだけ<code>trail build</code>を実行します。</p>
       </div>
     </div>
   </div>
@@ -243,7 +243,7 @@ trail callers formatCurrency --depth all</code></pre>
        ============================================================ -->
   <h2 id="build">6. グラフの更新 (trail build)</h2>
 
-  <p>trailのグラフは決定論的に生成され、LLM APIキーなしで無料で更新できます。大規模なコード変更（新規ファイル追加、大規模リファクタリングなど）の後は、グラフを再ビルドして最新状態を保ちましょう。</p>
+  <p>trailのグラフは決定論的に生成され、LLM APIキーなしで無料で更新できます。問い合わせツールが答える前にグラフを自動更新するため、<code>trail build</code>は通常不要です。CIの鮮度検査（<code>trail build --check</code>）や、大きな変更の後に意味層まで作り直すときだけ選択的に実行します。</p>
 
   <div class="code-block">
 <pre><code>trail build</code></pre>
@@ -251,7 +251,7 @@ trail callers formatCurrency --depth all</code></pre>
 </div>
 
   <div class="warn">
-    小さな修正のたびにbuildを実行する必要はありません。グラフはgitと共にバージョン管理されており、意味のある単位の変更が終わった後に一度更新すれば十分です。一緒に覚えておくべきコマンド：<code>trail check</code>はブランチの変更と保存された学習内容の衝突を検査し、<code>trail init</code>で移行されたリポジトリでは<code>trail build</code>に<code>--dir .trail/cache</code>を渡す必要があります — バイナリは依然としてgraft時代のデフォルト<code>&lt;repo&gt;/graft</code>をグラフディレクトリとして使います。
+    キャッシュはコミットせず（<code>.gitignore</code>）、問い合わせツールが自動で更新するため、小さな修正の後に実行するものはありません。<code>trail build</code>はCIの鮮度検査（<code>--check</code>）や<code>--deep</code>のような大規模な再生成に使います。グラフのディレクトリを指定するオプションはなく、リポジトリルート以外で実行するときだけ位置引数を渡します（既定値は<code>.</code>）。<code>trail check</code>はブランチの変更と保存された学習内容の衝突を検査します。
   </div>
 
   <div class="note">

@@ -93,17 +93,21 @@ cd setup</pre>
     <button class="copy-btn">コピー</button>
   </div>
 
+  <div class="note">
+    <strong>実行前のスクリプト確認</strong> &mdash; インストールスクリプトは管理者権限でシステム設定を変更します。実行前に <a href="https://github.com/5throck/setup" target="_blank">5throck/setup</a> リポジトリで各スクリプトの内容を確認し、配布元がチェックサムを公開している場合はダウンロードしたファイルのSHA-256を照合してください。macOS: <code>shasum -a 256 setup-mac.sh</code>、Linux: <code>sha256sum setup-linux.sh</code>、Windows: <code>Get-FileHash .\setup-windows.ps1 -Algorithm SHA256</code>。値が案内と異なる場合は実行せず、配布元に確認してください。セキュリティに関する案内とイシューも同じリポジトリにあります。
+  </div>
+
   <h2 id="step1">Step 1 — チェックリストの完了</h2>
   <p>スクリプトを実行する前に、<a href="SETUP_CHECKLIST_ja.html">事前インストールチェックリスト</a>を先に読んで完了させてください。</p>
   <p><strong>主な確認事項</strong></p>
   <ul>
-    <li><strong>Claude Pro/Max</strong>、<strong>ChatGPT Plus/Pro</strong>（Codex用）および<strong>Gemini Advanced</strong>の購読完了（APIキーではなく購読プラン）</li>
+    <li><strong>Claude</strong>のPro/Max・Team・Enterprise購読、または<strong>Claude Console</strong>（API）アカウント、<strong>ChatGPT Plus/Pro</strong>（Codex用）、<strong>Gemini Advanced</strong>の準備完了</li>
     <li><strong>GitHubアカウント</strong>の作成と<code>gh auth login</code>の準備</li>
     <li>空きディスク容量<strong>5 GB以上</strong>、<strong>管理者/sudo権限</strong>の保有確認</li>
   </ul>
 
   <h2 id="step2">Step 2 — OS別スクリプトの実行</h2>
-  <p>ターミナルを管理者 / sudo権限で開き、ご自身のOSに合ったスクリプトを実行してください。</p>
+  <p>ターミナルを管理者 / sudo権限で開き、ご自身のOSに合ったスクリプトを実行してください。実行前にStep 0のスクリプト確認（内容の確認とSHA-256の照合）を済ませてください。</p>
 
   <h3>macOS</h3>
   <div style="position:relative">

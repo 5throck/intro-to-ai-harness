@@ -296,9 +296,9 @@
 
   <p><strong>CHANGELOG.md</strong> records every change made to the project in chronological order. Whenever a new agent is added, a skill is revised, or a rule changes, it is recorded here. Unlike a version control system's (Git's) commit log, the CHANGELOG summarizes changes in <strong>a form humans can read</strong>.</p>
 
-  <h3>context.md (in the docs/ Folder) — Advanced Settings for L2/L3 Projects</h3>
+  <h3>context.md (in the docs/ Folder) — Advanced Project Settings</h3>
 
-  <p><code>docs/context.md</code> is an <strong>advanced settings</strong> file that exists only in L2 variant templates and L3 projects. It is absent at the workspace root (L0), where <code>AGENTS.md</code> is the SSOT. Its main contents are:</p>
+  <p><code>docs/context.md</code> originates in the L1 common template (<code>templates/common/docs/context.md</code>) and is rendered into each L3 project as <code>docs/context.md</code> at scaffolding time; it is the <strong>advanced settings</strong> file. It is absent at the workspace root (L0), where <code>AGENTS.md</code> is the SSOT. L2 variant templates do not carry <code>docs/context.md</code> either; they use <code>docs/&lt;variant&gt;.context.md</code> (for example, co-deck's <code>docs/co-deck.context.md</code>), which extends it. Its main contents are:</p>
 
   <ul>
     <li>The concrete definition of the L0 &rarr; L1 &rarr; L2 &rarr; L3 layer structure</li>
@@ -573,8 +573,8 @@
   "name": "co-deck",
   "description": "Presentation and lecture material production variant",
   "variant_type": "lecture",
-  "status": "beta",
-  "version": "0.2.0",
+  "status": "stable",
+  "version": "0.3.0",
   "inherits_common": "templates/common",
   "agents": [
     { "name": "pm",              "file": "agents/pm.md" },
@@ -585,6 +585,8 @@
 }</code></pre>
 <button type="button" class="copy-btn">Copy</button>
 </div>
+
+  <p class="text-dim"><em>This example is abridged. The real <code>templates/co-deck/variant.json</code> registers 14 agents (including the PM) in its <code>agents</code> array.</em></p>
 
   <p>variant.json acts like an "identity card" referenced when installing and managing a variant. Only with this file can the system know which variant it is, which version, and which dependencies it carries.</p>
 
@@ -655,7 +657,7 @@
   <ul>
     <li><strong>CONSTITUTION.md</strong> — The master shared standard for the entire workspace: governance rules, PR workflows, multi-agent architecture principles, etc.</li>
     <li><strong>AGENTS.md</strong> — The SSOT at L0 (workspace root): the agent registry, PM Gateway workflow, skill roster, etc.</li>
-    <li><strong>docs/context.md</strong> (L2/L3 projects only) — Each variant's and project's advanced settings: project type, status, architecture, key files, etc.</li>
+    <li><strong>docs/context.md</strong> (L1 template → L3 projects) — The project's advanced settings, rendered from <code>templates/common/docs/context.md</code>: project type, status, architecture, key files, etc.</li>
   </ul>
 
   <p>These documents define the <strong>common rules</strong> that agents, skills, and scripts must all observe. Like an "interface" or "protocol" in programming, they compel every participant to follow the same formats and rules.</p>

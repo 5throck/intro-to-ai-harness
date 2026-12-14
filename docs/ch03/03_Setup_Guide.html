@@ -456,7 +456,14 @@ cd setup-repo</code></pre>
 <button class="copy-btn">복사</button>
 </div>
 
-  <p>결과가 https://github.com/5throck/setup.git 또는 같은 저장소의 SSH 주소가 아니면 중단하세요. 맞으면 검증을 실행합니다. 이미 setup-repo 안에 있다면 원격 주소를 확인한 뒤 마지막 명령만 실행하세요.</p>
+  <p>결과가 https://github.com/5throck/setup.git 또는 같은 저장소의 SSH 주소가 아니면 중단하세요. 일치하면 기존 setup-repo를 최신 상태로 맞춥니다. clone이 실패해 전에 받아둔 setup-repo로 계속 진행하는 경우에도 같은 명령을 실행합니다.</p>
+
+  <div class="code-block">
+<pre><code>git -C setup-repo pull --ff-only</code></pre>
+<button class="copy-btn">복사</button>
+</div>
+
+  <p>그다음 검증을 실행합니다. 이미 setup-repo 안에 있다면 <code>cd</code> 없이 <code>bun setup-common.ts</code>만 실행하세요.</p>
 
   <div class="code-block">
 <pre><code>cd setup-repo

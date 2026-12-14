@@ -46,31 +46,34 @@
     <rect x="22" y="48" width="118" height="56" rx="10" fill="var(--bg-info)" stroke="var(--border)"/><text x="81" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Intent</text><path d="M142 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a0)"/><rect x="172" y="48" width="118" height="56" rx="10" fill="var(--bg-success)" stroke="var(--border)"/><text x="231" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Rules</text><path d="M292 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a0)"/><rect x="322" y="48" width="118" height="56" rx="10" fill="var(--bg-note)" stroke="var(--border)"/><text x="381" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Components</text><path d="M442 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a0)"/><rect x="472" y="48" width="118" height="56" rx="10" fill="var(--bg-warn)" stroke="var(--border)"/><text x="531" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Evidence</text>
     <defs><marker id="a0" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/></marker></defs>
   </svg>
-</div><table><thead><tr><th>Review item</th><th>Intent</th></tr></thead><tbody><tr><td>Task</td><td> the action a user must finish</td></tr><tr><td>Hierarchy</td><td> the reading order of title, explanation, action, and support</td></tr><tr><td>Constraints</td><td> accessibility, narrow screens, long translations, and failure</td></tr></tbody></table><div class="flow-box"><strong>Standard:</strong> Screen request → user task → standard pattern → implementation → state review</div><h2 id="principles">Design principles: consistency, clarity, and recovery</h2><p>Principles explain how to decide; tokens give the decision a reusable implementation name. ‘Show a remedy with a warning’ is a principle. Semantic names such as <code>--bg-warn</code> and <code>--border-warn</code> let the same intent survive in code, documentation, and dark mode.</p><p>Name a role rather than a raw color or an arbitrary pixel. A later accessibility adjustment or brand change then updates a definition instead of forcing a screen-by-screen repair.</p><div class="diagram-frame">
+</div><table><thead><tr><th>Review item</th><th>Intent</th></tr></thead><tbody><tr><td>Task</td><td> the action a user must finish</td></tr><tr><td>Hierarchy</td><td> the reading order of title, explanation, action, and support</td></tr><tr><td>Constraints</td><td> accessibility, narrow screens, long translations, and failure</td></tr></tbody></table><div class="flow-box"><strong>Standard:</strong> Screen request → user task → standard pattern → implementation → state review</div><h2 id="principles">Design principles: consistency, clarity, and recovery</h2><p>Principles explain how to decide; tokens give the decision a reusable implementation name. ‘Show a remedy with a warning’ is a principle. Semantic names such as <code>--color-warning-bg</code> and <code>--color-warning-border</code> let the same intent survive in code, documentation, and dark mode.</p><p>Name a role rather than a raw color or an arbitrary pixel. A later accessibility adjustment or brand change then updates a definition instead of forcing a screen-by-screen repair.</p><div class="diagram-frame">
   <svg viewBox="0 0 640 145" width="100%" role="img" aria-label="Design principles: consistency, clarity, and recovery">
     <title>Design principles: consistency, clarity, and recovery</title>
     <text x="22" y="27" font-size="13" font-weight="700" fill="var(--text)">Rules · Design principles: consistency, clarity, and recovery</text>
     <rect x="22" y="48" width="118" height="56" rx="10" fill="var(--bg-info)" stroke="var(--border)"/><text x="81" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Intent</text><path d="M142 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/><rect x="172" y="48" width="118" height="56" rx="10" fill="var(--bg-success)" stroke="var(--border)"/><text x="231" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Rules</text><path d="M292 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/><rect x="322" y="48" width="118" height="56" rx="10" fill="var(--bg-note)" stroke="var(--border)"/><text x="381" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Components</text><path d="M442 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/><rect x="472" y="48" width="118" height="56" rx="10" fill="var(--bg-warn)" stroke="var(--border)"/><text x="531" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Evidence</text>
     <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/></marker></defs>
   </svg>
-</div><table><thead><tr><th>Review item</th><th>Intent</th></tr></thead><tbody><tr><td>Consistency</td><td> one meaning has one visual treatment.</td></tr><tr><td>Clarity</td><td> emphasize only one primary action per screen.</td></tr><tr><td>Accessibility</td><td> never use color as the only signal.</td></tr><tr><td>Recovery</td><td> provide preview, cancel, or confirmation for risky actions.</td></tr></tbody></table><div class="flow-box"><strong>Standard:</strong> Principle → semantic token → component rule → review criterion</div><h3>Practice</h3><p>Name a role rather than a raw color or an arbitrary pixel. A later accessibility adjustment or brand change then updates a definition instead of forcing a screen-by-screen repair.</p><div class="code-block"><pre><code># design-contract.yaml
-screen: report-review
-primary_task: approve-or-return-a-report
-states: [default, loading, empty, error, forbidden]
+</div><table><thead><tr><th>Review item</th><th>Intent</th></tr></thead><tbody><tr><td>Consistency</td><td> one meaning has one visual treatment.</td></tr><tr><td>Clarity</td><td> emphasize only one primary action per screen.</td></tr><tr><td>Accessibility</td><td> never use color as the only signal.</td></tr><tr><td>Recovery</td><td> provide preview, cancel, or confirmation for risky actions.</td></tr></tbody></table><div class="flow-box"><strong>Standard:</strong> Principle → semantic token → component rule → review criterion</div><h3>Practice</h3><p>Name a role rather than a raw color or an arbitrary pixel. A later accessibility adjustment or brand change then updates a definition instead of forcing a screen-by-screen repair.</p><div class="code-block"><pre><code># docs/design/components.registry.yaml (excerpt)
 components:
-  - status-panel
-  - review-summary
-  - primary-action
-acceptance:
-  - one-primary-action
-  - keyboard-reachable
-  - semantic-tokens-only</code></pre><button class="copy-btn" aria-label="Copy code">Copy</button></div>
+  - id: button
+    tokens:
+      default: [--color-primary, --color-background, --border-radius-md, --spacing-md, --spacing-lg, --target-size, --motion-duration-fast]
+      focus: [--focus-ring, --focus-ring-offset]
+    layout_primitives: [flex]
+    status: active
+
+# docs/design/patterns.registry.yaml (excerpt)
+patterns:
+  - id: feedback
+    trigger: "Async state surfaces: loading, empty, error, and mutation toasts"
+    entry_tokens: [--color-danger-bg, --color-success-bg, --motion-duration-normal, --target-size]
+    composes_from: [alert, skeleton, button, badge]</code></pre><button class="copy-btn" aria-label="Copy code">Copy</button></div>
 <h2 id="design-guides">Design guides: spacing, hierarchy, language, and responsive layout</h2><p>Design guides are a working language that lets many people and screens complete the same task consistently. Spacing exposes relationships; heading, body, and supporting text establish reading order. Wording states the action first, and narrow screens reflow information by priority.</p><p>Copy established rules for a new screen and record only necessary differences. Do not add arbitrary spacing, isolated icon meanings, fixed widths, or vague button labels without a review reason.</p><div class="diagram-frame"><svg viewBox="0 0 640 115" width="100%" role="img" aria-label="Design guides: spacing, hierarchy, language, and responsive layout"><title>Design guides: spacing, hierarchy, language, and responsive layout</title>
 <text x="20" y="26" font-size="13" font-weight="700" fill="var(--text)">User task → hierarchy → spacing and wording rules → responsive-screen review</text>
 <rect x="20" y="48" width="600" height="38" rx="10" fill="var(--bg-info)" stroke="var(--border)"/>
 <text x="320" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Design guides: spacing, hierarchy, language, and responsive layout</text></svg></div><table><thead><tr><th>Element</th><th>Rule</th></tr></thead><tbody><tr><td>Spacing</td><td>Use smaller space for closer relationships.</td></tr><tr><td>Hierarchy</td><td>Give heading, body, and support text role-specific type.</td></tr><tr><td>Language</td><td>State action and outcome before decorative wording.</td></tr><tr><td>Responsive</td><td>Prefer flexible width and priority-based reflow.</td></tr></tbody></table><div class="flow-box"><strong>Guide:</strong> User task → hierarchy → spacing and wording rules → responsive-screen review</div>
 <h2 id="color-system">Color System and Accessibility</h2>
-<p>A color system is a contract for meaning, not a palette. Raw palette tokens provide color steps only; screens use semantic tokens such as <code>text</code>, <code>surface</code>, <code>border</code>, <code>action</code>, <code>success</code>, <code>warning</code>, and <code>error</code>. This separation prevents a brand or dark-mode change from redefining the meaning of failure, warning, and completion on every screen.</p><p>Accessibility is a validation condition for the color system. Do not communicate success, error, or selection with color alone: pair it with wording, icons, borders, or patterns. Review text, icons, focus rings, and input-error boundaries for contrast and keyboard focus in both light and dark modes.</p>
+<p>A color system is a contract for meaning, not a palette. Raw palette tokens provide color steps only; screens use semantic tokens such as <code>--color-primary</code>, <code>--color-secondary</code>, <code>--color-background</code>, <code>--color-text</code>, <code>--color-success</code>, <code>--color-warning</code>, and <code>--color-danger</code> (status colors come as bg/fg/border triplets such as <code>--color-danger-bg</code>, <code>--color-danger-fg</code>, and <code>--color-danger-border</code>). This separation prevents a brand or dark-mode change from redefining the meaning of failure, warning, and completion on every screen.</p><p>Accessibility is a validation condition for the color system. Do not communicate success, error, or selection with color alone: pair it with wording, icons, borders, or patterns. Review text, icons, focus rings, and input-error boundaries for contrast and keyboard focus in both light and dark modes.</p>
 <div class="diagram-frame"><svg viewBox="0 0 640 170" width="100%" role="img" aria-label="Color-token and accessibility validation flow">
 <title>Color-token and accessibility validation flow</title>
 <rect x="20" y="55" width="120" height="60" rx="10" fill="var(--bg-info)" stroke="var(--border)"/><text x="80" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Palette</text>
@@ -87,13 +90,20 @@ acceptance:
 <div class="flow-box"><strong>Standard:</strong> Raw palette → semantic tokens → component states → light/dark accessibility review</div>
 <h3>State-color review practice</h3><p>Ask AI to use semantic tokens rather than raw color values. Preview default, hover, focus, disabled, and error states on one screen, then verify that state and next action remain clear when color is removed.</p>
 <div class="code-block"><pre><code>{
-  "color": {
-    "brand": { "$value": "#0969da", "$type": "color" },
-    "action-primary": { "$value": "{color.brand}", "$type": "color" },
-    "status-error": { "$value": "#cf222e", "$type": "color" },
-    "focus-ring": { "$value": "{color.action-primary}", "$type": "color" }
+  "primitive": {
+    "color": { "blue": { "500": "#0066cc" }, "red": { "500": "#dc3545" } }
+  },
+  "semantic": {
+    "color": {
+      "primary": "var(--color-blue-500)",
+      "danger": "var(--color-red-500)"
+    }
+  },
+  "component": {
+    "button": { "primary-bg": "var(--color-primary)" }
   }
 }</code></pre><button class="copy-btn" aria-label="Copy code">Copy</button></div>
+<p><code>bun scripts/compile-tokens.ts</code> compiles these three layers into CSS custom properties and TypeScript constants. The layer keys (<code>primitive</code>/<code>semantic</code>/<code>component</code>) are stripped from variable names, so <code>semantic.color.primary</code> becomes <code>--color-primary</code>.</p>
 <h2 id="typography">Typography and font system</h2><p>Fonts are interface infrastructure for reading speed and information hierarchy. Separate body, heading, supporting, and code roles, and manage family, weight, size, line height, and letter spacing as tokens. Multilingual products define glyph coverage and fallback order.</p><p>A document must remain readable when a web font loads slowly or fails. Review system fallbacks, monospace code, wrapping of long translations, and minimum readable sizes in tables and buttons.</p><div class="diagram-frame"><svg viewBox="0 0 640 115" width="100%" role="img" aria-label="Typography and font system"><title>Typography and font system</title>
 <text x="20" y="26" font-size="13" font-weight="700" fill="var(--text)">Font role → type token → multilingual fallback → reading review</text>
 <rect x="20" y="48" width="600" height="38" rx="10" fill="var(--bg-info)" stroke="var(--border)"/>

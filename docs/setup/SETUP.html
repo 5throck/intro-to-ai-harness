@@ -93,17 +93,21 @@ cd setup</pre>
     <button class="copy-btn">복사</button>
   </div>
 
+  <div class="note">
+    <strong>스크립트 보안 확인</strong> &mdash; 설치 스크립트는 관리자 권한으로 시스템 설정을 바꿉니다. 실행 전에 <a href="https://github.com/5throck/setup" target="_blank">5throck/setup</a> 저장소에서 각 스크립트의 내용을 직접 확인하고, 배포처가 체크섬을 제공하면 내려받은 파일의 SHA-256을 대조하세요. macOS: <code>shasum -a 256 setup-mac.sh</code>, Linux: <code>sha256sum setup-linux.sh</code>, Windows: <code>Get-FileHash .\setup-windows.ps1 -Algorithm SHA256</code>. 값이 안내와 다르면 실행하지 말고 출처에 확인하세요. 저장소의 보안 안내와 이슈도 같은 저장소에서 확인할 수 있습니다.
+  </div>
+
   <h2 id="step1">Step 1 — 체크리스트 완료</h2>
   <p>스크립트 실행 전 <a href="SETUP_CHECKLIST.html">사전 설치 체크리스트</a>를 먼저 읽고 완료하세요.</p>
   <p><strong>주요 확인 사항</strong></p>
   <ul>
-    <li><strong>Claude Pro/Max</strong>, <strong>ChatGPT Plus/Pro</strong> (Codex용) 및 <strong>Gemini Advanced</strong> 구독 완료 (API Key가 아닌 구독 플랜)</li>
+    <li><strong>Claude</strong> Pro/Max·Team/Enterprise 구독 또는 <strong>Claude Console</strong>(API) 계정, <strong>ChatGPT Plus/Pro</strong>(Codex용), <strong>Gemini Advanced</strong> 구독 완료</li>
     <li><strong>GitHub 계정</strong> 생성 및 <code>gh auth login</code> 준비</li>
     <li>여유 디스크 공간 <strong>5 GB 이상</strong>, <strong>관리자/sudo 권한</strong> 보유 확인</li>
   </ul>
 
   <h2 id="step2">Step 2 — OS별 스크립트 실행</h2>
-  <p>터미널을 관리자 / sudo 권한으로 열고 본인 OS에 맞는 스크립트를 실행하세요.</p>
+  <p>터미널을 관리자 / sudo 권한으로 열고 본인 OS에 맞는 스크립트를 실행하세요. 실행 전에 Step 0의 스크립트 보안 확인(내용 확인과 SHA-256 대조)을 먼저 마치세요.</p>
 
   <h3>macOS</h3>
   <div style="position:relative">

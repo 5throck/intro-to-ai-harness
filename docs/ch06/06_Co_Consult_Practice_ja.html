@@ -31,7 +31,7 @@
   <div class="chapter-eyebrow">第6章</div>
   <h1>co-consult: AIコンサルティングの実践</h1>
   <p class="lead">co-consultは、AIエージェントチームがコンサルティングプロジェクトを進められるよう、役割と手順をあらかじめ定めたシステムである。この章ではその構造を読み、PMへの依頼の出し方から、簡単な市場分析を最後まで進めて成果物を確認するところまでを扱う。</p>
-  <p class="source-line">出典: <a href="https://github.com/5throck/ai-workspace-standards/blob/main/docs/governance/variant/co-consult/phases.md" target="_blank" rel="noopener noreferrer">co-consult フェーズ定義</a></p>
+  <p class="source-line">出典: <a href="https://github.com/5throck/ai-workspace-standards/blob/main/templates/co-consult/docs/phase-definitions.md" target="_blank" rel="noopener noreferrer">co-consult フェーズ定義</a></p>
   <div class="keypoints">
     <div class="kp-title">この章で扱うこと</div>
     <ul>
@@ -88,8 +88,8 @@
       <ul>
         <li>戦略コンサルティング分析とレポート</li>
         <li>strategy-analyst, industry-expert, sme, communications-leadなど</li>
-        <li>PMディスパッチによる7フェーズ（フェーズ0〜6）ワークフロー</li>
-        <li>成果物: 分析レポート HTML + PDF</li>
+        <li>PMディスパッチによるフェーズ0〜6ワークフロー（1.5クロス検証を含む）</li>
+        <li>成果物: 分析レポートのMarkdown（DOCX/PDFへの変換に対応）</li>
       </ul>
     </div>
   </div>
@@ -249,7 +249,7 @@
   <!-- ============================================================ -->
   <h2 id="phases">PMがスペシャリストをディスパッチする仕組み</h2>
 
-  <p>co-consultのドメインの流れは調査 → 分析 → 統合 → 成果物 → 納品です。現在の段階は0開始、1調査、2分析、3解決策設計と承認、4成果物作成、5レビュー、6納品です。PMは案件に応じて専門家を選び、下の図の過去の段階名は例示です。 <a href="https://github.com/5throck/ai-workspace-standards/blob/main/docs/governance/variant/co-consult/phases.md" target="_blank" rel="noopener noreferrer">co-consult phases</a></p>
+  <p>co-consultのドメインの流れは調査 → 分析 → 統合 → 成果物 → 納品です。フェーズは0開始、1調査・分析、1.5クロス検証、2設計レビューと承認、3成果物作成、4調整と納品、5ライフサイクル終結、6品質保証と最終化です。PMは作業に合わせて専門家を割り当てます。 <a href="https://github.com/5throck/ai-workspace-standards/blob/main/templates/co-consult/docs/phase-definitions.md" target="_blank" rel="noopener noreferrer">co-consult フェーズ定義</a></p>
 
   <div class="diagram-frame" style="max-width:700px;margin:24px auto;">
     <svg width="100%" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="co-consult PMディスパッチ図">
@@ -331,7 +331,7 @@
   </div>
 
   <div class="note">
-    開始時に要件を定義し、PMの確認に応じて成果物をレビューします。調査と分析を検証し、フェーズ3の解決策設計ゲートでユーザーまたはクライアントの承認を得ます。必要に応じて前の段階に戻ります。
+    開始時に要件を定義し、PMの確認に応じて成果物をレビューします。調査と分析の結果はクロス検証（フェーズ1.5）を経て、フェーズ2の設計レビューと承認ゲートでユーザーまたはクライアントの承認を得ます。必要に応じて前の段階に戻ります。
   </div>
 
   <!-- ============================================================ -->
@@ -568,14 +568,14 @@
         <div class="prompt-box">
           <code>git clone https://github.com/5throck/ai-workspace-standards.git</code><br>
           <code>cd ai-workspace-standards</code><br>
-          <code>bun scripts/new-project.ts "co-consult" --variant co-consult</code>
+          <code>bun scripts/new-project.ts "cafe-market-analysis" --variant co-consult</code>
           <button type="button" class="copy-btn">コピー</button>
         </div>
-        これにより、<code>Projects/co-consult/</code>が独立したGitリポジトリとして作成され、co-consultバリアントのエージェント、スキル、設定がコピーされます。
+        これにより、<code>Projects/cafe-market-analysis/</code>が独立したGitリポジトリとして作成され、co-consultバリアントのエージェント、スキル、設定がコピーされます。
       </li>
       <li>
         <strong>Claude Desktop Appでプロジェクトを開く</strong><br>
-        Claude Desktop Appを起動し、<code>Projects/co-consult/</code>フォルダをプロジェクトとして開きます。Claudeに以下のように伝えてPMを開始します。
+        Claude Desktop Appを起動し、<code>Projects/cafe-market-analysis/</code>フォルダをプロジェクトとして開きます。Claudeに以下のように伝えてPMを開始します。
         <div class="prompt-box">
           <code>"新しいプロジェクトを始めたいです。"</code>
           <button type="button" class="copy-btn">コピー</button>
@@ -599,7 +599,7 @@
           <li>リクエストに応じて、PMが<code>industry-expert</code>を追加して業界固有のコンテキストを得る</li>
           <li><code>communications-lead</code>エージェントが調査結果をクライアント向けレポートにまとめる</li>
         </ul>
-        PMは各スペシャリストが作業を完了するたびに進捗を報告します。<code>project_state.json</code>ファイルは自動的に更新されます。
+        PMは各スペシャリストが作業を完了するたびに進捗を報告します。
       </li>
       <li>
         <strong>進捗をレビューしてフィードバックを提供する</strong><br>
@@ -646,7 +646,7 @@
   <p>最終報告書は<code>deliverables/reports/</code>、調査・分析は<code>deliverables/research/</code>、出典は<code>deliverables/references/</code>に保存します。ファイル名は案件により異なります。</p>
 
   <div class="prompt-box">
-    <code>Projects/co-consult/deliverables/reports/</code>
+    <code>Projects/cafe-market-analysis/deliverables/reports/</code>
     <button type="button" class="copy-btn">コピー</button>
   </div>
 
@@ -662,29 +662,24 @@
     </thead>
     <tbody>
       <tr>
-        <td><code>findings_*.md</code></td>
-        <td>リサーチ結果、市場/競合データ、分析中に収集された情報源</td>
-        <td><code>strategy-analyst</code> / <code>industry-expert</code></td>
+        <td><code>{topic}-{report-type}-{YYYY-MM-DD}_ko.md</code></td>
+        <td><code>deliverables/research/</code>のリサーチ・分析結果（市場/競合データ、データ分析）</td>
+        <td><code>strategy-analyst</code> / <code>industry-expert</code> / <code>data-analyst</code></td>
       </tr>
       <tr>
-        <td><code>analysis_*.md</code></td>
-        <td>関与した他のスペシャリストエージェントの個別分析結果（例: <code>sme</code>、<code>data-analyst</code>）</td>
+        <td><code>{topic}-change-assessment-{YYYY-MM-DD}_ko.md</code> など</td>
+        <td>関与した他のスペシャリストエージェントの個別分析結果（例: <code>change-management-partner</code>、<code>sme</code>）</td>
         <td>関連スペシャリスト</td>
       </tr>
       <tr>
-        <td><code>narrative_framework.md</code></td>
-        <td>レポート全体の構造とセクションレベルのナラティブ設計</td>
+        <td><code>{deliverable-type}-{YYYY-MM-DD}_ko.md</code></td>
+        <td><code>deliverables/reports/</code>のクライアント提出用最終レポート</td>
         <td><code>communications-lead</code></td>
       </tr>
       <tr>
-        <td><code>report.html</code></td>
-        <td>HTML形式の最終分析レポート</td>
+        <td><code>*.docx</code> / <code>*.pdf</code></td>
+        <td>Markdownレポートを<code>bun scripts/co-consult/md-to-report.ts &lt;ファイル.md&gt;</code>で変換した配布用ファイル（元ファイルと同じフォルダに生成）</td>
         <td><code>communications-lead</code></td>
-      </tr>
-      <tr>
-        <td><code>report.pdf</code></td>
-        <td>PDF形式の最終分析レポート</td>
-        <td>PM（確定処理）</td>
       </tr>
     </tbody>
   </table>
@@ -695,15 +690,15 @@
     <ol>
       <li>
         <strong>プロジェクトフォルダを開く</strong><br>
-        ターミナルで<code>Projects/co-consult/deliverables/reports/</code>ディレクトリに移動します。
+        ターミナルで<code>Projects/cafe-market-analysis/deliverables/reports/</code>ディレクトリに移動します。
         <div class="prompt-box">
-          <code>cd Projects/co-consult/deliverables/reports/</code><br>
+          <code>cd Projects/cafe-market-analysis/deliverables/reports/</code><br>
           <code>ls</code>
           <button type="button" class="copy-btn">コピー</button>
         </div>
       </li>
       <li>
-        <strong>調査結果ドキュメントを確認する</strong><br>
+        <strong>リサーチ資料を確認する</strong><br>
         リサーチ結果を確認します。収集された情報源、主要データポイント、参考リンクが含まれています。
         <div class="prompt-box">
           <code>ls ../research</code><br>
@@ -713,22 +708,14 @@
         またはVS Codeで開きます。
       </li>
       <li>
-        <strong>HTMLレポートを確認する</strong><br>
-        <code>report.html</code>ファイルをブラウザで開いて完成したレポートを表示します。チャート、テーブル、図を含むインタラクティブな形式です。
-        <div class="prompt-box">
-          <code>open report.html</code>
-          <button type="button" class="copy-btn">コピー</button>
-        </div>
+        <strong>最終レポートを確認する</strong><br>
+        <code>deliverables/reports/</code>の最終レポート（<code>{deliverable-type}-{YYYY-MM-DD}_ko.md</code>）をVS Codeなどのエディタで開き、セクション構成と引用元を確認します。
       </li>
       <li>
-        <strong>PDFを確認する</strong><br>
-        <code>report.pdf</code>ファイルを開いて印刷対応レポートを表示します。この形式は共有やアーカイブに適しています。
-      </li>
-      <li>
-        <strong>project_state.jsonを確認する</strong><br>
-        プロジェクト全体の進捗を確認できます。どのスペシャリストがディスパッチされ、何を生産し、各レビューポイントでPMがチェックインしたかが記録されています。
+        <strong>配布用ファイルへの変換（任意）</strong><br>
+        プロジェクトルートからレポートをDOCX/PDFに変換できます。結果は元のMarkdownと同じフォルダに作成されます。
         <div class="prompt-box">
-          <code>cat ../../project_state.json</code>
+          <code>bun scripts/co-consult/md-to-report.ts deliverables/reports/&lt;レポート&gt;_ko.md</code>
           <button type="button" class="copy-btn">コピー</button>
         </div>
       </li>
@@ -747,21 +734,23 @@
     communications-lead.md
     ...
   deliverables/
-    reports/
-      [report file]    # 最終報告書の例。実際の名前は案件によります。
-      narrative_framework.md # communications-lead 出力
-      report.html            # communications-lead 出力
-      report.pdf              # PM 確定処理
-  project_state.json        # プロジェクト進捗状況
-  consult-profile.md        # プロジェクト設定
-  memory/                   # セッションログ
+    reports/                 # クライアント提出用の最終レポート
+    research/                # リサーチ・分析結果
+    references/              # 出典・参考資料
+    drafts/                  # 作業中の文書
+    presentations/           # プレゼン資料
+  docs/
+    context.md               # プロジェクトコンテキスト
+    co-consult.context.md    # バリアント設定と成果物ルール
+  variant.json               # バリアントのメタデータ
+  memory/                    # セッションログ
     YYYY-MM-DD.md</code></pre>
 <button type="button" class="copy-btn">コピー</button>
 </div>
   </div>
 
   <div class="note">
-    成果物はClaude Desktop AppのArtifactsでも確認できます。Claudeが生成したファイルや図は会話画面で直接プレビューできます。また、<code>project_state.json</code>でプロジェクトが現在どのフェーズにあるかをリアルタイムで確認できます。
+    成果物はClaude Desktop AppのArtifactsでも確認できます。Claudeが生成したファイルや図は会話画面で直接プレビューできます。
   </div>
 
   <div class="tip-box">

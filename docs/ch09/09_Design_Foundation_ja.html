@@ -46,31 +46,34 @@
     <rect x="22" y="48" width="118" height="56" rx="10" fill="var(--bg-info)" stroke="var(--border)"/><text x="81" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Intent</text><path d="M142 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a0)"/><rect x="172" y="48" width="118" height="56" rx="10" fill="var(--bg-success)" stroke="var(--border)"/><text x="231" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Rules</text><path d="M292 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a0)"/><rect x="322" y="48" width="118" height="56" rx="10" fill="var(--bg-note)" stroke="var(--border)"/><text x="381" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Components</text><path d="M442 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a0)"/><rect x="472" y="48" width="118" height="56" rx="10" fill="var(--bg-warn)" stroke="var(--border)"/><text x="531" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Evidence</text>
     <defs><marker id="a0" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/></marker></defs>
   </svg>
-</div><table><thead><tr><th>確認項目</th><th>意図</th></tr></thead><tbody><tr><td>タスク</td><td> 利用者が完了する行動</td></tr><tr><td>階層</td><td> 読む順序</td></tr><tr><td>制約</td><td> アクセシビリティ、狭い画面、長い翻訳、失敗</td></tr></tbody></table><div class="flow-box"><strong>標準:</strong> 画面要求 → 利用者タスク → 標準パターン → 実装 → 状態確認</div><h2 id="principles">デザイン原則: 一貫性・明確性・回復性</h2><p>原則は判断の方向を示し、トークンはその判断を再利用できる名前にする。意味を持つトークンは、コード、文書、ダークモードで同じ意図を保つ。</p><p>生の色や任意のピクセルではなく役割に名前を付ける。ブランド変更やアクセシビリティ修正では、画面ごとではなく定義を更新できる。</p><div class="diagram-frame">
+</div><table><thead><tr><th>確認項目</th><th>意図</th></tr></thead><tbody><tr><td>タスク</td><td> 利用者が完了する行動</td></tr><tr><td>階層</td><td> 読む順序</td></tr><tr><td>制約</td><td> アクセシビリティ、狭い画面、長い翻訳、失敗</td></tr></tbody></table><div class="flow-box"><strong>標準:</strong> 画面要求 → 利用者タスク → 標準パターン → 実装 → 状態確認</div><h2 id="principles">デザイン原則: 一貫性・明確性・回復性</h2><p>原則は判断の方向を示し、トークンはその判断を再利用できる名前にする。たとえば「警告は行動を妨げず、解決方法を一緒に示す」が原則である。<code>--color-warning-bg</code>、<code>--color-warning-border</code>のような意味を持つトークンは、その原則をコードと文書、ダークモードで一貫して再利用させる。</p><p>生の色や任意のピクセルではなく役割に名前を付ける。ブランド変更やアクセシビリティ修正では、画面ごとではなく定義を更新できる。</p><div class="diagram-frame">
   <svg viewBox="0 0 640 145" width="100%" role="img" aria-label="デザイン原則: 一貫性・明確性・回復性">
     <title>デザイン原則: 一貫性・明確性・回復性</title>
     <text x="22" y="27" font-size="13" font-weight="700" fill="var(--text)">Rules · デザイン原則: 一貫性・明確性・回復性</text>
     <rect x="22" y="48" width="118" height="56" rx="10" fill="var(--bg-info)" stroke="var(--border)"/><text x="81" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Intent</text><path d="M142 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/><rect x="172" y="48" width="118" height="56" rx="10" fill="var(--bg-success)" stroke="var(--border)"/><text x="231" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Rules</text><path d="M292 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/><rect x="322" y="48" width="118" height="56" rx="10" fill="var(--bg-note)" stroke="var(--border)"/><text x="381" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Components</text><path d="M442 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/><rect x="472" y="48" width="118" height="56" rx="10" fill="var(--bg-warn)" stroke="var(--border)"/><text x="531" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Evidence</text>
     <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/></marker></defs>
   </svg>
-</div><table><thead><tr><th>確認項目</th><th>意図</th></tr></thead><tbody><tr><td>一貫性</td><td> 同じ意味には同じ表現を使う。</td></tr><tr><td>明確性</td><td> 一画面の主要行動は一つにする。</td></tr><tr><td>アクセシビリティ</td><td> 色だけで状態を伝えない。</td></tr><tr><td>回復性</td><td> 危険な行動には確認または取り消しを置く。</td></tr></tbody></table><div class="flow-box"><strong>標準:</strong> 原則 → 意味トークン → コンポーネント規則 → 確認基準</div><h3>演習</h3><p>生の色や任意のピクセルではなく役割に名前を付ける。ブランド変更やアクセシビリティ修正では、画面ごとではなく定義を更新できる。</p><div class="code-block"><pre><code># design-contract.yaml
-screen: report-review
-primary_task: approve-or-return-a-report
-states: [default, loading, empty, error, forbidden]
+</div><table><thead><tr><th>確認項目</th><th>意図</th></tr></thead><tbody><tr><td>一貫性</td><td> 同じ意味には同じ表現を使う。</td></tr><tr><td>明確性</td><td> 一画面の主要行動は一つにする。</td></tr><tr><td>アクセシビリティ</td><td> 色だけで状態を伝えない。</td></tr><tr><td>回復性</td><td> 危険な行動には確認または取り消しを置く。</td></tr></tbody></table><div class="flow-box"><strong>標準:</strong> 原則 → 意味トークン → コンポーネント規則 → 確認基準</div><h3>演習</h3><p>生の色や任意のピクセルではなく役割に名前を付ける。ブランド変更やアクセシビリティ修正では、画面ごとではなく定義を更新できる。</p><div class="code-block"><pre><code># docs/design/components.registry.yaml（抜粋）
 components:
-  - status-panel
-  - review-summary
-  - primary-action
-acceptance:
-  - one-primary-action
-  - keyboard-reachable
-  - semantic-tokens-only</code></pre><button class="copy-btn" aria-label="Copy code">Copy</button></div>
+  - id: button
+    tokens:
+      default: [--color-primary, --color-background, --border-radius-md, --spacing-md, --spacing-lg, --target-size, --motion-duration-fast]
+      focus: [--focus-ring, --focus-ring-offset]
+    layout_primitives: [flex]
+    status: active
+
+# docs/design/patterns.registry.yaml（抜粋）
+patterns:
+  - id: feedback
+    trigger: "Async state surfaces: loading, empty, error, and mutation toasts"
+    entry_tokens: [--color-danger-bg, --color-success-bg, --motion-duration-normal, --target-size]
+    composes_from: [alert, skeleton, button, badge]</code></pre><button class="copy-btn" aria-label="Copy code">Copy</button></div>
 <h2 id="design-guides">デザインガイド: 余白・階層・文言・レスポンシブ</h2><p>デザインガイドは好みを抑えるためではなく、複数の人と画面が同じ仕事を一貫して完了するための作業言語である。余白は関係を示し、見出し・本文・補助文は読む順序を作る。</p><p>新しい画面は既存規則を複製し、必要な差だけを記録する。根拠のない余白、固定幅、曖昧なボタン文言を増やさない。</p><div class="diagram-frame"><svg viewBox="0 0 640 115" width="100%" role="img" aria-label="デザインガイド: 余白・階層・文言・レスポンシブ"><title>デザインガイド: 余白・階層・文言・レスポンシブ</title>
 <text x="20" y="26" font-size="13" font-weight="700" fill="var(--text)">利用者タスク → 情報階層 → 余白・文言規則 → 画面確認</text>
 <rect x="20" y="48" width="600" height="38" rx="10" fill="var(--bg-info)" stroke="var(--border)"/>
 <text x="320" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">デザインガイド: 余白・階層・文言・レスポンシブ</text></svg></div><table><thead><tr><th>Element</th><th>Rule</th></tr></thead><tbody><tr><td>余白</td><td>近い関係には小さい余白を使う。</td></tr><tr><td>階層</td><td>役割別のサイズと太さを使う。</td></tr><tr><td>文言</td><td>行動と結果を先に伝える。</td></tr><tr><td>レスポンシブ</td><td>柔軟な幅と優先順位の再配置を使う。</td></tr></tbody></table><div class="flow-box"><strong>Guide:</strong> 利用者タスク → 情報階層 → 余白・文言規則 → 画面確認</div>
 <h2 id="color-system">カラーシステムとアクセシビリティ</h2>
-<p>カラーシステムはパレット集ではなく、意味を伝える契約である。原始パレットは色の段階だけを提供し、画面では<code>text</code>、<code>surface</code>、<code>border</code>、<code>action</code>、<code>success</code>、<code>warning</code>、<code>error</code>のような意味トークンを使う。これによりブランド色やダークモードが変わっても、画面ごとに失敗・警告・完了の意味を作り直さない。</p><p>アクセシビリティはカラーシステムの検証条件である。成功、エラー、選択を色だけで伝えず、文章、アイコン、枠線、パターンを組み合わせる。文字、アイコン、フォーカスリング、入力エラー境界をライト・ダーク両方で確認する。</p>
+<p>カラーシステムはパレット集ではなく、意味を伝える契約である。原始パレットは色の段階だけを提供し、画面では<code>--color-primary</code>、<code>--color-secondary</code>、<code>--color-background</code>、<code>--color-text</code>、<code>--color-success</code>、<code>--color-warning</code>、<code>--color-danger</code>のような意味トークンを使う（状態色は<code>--color-danger-bg</code>・<code>--color-danger-fg</code>・<code>--color-danger-border</code>のようなbg/fg/borderの組で使う）。これによりブランド色やダークモードが変わっても、画面ごとに失敗・警告・完了の意味を作り直さない。</p><p>アクセシビリティはカラーシステムの検証条件である。成功、エラー、選択を色だけで伝えず、文章、アイコン、枠線、パターンを組み合わせる。文字、アイコン、フォーカスリング、入力エラー境界をライト・ダーク両方で確認する。</p>
 <div class="diagram-frame"><svg viewBox="0 0 640 170" width="100%" role="img" aria-label="カラートークンとアクセシビリティ確認の流れ">
 <title>カラートークンとアクセシビリティ確認の流れ</title>
 <rect x="20" y="55" width="120" height="60" rx="10" fill="var(--bg-info)" stroke="var(--border)"/><text x="80" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Palette</text>
@@ -87,13 +90,20 @@ acceptance:
 <div class="flow-box"><strong>Standard:</strong> 原始パレット → 意味トークン → 部品状態 → ライト・ダーク確認</div>
 <h3>状態色の確認演習</h3><p>AIには生の色値ではなく意味トークンだけを使うよう依頼する。一画面で通常、hover、focus、disabled、errorを確認し、色を除いても状態と次の行動が分かるかを確認する。</p>
 <div class="code-block"><pre><code>{
-  "color": {
-    "brand": { "$value": "#0969da", "$type": "color" },
-    "action-primary": { "$value": "{color.brand}", "$type": "color" },
-    "status-error": { "$value": "#cf222e", "$type": "color" },
-    "focus-ring": { "$value": "{color.action-primary}", "$type": "color" }
+  "primitive": {
+    "color": { "blue": { "500": "#0066cc" }, "red": { "500": "#dc3545" } }
+  },
+  "semantic": {
+    "color": {
+      "primary": "var(--color-blue-500)",
+      "danger": "var(--color-red-500)"
+    }
+  },
+  "component": {
+    "button": { "primary-bg": "var(--color-primary)" }
   }
 }</code></pre><button class="copy-btn" aria-label="Copy code">Copy</button></div>
+<p>この3つの層は<code>bun scripts/compile-tokens.ts</code>でCSSカスタムプロパティとTypeScript定数にコンパイルされます。層のキー（<code>primitive</code>/<code>semantic</code>/<code>component</code>）は変数名から外れるため、<code>semantic.color.primary</code>は<code>--color-primary</code>になります。</p>
 <h2 id="typography">タイポグラフィとフォントシステム</h2><p>フォントは装飾ではなく、読む速度と情報階層を作るインターフェースである。本文、見出し、補助文、コードの役割を分け、family、weight、size、line-height、letter-spacingをトークンで管理する。</p><p>Webフォントが遅延・失敗しても読めなければならない。fallback、コード用等幅書体、長い翻訳の折返し、表とボタンの可読性を確認する。</p><div class="diagram-frame"><svg viewBox="0 0 640 115" width="100%" role="img" aria-label="タイポグラフィとフォントシステム"><title>タイポグラフィとフォントシステム</title>
 <text x="20" y="26" font-size="13" font-weight="700" fill="var(--text)">フォント役割 → タイプトークン → 多言語fallback → 可読性確認</text>
 <rect x="20" y="48" width="600" height="38" rx="10" fill="var(--bg-info)" stroke="var(--border)"/>

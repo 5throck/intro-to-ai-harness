@@ -456,7 +456,14 @@ cd setup-repo</code></pre>
 <button class="copy-btn">Copy</button>
 </div>
 
-  <p>Stop unless the result is https://github.com/5throck/setup.git or the same repository’s SSH address. If it matches, run verification. If already inside setup-repo, check its remote and run only the final command.</p>
+  <p>Stop unless the result is https://github.com/5throck/setup.git or the same repository’s SSH address. If it matches, bring the existing setup-repo up to date; run the same command when the clone failed and you are continuing with a setup-repo you already had.</p>
+
+  <div class="code-block">
+<pre><code>git -C setup-repo pull --ff-only</code></pre>
+<button class="copy-btn">Copy</button>
+</div>
+
+  <p>Then run the verification. If you are already inside setup-repo, run <code>bun setup-common.ts</code> only, without <code>cd</code>.</p>
 
   <div class="code-block">
 <pre><code>cd setup-repo

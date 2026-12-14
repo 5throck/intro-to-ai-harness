@@ -295,9 +295,9 @@
 
   <p><strong>CHANGELOG.md</strong>はプロジェクトのすべての変更を時系列で記録するファイルです。新しいエージェントが追加されたり、スキルが修正されたり、ルールが変わったりするたびにここに記録されます。バージョン管理システム（Git）のコミットログと違い、CHANGELOGは<strong>人が読める形</strong>で変更内容を要約します。</p>
 
-  <h3>context.md（docs/ フォルダ内）— L2/L3プロジェクトの高度な設定</h3>
+  <h3>context.md（docs/ フォルダ内）— プロジェクトの高度な設定</h3>
 
-  <p><code>docs/context.md</code>は、L2 variantテンプレートおよびL3プロジェクトにのみ存在する<strong>高度な設定</strong>ファイルです。ワークスペースルート（L0）にはなく、L0のSSOTは<code>AGENTS.md</code>です。主な内容は次のとおりです。</p>
+  <p><code>docs/context.md</code>の原本はL1共通テンプレート（<code>templates/common/docs/context.md</code>）にあり、スキャフォールド時に各L3プロジェクトの<code>docs/context.md</code>としてレンダリングされる<strong>高度な設定</strong>ファイルです。ワークスペースルート（L0）にはなく、L0のSSOTは<code>AGENTS.md</code>です。L2 variantテンプレートも<code>docs/context.md</code>を持たず、これを拡張する<code>docs/&lt;variant&gt;.context.md</code>（例: co-deckの<code>docs/co-deck.context.md</code>）を使います。主な内容は次のとおりです。</p>
 
   <ul>
     <li>L0 → L1 → L2 → L3レイヤー構造の具体的な定義</li>
@@ -572,8 +572,8 @@
   "name": "co-deck",
   "description": "プレゼンテーション・講義資料制作バリアント",
   "variant_type": "lecture",
-  "status": "beta",
-  "version": "0.2.0",
+  "status": "stable",
+  "version": "0.3.0",
   "inherits_common": "templates/common",
   "agents": [
     { "name": "pm",              "file": "agents/pm.md" },
@@ -584,6 +584,8 @@
 }</code></pre>
 <button type="button" class="copy-btn">コピー</button>
 </div>
+
+  <p class="text-dim"><em>この例は一部のフィールドのみを抜粋したものです。実際の<code>templates/co-deck/variant.json</code>の<code>agents</code>配列には、PMを含む14体のエージェントが登録されています。</em></p>
 
   <p>variant.jsonは、バリアントをインストール・管理するときに参照される「身分証」のような役割を果たします。このファイルがあるおかげで、システムはどのバリアントなのか、どのバージョンなのか、どんな依存関係があるのかを把握できます。</p>
 
@@ -654,7 +656,7 @@
   <ul>
     <li><strong>CONSTITUTION.md</strong> — ワークスペース全体のマスター共有標準。ガバナンスルール、PRワークフロー、マルチエージェントアーキテクチャの原則など</li>
     <li><strong>AGENTS.md</strong> — L0（ワークスペースルート）のSSOT。エージェントレジストリ、PM Gatewayワークフロー、スキルロスターなど</li>
-    <li><strong>docs/context.md</strong>（L2/L3プロジェクト専用）— 各バリアントおよびプロジェクトの高度な設定。プロジェクトタイプ、ステータス、アーキテクチャ、主要ファイルなど</li>
+    <li><strong>docs/context.md</strong>（L1テンプレート → L3プロジェクト）— <code>templates/common/docs/context.md</code>からレンダリングされるプロジェクトの高度な設定。プロジェクトタイプ、ステータス、アーキテクチャ、主要ファイルなど</li>
   </ul>
 
   <p>これらの文書は、エージェント、スキル、スクリプトがすべて守るべき<strong>共通ルール</strong>を定義します。プログラミングにおける「インターフェース（Interface）」や「プロトコル（Protocol）」と同じ概念で、すべての参加者が同じ形式とルールに従うよう強制します。</p>

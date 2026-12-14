@@ -51,7 +51,7 @@
        ============================================================ -->
   <h2 id="what-is-graft">1. What is trail</h2>
 
-  <p>trail scans a repository and produces a graph of small markdown nodes — one per file, each explaining what the file does, what symbols it defines, and who calls it. This graph lives in a <code>.trail/cache/</code> directory (graft-era checkouts that haven't run <code>trail init</code> yet still use <code>graft/</code>) and is kept in sync with the code through git as the codebase evolves.</p>
+  <p>trail scans a repository and produces a graph of small markdown nodes — one per file, each explaining what the file does, what symbols it defines, and who calls it. This graph lives in a <code>.trail/cache/</code> directory (graft-era checkouts that haven't run <code>trail init</code> yet still use <code>graft/</code>). It is a regenerable cache and is not committed (<code>.gitignore</code>); query tools refresh it before answering, so it reflects your latest edits.</p>
 
   <div class="flow-box">
     grep only tells you <strong>where a string appears</strong>. trail is a pre-built map that already tells you <strong>where a concept is defined, how it behaves, and who uses it</strong>. It's the difference between wandering a new city block by block and being handed a map someone already drew.
@@ -232,8 +232,8 @@ trail callers formatCurrency --depth all</code></pre>
     </div>
     <div class="step">
       <div class="step-content">
-        <div class="step-label">Step 4: Refresh the graph after big changes</div>
-        <p>After a significant code change, run <code>trail build</code> to bring the graph back up to date.</p>
+        <div class="step-label">Step 4: Refreshing is usually unnecessary</div>
+        <p>Query tools refresh the graph before answering. Run <code>trail build</code> only for a CI freshness check or a large regeneration.</p>
       </div>
     </div>
   </div>
@@ -243,7 +243,7 @@ trail callers formatCurrency --depth all</code></pre>
        ============================================================ -->
   <h2 id="build">6. Refreshing the Graph (trail build)</h2>
 
-  <p>The trail graph is generated deterministically and can be refreshed for free, with no LLM API key required. After a large code change — new files, a major refactor — rebuild the graph to keep it current.</p>
+  <p>The trail graph is generated deterministically and can be refreshed for free, with no LLM API key required. Query tools refresh it before answering, so <code>trail build</code> is usually unnecessary; run it selectively for the CI freshness check (<code>trail build --check</code>) or to rebuild the meaning layer after a large change.</p>
 
   <div class="code-block">
 <pre><code>trail build</code></pre>
@@ -251,7 +251,7 @@ trail callers formatCurrency --depth all</code></pre>
 </div>
 
   <div class="warn">
-    You don't need to run build after every small edit. The graph is version-controlled alongside git; refreshing it once after a meaningful chunk of work is enough. Two related commands: <code>trail check</code> checks branch changes against saved learnings for conflicts, and on a repo migrated by <code>trail init</code> pass <code>--dir .trail/cache</code> to <code>trail build</code> — the binary still defaults its graph directory to the graft-era <code>&lt;repo&gt;/graft</code>.
+    The cache is not committed (<code>.gitignore</code>) and the query tools refresh it for you, so there is nothing to run after a small edit. Use <code>trail build</code> for the CI freshness check (<code>--check</code>) or a large regeneration such as <code>--deep</code>. There is no flag for the graph directory: pass a positional directory only when you run it somewhere other than the repository root (the default is <code>.</code>). <code>trail check</code> checks branch changes against saved learnings for conflicts.
   </div>
 
   <div class="note">

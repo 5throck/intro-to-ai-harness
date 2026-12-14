@@ -295,9 +295,9 @@
 
   <p><strong>CHANGELOG.md</strong> registra cronológicamente todos los cambios del proyecto. Cada vez que se añade un agente nuevo, se modifica un skill o cambia una regla, queda anotado aquí. A diferencia del log de commits del control de versiones (Git), el CHANGELOG resume los cambios en <strong>una forma legible por humanos</strong>.</p>
 
-  <h3>context.md (en la carpeta docs/) — Configuración avanzada de variantes L2/L3</h3>
+  <h3>context.md (en la carpeta docs/) — Configuración avanzada del proyecto</h3>
 
-  <p><code>docs/context.md</code> es un archivo de <strong>configuración avanzada</strong> que solo existe en las plantillas variant L2 y en los proyectos L3. No está en la raíz del workspace (L0), donde la SSOT es <code>AGENTS.md</code>. Sus contenidos principales son:</p>
+  <p>El original de <code>docs/context.md</code> está en la plantilla común L1 (<code>templates/common/docs/context.md</code>) y al crear el proyecto se renderiza en el <code>docs/context.md</code> de cada proyecto L3; es el archivo de <strong>configuración avanzada</strong>. No está en la raíz del workspace (L0), donde la SSOT es <code>AGENTS.md</code>. Las plantillas variant L2 tampoco llevan <code>docs/context.md</code>: usan <code>docs/&lt;variant&gt;.context.md</code> (por ejemplo, <code>docs/co-deck.context.md</code> en co-deck), que lo extiende. Sus contenidos principales son:</p>
 
   <ul>
     <li>La definición concreta de la estructura de capas L0 → L1 → L2 → L3</li>
@@ -572,8 +572,8 @@
   "name": "co-deck",
   "description": "Variante de producción de presentaciones y material docente",
   "variant_type": "lecture",
-  "status": "beta",
-  "version": "0.2.0",
+  "status": "stable",
+  "version": "0.3.0",
   "inherits_common": "templates/common",
   "agents": [
     { "name": "pm",              "file": "agents/pm.md" },
@@ -584,6 +584,8 @@
 }</code></pre>
 <button type="button" class="copy-btn">Copiar</button>
 </div>
+
+  <p class="text-dim"><em>Este ejemplo es un extracto. El <code>templates/co-deck/variant.json</code> real registra 14 agentes (incluido el PM) en su array <code>agents</code>.</em></p>
 
   <p>variant.json cumple el papel de un «documento de identidad» que se consulta al instalar y gestionar una variante. Gracias a este archivo el sistema sabe qué variante es, qué versión tiene y qué dependencias arrastra.</p>
 
@@ -654,7 +656,7 @@
   <ul>
     <li><strong>CONSTITUTION.md</strong> — El estándar maestro compartido de todo el workspace: reglas de gobernanza, flujo de PR, principios de arquitectura multiagente, etc.</li>
     <li><strong>AGENTS.md</strong> — La SSOT de L0 (raíz del workspace): registro de agentes, flujo PM Gateway, lista de skills, etc.</li>
-    <li><strong>docs/context.md</strong> (exclusivo de variantes L2/L3) — La configuración avanzada de cada variante y proyecto: tipo de proyecto, estado, arquitectura, archivos clave, etc.</li>
+    <li><strong>docs/context.md</strong> (plantilla L1 → proyectos L3) — La configuración avanzada del proyecto, renderizada desde <code>templates/common/docs/context.md</code>: tipo de proyecto, estado, arquitectura, archivos clave, etc.</li>
   </ul>
 
   <p>Estos documentos definen las <strong>reglas comunes</strong> que agentes, skills y scripts deben observar por igual. Como una «interfaz» o un «protocolo» en programación, obligan a todos los participantes a seguir los mismos formatos y reglas.</p>

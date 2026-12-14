@@ -280,19 +280,19 @@
   <div class="note">
     <p><strong>Extra /sync safety gates</strong> (as of 2026-09-09) &mdash; beyond the five steps above, the following checks run automatically inside the pipeline. Users normally just answer the prompts as they appear.</p>
     <ul>
-      <li><strong>Language gate</strong> &mdash; verifies that commit messages and PR titles follow the English-only rule. Since 2026-09 it also scans <code>.yaml</code>/<code>.yml</code> files (<code>validate-md-language.ts</code> v1.9.0), not just Markdown.</li>
+      <li><strong>Language gate</strong> &mdash; verifies that commit messages and PR titles follow the English-only rule. Since 2026-09 it also scans <code>.yaml</code>/<code>.yml</code> files (<code>validate-md-language.ts</code>), not just Markdown.</li>
       <li><strong>CHANGELOG gate</strong> &mdash; <code>dev-sync</code> step 3 checks that the <code>[Unreleased]</code> section of <code>CHANGELOG.md</code> has entries and halts the sync if it is empty (FATAL). If there are no entries, add one with <code>/changelog</code> first and run the sync again.</li>
       <li><strong>Spec registry check</strong> &mdash; <code>audit.ts --spec-check</code>: confirms the work is linked to a design doc (spec) registered in <code>docs/specs/registry.json</code>; if not, the sync halts (FATAL). Trivial changes like typo fixes can be exempted with codes E1&ndash;E5 (<code>--spec-exempt</code> or the <code>SYNC_SPEC_EXEMPT</code> env var).</li>
       <li><strong>Governance reflection gate (ADR-0059)</strong> &mdash; checks that changes are linked to their related ADRs (design decision records).</li>
       <li><strong>Typecheck gate</strong> &mdash; <code>dev-sync</code> step 3.95b runs <code>scripts/typecheck.ts</code> (<code>tsc --noEmit</code> over <code>scripts/</code>) and compares the result against the zero-error baseline in <code>scripts/helpers/typecheck-baseline.json</code>; a new type error halts the sync (FATAL).</li>
-      <li><strong>Skill graph gate (ADR-0060)</strong> &mdash; builds and verifies the skill dependency graph, catching issues such as circular references early. Since audit.ts v2.30.0 (Amendment 9) it also re-verifies the committed <code>docs/skill-graph.json</code> against its sources and fails on drift &mdash; if that fires, run <code>bun scripts/generate-skill-graph.ts</code> and commit the regenerated projection.</li>
+      <li><strong>Skill graph gate (ADR-0060)</strong> &mdash; builds and verifies the skill dependency graph, catching issues such as circular references early. It also re-verifies the committed <code>docs/skill-graph.json</code> against its sources and fails on drift &mdash; if that fires, run <code>bun scripts/generate-skill-graph.ts</code> and commit the regenerated projection.</li>
       <li><strong>Upgrade coverage gate (ADR-0073)</strong> &mdash; <code>audit.ts</code> runs <code>check-upgrade-coverage.ts --strict</code>: every file in the effective template tree must keep a resolvable upgrade classification in <code>lib/upgrade-policy.ts</code>, so a template change can no longer silently miss project upgrades.</li>
       <li><strong>Design-lint gate</strong> &mdash; where the schema enables it (the <code>designLint:</code> block in <code>docs/workspace-schema.json</code>), fails if UI source files hardcode raw colors instead of using the design tokens. Projects without configured roots are skipped.</li>
       <li><strong>Session-evidence skill review</strong> (non-fatal) &mdash; reads the <code>## Skills Used</code> section of the session's <code>memory/YYYY-MM-DD.md</code> log and appends observations to <code>memory/skill-review/YYYY-MM-DD.md</code>, so skill problems surface from real session evidence.</li>
       <li><strong>VERSION_MANIFEST regeneration</strong> &mdash; regenerates the <code>docs/VERSION_MANIFEST.md</code> version list to reflect the latest state.</li>
       <li><strong>Dependency audit gate</strong> &mdash; <code>scripts/dependency-audit.ts</code> replaces the inline <code>bun audit</code> severity grep in CI and fails on any high/critical advisory. Reviewed exceptions go in <code>.github/dependency-waivers.toml</code> as <code>[[waiver]]</code> entries (advisory, package, version, scope, reason, decided_by, revisit_by &mdash; all seven fields required); an expired <code>revisit_by</code> date, or a waiver whose advisory no longer appears, fails the run. Waivers are the last resort &mdash; clear advisories with in-range version bumps first and write a waiver only when no fix path exists (2026-11-28 waiver doctrine, design <code>2026-11-28-dependency-waiver-doctrine-design.md</code>); <code>decided_by</code> must cite a decision-record id (DEC-/T-), never prose, and a repo with no audit-consumable lockfile reports <code>NOT-APPLICABLE</code> and exits 0 instead of failing (2026-11-26).</li>
-      <li><strong>Docs-folder manifest gate (audit.ts v2.48.0)</strong> &mdash; <code>validate-doc-folder.ts --workspace</code> checks that every <code>docs/</code> top-level entry is listed in the <code>docs/README.md</code> manifest, so folder proliferation fails the audit (workspace root only).</li>
-      <li><strong>Deep docs-link gate (audit.ts v2.48.2)</strong> &mdash; the relative-link gate now enforces <code>validate-docs-links.ts --all</code>: every <code>docs/</code> subdirectory (adr/, designs/, architecture/, governance/) is scanned and any broken deep link fails the audit.</li>
+      <li><strong>Docs-folder manifest gate</strong> &mdash; <code>validate-doc-folder.ts --workspace</code> checks that every <code>docs/</code> top-level entry is listed in the <code>docs/README.md</code> manifest, so folder proliferation fails the audit (workspace root only).</li>
+      <li><strong>Deep docs-link gate</strong> &mdash; the relative-link gate now enforces <code>validate-docs-links.ts --all</code>: every <code>docs/</code> subdirectory (adr/, designs/, architecture/, governance/) is scanned and any broken deep link fails the audit.</li>
       <li><strong>Skill graph schema v2</strong> &mdash; since 2026-10 the committed graph (<code>docs/skill-graph.json</code>) uses schema v2, where node ids are scope-qualified (<code>skill:&lt;scope&gt;/&lt;name&gt;</code>, e.g. <code>skill:co-abap/abap-dev</code>); the drift gate re-derives the graph and fails on divergence.</li>
     </ul>
   </div>
@@ -318,21 +318,21 @@
   <p><strong>When isolation is required</strong> &mdash; any one of these counts as concurrency evidence: the shared tree is dirty (<code>git status --porcelain</code> non-empty), the shared checkout is not on <code>main</code>, or any PR is open. The PM checks this at dispatch time and states the result in the task brief; the specialist re-checks at start and notes it in the task report.</p>
 
   <table><thead><tr><th>Task shape</th><th>Rule</th></tr></thead><tbody>
-    <tr><td>Multi-file write batch with concurrency evidence</td><td><strong>Worktree required</strong> &mdash; branch <code>pr/&lt;YYYYMMDD&gt;-&lt;slug&gt;</code> from <code>origin/main</code></td></tr>
+    <tr><td>Multi-file write batch with concurrency evidence</td><td><strong>Worktree required</strong> &mdash; branch <code>pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt;</code> from <code>origin/main</code></td></tr>
     <tr><td>Read-only task</td><td>Worktree recommended</td></tr>
     <tr><td>Single-file write with concurrency evidence</td><td>Worktree recommended; staying on the shared checkout requires verify-branch-before-mutate before every mutating command</td></tr>
     <tr><td>PM bookkeeping (tickets, memory logs, CHANGELOG)</td><td><strong>Never isolate</strong> &mdash; stays on the shared checkout</td></tr>
     <tr><td>Trivial single-file change, no concurrency evidence</td><td>Shared checkout with the existing discipline</td></tr>
   </tbody></table>
 
-  <p><strong>The landing variant (sync skill v1.9.0)</strong> works like this: create the worktree as a sibling directory outside the repository (<code>git worktree add ../&lt;repo-name&gt;-worktrees/&lt;slug&gt; -b pr/&lt;YYYYMMDD&gt;-&lt;slug&gt; origin/main</code>), run <code>bun install</code> there, do all writes inside it, and write the PR body to <code>$(git rev-parse --git-dir)/sync-pr-body.md</code> &mdash; inside a worktree that resolves to the worktree's private git dir, so concurrent sessions never collide. Run <code>bun scripts/dev-sync.ts</code> from the worktree root (the CWD guard anchors to the script's own copy, which every worktree owns in full), and remove the worktree after the PR opens. The shared checkout is never touched during the session.</p>
+  <p><strong>The landing variant</strong> works like this: create the worktree as a sibling directory outside the repository (<code>git worktree add ../&lt;repo-name&gt;-worktrees/&lt;slug&gt; -b pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt; origin/main</code>), run <code>bun install</code> there, do all writes inside it, and write the PR body to <code>$(git rev-parse --git-dir)/sync-pr-body.md</code> &mdash; inside a worktree that resolves to the worktree's private git dir, so concurrent sessions never collide. Run <code>bun scripts/dev-sync.ts</code> from the worktree root (the CWD guard anchors to the script's own copy, which every worktree owns in full), and remove the worktree after the PR opens. The shared checkout is never touched during the session.</p>
 
   <p><strong>Recovery when a foreign session flips the checkout mid-flight</strong> &mdash; five steps:</p>
   <ol>
     <li>Do not force-restore: no <code>git checkout -f</code>, no <code>git reset --hard</code>, no repointing another session's branch, no deleting foreign untracked files.</li>
     <li>Stash foreign dirt only if it blocks a required checkout &mdash; scoped and named (<code>git stash push -m "foreign-&lt;session&gt;-&lt;date&gt;" -- &lt;paths&gt;</code>); leave it untouched otherwise.</li>
     <li>Leave foreign commits alone: another session's branch and commits are not ours to rebase, reset, or delete.</li>
-    <li>Re-branch from <code>origin/main</code>: <code>git fetch origin &amp;&amp; git checkout -b pr/&lt;YYYYMMDD&gt;-&lt;slug&gt;-retry origin/main</code>, then re-apply your own staged work.</li>
+    <li>Re-branch from <code>origin/main</code>: <code>git fetch origin &amp;&amp; git checkout -b pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt;-retry origin/main</code>, then re-apply your own staged work.</li>
     <li>Report the collision in the task report and the session memory block (who flipped, when detected, what was stashed).</li>
   </ol>
 
@@ -593,7 +593,7 @@ git log --oneline</code></pre>
 
   <p>In the AI harness, hooks can also be defined at the tool level. For example, Claude Code hooks can trigger scripts when an AI agent attempts to edit a file, providing an additional layer of enforcement beyond what Git hooks offer.</p>
 
-  <p>In plain terms, tool-level hooks are <strong>automatic safety devices</strong> for the AI agent. They step in at the exact moment the agent is about to edit a file or dispatch another agent, catching problems before they grow. This workspace's <code>.claude/settings.json</code> actually registers the following tool hooks (as of 2026-08-24).</p>
+  <p>In plain terms, tool-level hooks are <strong>automatic safety devices</strong> for the AI agent. They step in at the exact moment the agent is about to edit a file or dispatch another agent, catching problems before they grow. This workspace's <code>.claude/settings.json</code> actually registers the following tool hooks (as of 2026-12-14).</p>
 
   <table>
     <thead>
@@ -605,6 +605,16 @@ git log --oneline</code></pre>
     </thead>
     <tbody>
       <tr>
+        <td><code>delete-guard.ts</code></td>
+        <td>PreToolUse &middot; Bash</td>
+        <td><strong>Recursive-delete guard</strong> &mdash; detects a recursive delete (<code>rm -r</code>, <code>trash</code>) aimed inside the workspace and asks before running it.</td>
+      </tr>
+      <tr>
+        <td><code>orca-model-gate.ts</code></td>
+        <td>PreToolUse &middot; Bash</td>
+        <td><strong>Orca dispatch model check</strong> &mdash; verifies that an Orca agent launch names <code>--model</code> (and <code>--effort</code>).</td>
+      </tr>
+      <tr>
         <td><code>gateguard-fact-force.ts</code></td>
         <td>PreToolUse &middot; Edit/Write/MultiEdit</td>
         <td><strong>Pre-edit fact-check gate</strong> &mdash; before any file edit, checks where the file is used and verifies the facts behind the change.</td>
@@ -613,6 +623,11 @@ git log --oneline</code></pre>
         <td><code>agent-model-gate.ts</code></td>
         <td>PreToolUse &middot; Agent</td>
         <td><strong>Model-tier enforcement</strong> &mdash; checks that dispatched agents use the model tier (High/Medium/Low) appropriate for the task's difficulty.</td>
+      </tr>
+      <tr>
+        <td><code>pm-dispatch-gate.ts</code></td>
+        <td>PreToolUse &middot; Agent</td>
+        <td><strong>PM dispatch gate</strong> &mdash; checks that a dispatch goes through the PM gateway and carries the required authorization record.</td>
       </tr>
       <tr>
         <td><code>post-write-lifecycle-check.ts</code></td>
@@ -628,6 +643,11 @@ git log --oneline</code></pre>
         <td><code>git config core.hooksPath .githooks</code></td>
         <td>SessionStart / WorktreeCreate</td>
         <td><strong>Git hook wiring</strong> &mdash; when a session or worktree starts, points Git at the <code>.githooks</code> folder so Git hooks like pre-commit always work.</td>
+      </tr>
+      <tr>
+        <td><code>pm-role-bootstrap.ts</code></td>
+        <td>SessionStart</td>
+        <td><strong>PM role bootstrap</strong> &mdash; injects the reminder to read AGENTS.md and <code>agents/pm.md</code> before the first response, and records the session marker.</td>
       </tr>
     </tbody>
   </table>
@@ -770,7 +790,7 @@ git add agents/my-agent.md
 <button type="button" class="copy-btn">Copy</button>
 </div>
 
-  <h2 id="standards-operations">Operating standards: thin instructions, clear ownership, PR-based change</h2><p>AGENTS.md is a thin dispatcher, not a duplicate of every rule. Keep only essential boundaries and pointers; keep detailed governance in its single-source documents. Separate skill ownership across L0 standards, L1 templates, and L2 variants, and treat L3 project delivery snapshots as deployment outputs that do not synchronize automatically.</p><p>Create branches as <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code>. Changes produced by <code>/sync</code> still require PR review, CI verification, and merge.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → pointers → L0/L1/L2 ownership → L3 project snapshot → PR"><title>AGENTS.md → pointers → L0/L1/L2 ownership → L3 project snapshot → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → pointers → L0/L1/L2 ownership → L3 project snapshot → PR</text></svg></div><div class="keypoints"><div class="kp-title">Checklist</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 project snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
+  <h2 id="standards-operations">Operating standards: thin instructions, clear ownership, PR-based change</h2><p>AGENTS.md is a thin dispatcher, not a duplicate of every rule. Keep only essential boundaries and pointers; keep detailed governance in its single-source documents. Separate skill ownership across L0 standards, L1 templates, and L2 variants, and treat L3 project delivery snapshots as deployment outputs that do not synchronize automatically.</p><p>Create branches as <code>pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt;</code>. Changes produced by <code>/sync</code> still require PR review, CI verification, and merge.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → pointers → L0/L1/L2 ownership → L3 project snapshot → PR"><title>AGENTS.md → pointers → L0/L1/L2 ownership → L3 project snapshot → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → pointers → L0/L1/L2 ownership → L3 project snapshot → PR</text></svg></div><div class="keypoints"><div class="kp-title">Checklist</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 project snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
   <div class="chapter-nav">
     <a href="../ch13/13_Building_Agent_Team_en.html" class="prev">
       <div class="dir">&larr; Previous Chapter</div>

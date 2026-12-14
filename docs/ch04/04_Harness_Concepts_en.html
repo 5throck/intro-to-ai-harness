@@ -555,7 +555,7 @@ dispatch_triggers:
   <div class="step-list">
     <ol>
       <li>
-        <strong>Tool-Level</strong> &mdash; The agent tool itself rejects calls that bypass the PM. This is the strongest enforcement layer, like a locked door that opens only with the right key. As of 2026-10 this layer is enforced by code: the <code>scripts/hooks/pm-dispatch-gate.ts</code> hook intercepts specialist dispatches (the <code>Agent</code> tool on Claude Code, <code>invoke_subagent</code> on Gemini CLI) and, unless the session holds a fresh PM-role marker (written by <code>scripts/hooks/pm-role-bootstrap.ts</code> at SessionStart, valid for 24 hours), routes the call to a human confirmation prompt on Claude Code or rejects it with a reason on Gemini CLI. The gate is fail-open: unexpected payloads pass through unblocked.
+        <strong>Tool-Level</strong> &mdash; The agent tool itself rejects calls that bypass the PM. This is the strongest enforcement layer, like a locked door that opens only with the right key. As of 2026-10 this layer is enforced by code: the <code>scripts/hooks/pm-dispatch-gate.ts</code> hook intercepts specialist dispatches (the <code>Agent</code> tool on Claude Code, <code>invoke_subagent</code> on Gemini CLI) and, unless the session holds a fresh PM-role marker (written by <code>scripts/hooks/pm-role-bootstrap.ts</code> at SessionStart, valid for 7 days and renewed on every accepted gated dispatch), routes the call to a human confirmation prompt on Claude Code or rejects it with a reason on Gemini CLI. The gate is fail-open: unexpected payloads pass through unblocked.
       </li>
       <li>
         <strong>System Prompt-Level</strong> &mdash; The platform (Claude Code or Antigravity CLI) loads the PM's rules first, so the AI knows from the very beginning that requests must route through the PM.
@@ -564,7 +564,7 @@ dispatch_triggers:
         <strong>Agent File-Level</strong> &mdash; Every specialist agent definition file includes a "PM-ONLY INVOCATION" section stating explicitly that only the PM may dispatch it.
       </li>
       <li>
-        <strong>QA Gate-Level</strong> &mdash; During the Phase 6 quality audit, the auditor agent detects attempts to bypass the PM and reports them as violations.
+        <strong>QA Gate-Level</strong> &mdash; In a project, the PM runs the Phase 6 quality gate (<code>scripts/qa-gate.ts</code>) itself and reads the result; at the workspace root the auditor agent runs and verifies that gate. The auditor agent is never dispatched into projects.
       </li>
     </ol>
   </div>

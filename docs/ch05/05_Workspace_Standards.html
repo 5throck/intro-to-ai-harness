@@ -296,9 +296,9 @@
 
   <p><strong>CHANGELOG.md</strong>는 프로젝트의 모든 변경 사항을 시간순으로 기록하는 파일입니다. 새 에이전트가 추가되거나, 스킬이 수정되거나, 규칙이 변경될 때마다 여기에 기록됩니다. 버전 관리 시스템(Git)의 커밋 로그와 달리, CHANGELOG는 <strong>사용자가 읽을 수 있는 형태</strong>로 변경 내용을 요약합니다.</p>
 
-  <h3>context.md (docs/ 폴더 내) — L2/L3 프로젝트 심화 설정</h3>
+  <h3>context.md (docs/ 폴더 내) — 프로젝트 심화 설정</h3>
 
-  <p><code>docs/context.md</code>는 L2 variant 템플릿 및 L3 프로젝트에만 존재하는 <strong>심화 설정</strong> 파일입니다. 워크스페이스 루트(L0)에는 없으며, L0의 SSOT는 <code>AGENTS.md</code>입니다. 주요 내용은 다음과 같습니다.</p>
+  <p><code>docs/context.md</code>의 원본은 L1 공통 템플릿(<code>templates/common/docs/context.md</code>)에 있고, 스캐폴딩 시 각 L3 프로젝트의 <code>docs/context.md</code>로 렌더링되는 <strong>심화 설정</strong> 파일입니다. 워크스페이스 루트(L0)에는 없으며, L0의 SSOT는 <code>AGENTS.md</code>입니다. L2 variant 템플릿도 <code>docs/context.md</code>를 두지 않고, 이 파일을 상속해 확장하는 <code>docs/&lt;variant&gt;.context.md</code>(예: co-deck의 <code>docs/co-deck.context.md</code>)를 사용합니다. 주요 내용은 다음과 같습니다.</p>
 
   <ul>
     <li>L0 → L1 → L2 → L3 레이어 구조의 구체적 정의</li>
@@ -573,8 +573,8 @@
   "name": "co-deck",
   "description": "프레젠테이션·강의 자료 제작 variant",
   "variant_type": "lecture",
-  "status": "beta",
-  "version": "0.2.0",
+  "status": "stable",
+  "version": "0.3.0",
   "inherits_common": "templates/common",
   "agents": [
     { "name": "pm",              "file": "agents/pm.md" },
@@ -585,6 +585,8 @@
 }</code></pre>
 <button type="button" class="copy-btn">복사</button>
 </div>
+
+  <p class="text-dim"><em>위 예시는 일부 필드만 발췌한 것입니다. 실제 <code>templates/co-deck/variant.json</code>의 <code>agents</code> 배열에는 PM을 포함한 14개 에이전트가 등록되어 있습니다.</em></p>
 
   <p>variant.json은 variant를 설치하고 관리할 때 참조되는 "신분증"과 같은 역할을 합니다. 이 파일이 있어야 시스템이 어떤 variant인지, 어떤 버전인지, 어떤 의존성이 있는지 파악할 수 있습니다.</p>
 
@@ -655,7 +657,7 @@
   <ul>
     <li><strong>CONSTITUTION.md</strong> — 워크스페이스 전체의 마스터 공유 표준. 거버넌스 규칙, PR 워크플로우, 멀티 에이전트 아키텍처 원칙 등</li>
     <li><strong>AGENTS.md</strong> — L0(워크스페이스 루트)의 SSOT. 에이전트 레지스트리, PM Gateway 워크플로우, 스킬 로스터 등</li>
-    <li><strong>docs/context.md</strong> (L2/L3 프로젝트 전용) — 각 variant 및 프로젝트의 심화 설정. 프로젝트 타입, 상태, 아키텍처, 핵심 파일 등</li>
+    <li><strong>docs/context.md</strong> (L1 템플릿 → L3 프로젝트) — L1 <code>templates/common/docs/context.md</code>에서 렌더링되는 프로젝트 심화 설정. 프로젝트 타입, 상태, 아키텍처, 핵심 파일 등</li>
   </ul>
 
   <p>이 문서들은 에이전트, 스킬, 스크립트가 모두 지켜야 하는 <strong>공통 규칙</strong>을 정의합니다. 프로그래밍에서 "인터페이스(Interface)"나 "규약(Protocol)"과 같은 개념으로, 모든 참여자가 동일한 형식과 규칙을 따르도록 강제합니다.</p>

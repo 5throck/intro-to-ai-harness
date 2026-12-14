@@ -280,19 +280,19 @@
   <div class="note">
     <p><strong>Puertas de seguridad adicionales de /sync</strong> (a fecha de 2026-09-09) &mdash; además de los cinco pasos anteriores, las siguientes comprobaciones se ejecutan automáticamente dentro del pipeline. Normalmente, el usuario solo tiene que responder a los mensajes que aparecen.</p>
     <ul>
-      <li><strong>Puerta de idioma</strong> &mdash; comprueba que los mensajes de commit y los títulos de PR cumplan la regla de solo inglés. Desde 2026-09 también examina archivos <code>.yaml</code>/<code>.yml</code>, además de Markdown (<code>validate-md-language.ts</code> v1.9.0).</li>
+      <li><strong>Puerta de idioma</strong> &mdash; comprueba que los mensajes de commit y los títulos de PR cumplan la regla de solo inglés. Desde 2026-09 también examina archivos <code>.yaml</code>/<code>.yml</code>, además de Markdown (<code>validate-md-language.ts</code>).</li>
       <li><strong>Puerta de CHANGELOG</strong> &mdash; el paso 3 de <code>dev-sync</code> comprueba que la sección <code>[Unreleased]</code> de <code>CHANGELOG.md</code> tenga entradas y detiene la sincronización si está vacía (FATAL). Si no hay entradas, añade una con <code>/changelog</code> y vuelve a ejecutar la sincronización.</li>
       <li><strong>Comprobación del registro de specs</strong> &mdash; <code>audit.ts --spec-check</code>: confirma que el trabajo está vinculado a un documento de diseño (spec) registrado en <code>docs/specs/registry.json</code>; si no, la sincronización se detiene (FATAL). Los cambios triviales como corregir erratas pueden exonerarse con los códigos E1&ndash;E5 (<code>--spec-exempt</code> o la variable de entorno <code>SYNC_SPEC_EXEMPT</code>).</li>
       <li><strong>Puerta de reflexión de gobernanza (ADR-0059)</strong> &mdash; comprueba que los cambios estén vinculados a sus ADR relacionados (registros de decisiones de diseño).</li>
       <li><strong>Puerta de comprobación de tipos</strong> &mdash; el paso 3.95b de <code>dev-sync</code> ejecuta <code>scripts/typecheck.ts</code> (<code>tsc --noEmit</code> sobre <code>scripts/</code>) y compara el resultado con la línea base sin errores de <code>scripts/helpers/typecheck-baseline.json</code>; un nuevo error de tipo detiene la sincronización (FATAL).</li>
-      <li><strong>Puerta de grafo de skills (ADR-0060)</strong> &mdash; construye y verifica el grafo de dependencias entre skills, detectando pronto problemas como referencias circulares. Desde audit.ts v2.30.0 (Enmienda 9), también vuelve a verificar el <code>docs/skill-graph.json</code> confirmado frente a sus fuentes y falla si hay deriva; si ocurre, ejecuta <code>bun scripts/generate-skill-graph.ts</code> y confirma la proyección regenerada.</li>
+      <li><strong>Puerta de grafo de skills (ADR-0060)</strong> &mdash; construye y verifica el grafo de dependencias entre skills, detectando pronto problemas como referencias circulares. También vuelve a verificar el <code>docs/skill-graph.json</code> confirmado frente a sus fuentes y falla si hay deriva; si ocurre, ejecuta <code>bun scripts/generate-skill-graph.ts</code> y confirma la proyección regenerada.</li>
       <li><strong>Puerta de cobertura de actualización (ADR-0073)</strong> &mdash; <code>audit.ts</code> ejecuta <code>check-upgrade-coverage.ts --strict</code>: cada archivo del árbol de plantillas efectivo debe conservar una clasificación de actualización resoluble en <code>lib/upgrade-policy.ts</code>, para que un cambio de plantilla no quede fuera silenciosamente de las actualizaciones de proyectos.</li>
       <li><strong>Puerta de lint de diseño</strong> &mdash; donde el esquema lo habilita (el bloque <code>designLint:</code> de <code>docs/workspace-schema.json</code>), falla si los archivos fuente de UI codifican colores sin procesar en lugar de usar los tokens de diseño. Se omiten los proyectos sin raíces configuradas.</li>
       <li><strong>Revisión de skills con evidencia de sesión</strong> (no fatal) &mdash; lee la sección <code>## Skills Used</code> del registro de sesión <code>memory/YYYY-MM-DD.md</code> y añade las observaciones a <code>memory/skill-review/YYYY-MM-DD.md</code>, para que los problemas de las skills aparezcan a partir de evidencia de sesiones reales.</li>
       <li><strong>Regeneración de VERSION_MANIFEST</strong> &mdash; regenera la lista de versiones de <code>docs/VERSION_MANIFEST.md</code> para reflejar el estado más reciente.</li>
       <li><strong>Puerta de auditoría de dependencias</strong> &mdash; <code>scripts/dependency-audit.ts</code> sustituye al filtrado de severidad en línea de <code>bun audit</code> en CI y falla ante cualquier aviso high/critical. Las excepciones revisadas se registran en <code>.github/dependency-waivers.toml</code> como entradas <code>[[waiver]]</code> (advisory, package, version, scope, reason, decided_by, revisit_by &mdash; los siete campos son obligatorios); una fecha <code>revisit_by</code> vencida, o un waiver cuyo advisory ya no aparece, hacen fallar la ejecución. Los waivers son el último recurso &mdash; primero elimina los avisos con subidas de versión dentro del rango y escribe un waiver solo cuando no existe vía de arreglo (doctrina de waivers del 2026-11-28, diseño <code>2026-11-28-dependency-waiver-doctrine-design.md</code>); <code>decided_by</code> debe citar un id de registro de decisión (DEC-/T-), nunca prosa, y un repositorio sin lockfile consumible por la auditoría informa <code>NOT-APPLICABLE</code> y termina con código 0 en lugar de fallar (2026-11-26).</li>
-      <li><strong>Puerta de manifiesto de docs (audit.ts v2.48.0)</strong> &mdash; <code>validate-doc-folder.ts --workspace</code> comprueba que cada entrada de primer nivel de <code>docs/</code> figure en el manifiesto de <code>docs/README.md</code>; la proliferación de carpetas hace fallar la auditoría (solo en la raíz del workspace).</li>
-      <li><strong>Puerta de enlaces profundos de docs (audit.ts v2.48.2)</strong> &mdash; la puerta de enlaces relativos ahora exige <code>validate-docs-links.ts --all</code>: se examina cada subdirectorio de <code>docs/</code> (adr/, designs/, architecture/, governance/) y cualquier enlace profundo roto hace fallar la auditoría.</li>
+      <li><strong>Puerta de manifiesto de docs</strong> &mdash; <code>validate-doc-folder.ts --workspace</code> comprueba que cada entrada de primer nivel de <code>docs/</code> figure en el manifiesto de <code>docs/README.md</code>; la proliferación de carpetas hace fallar la auditoría (solo en la raíz del workspace).</li>
+      <li><strong>Puerta de enlaces profundos de docs</strong> &mdash; la puerta de enlaces relativos ahora exige <code>validate-docs-links.ts --all</code>: se examina cada subdirectorio de <code>docs/</code> (adr/, designs/, architecture/, governance/) y cualquier enlace profundo roto hace fallar la auditoría.</li>
       <li><strong>Esquema v2 del grafo de skills</strong> &mdash; desde 2026-10 el grafo comprometido (<code>docs/skill-graph.json</code>) usa el esquema v2: los ids de nodo incluyen el ámbito (<code>skill:&lt;scope&gt;/&lt;name&gt;</code>, p. ej. <code>skill:co-abap/abap-dev</code>) y la puerta de deriva recalcula el grafo para detectar divergencias.</li>
     </ul>
   </div>
@@ -318,21 +318,21 @@
   <p><strong>Cuándo se requiere aislamiento</strong> &mdash; cualquiera de estas señales cuenta como evidencia de concurrencia: el árbol compartido está sucio (<code>git status --porcelain</code> no vacío), el checkout compartido no está en <code>main</code>, o hay algún PR abierto. El PM lo comprueba al despachar y declara el resultado en el brief de la tarea; el especialista lo vuelve a comprobar al empezar y lo anota en el informe.</p>
 
   <table><thead><tr><th>Forma de tarea</th><th>Regla</th></tr></thead><tbody>
-    <tr><td>Lote de escritura multi-archivo con evidencia de concurrencia</td><td><strong>Worktree obligatorio</strong> &mdash; rama <code>pr/&lt;YYYYMMDD&gt;-&lt;slug&gt;</code> desde <code>origin/main</code></td></tr>
+    <tr><td>Lote de escritura multi-archivo con evidencia de concurrencia</td><td><strong>Worktree obligatorio</strong> &mdash; rama <code>pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt;</code> desde <code>origin/main</code></td></tr>
     <tr><td>Tarea de solo lectura</td><td>Worktree recomendado</td></tr>
     <tr><td>Escritura de un solo archivo con evidencia de concurrencia</td><td>Worktree recomendado; quedarse en el checkout compartido exige verify-branch-before-mutate antes de cada comando que modifica</td></tr>
     <tr><td>Trámites del PM (tickets, registros de memoria, CHANGELOG)</td><td><strong>Nunca aislar</strong> &mdash; permanece en el checkout compartido</td></tr>
     <tr><td>Cambio trivial de un solo archivo, sin evidencia de concurrencia</td><td>Checkout compartido con la disciplina existente</td></tr>
   </tbody></table>
 
-  <p><strong>La variante de aterrizaje (sync skill v1.9.0)</strong> funciona así: crea el worktree como un directorio hermano fuera del repositorio (<code>git worktree add ../&lt;repo-name&gt;-worktrees/&lt;slug&gt; -b pr/&lt;YYYYMMDD&gt;-&lt;slug&gt; origin/main</code>), ejecuta <code>bun install</code> allí, hace todas las escrituras dentro, y escribe el cuerpo del PR en <code>$(git rev-parse --git-dir)/sync-pr-body.md</code> &mdash; dentro de un worktree eso resuelve al directorio git privado del worktree, así que las sesiones concurrentes nunca colisionan. Ejecuta <code>bun scripts/dev-sync.ts</code> desde la raíz del worktree (el guarda de CWD se ancla a la copia propia del script, que cada worktree posee completa) y elimina el worktree después de abrir el PR. El checkout compartido no se toca durante la sesión.</p>
+  <p><strong>La variante de aterrizaje</strong> funciona así: crea el worktree como un directorio hermano fuera del repositorio (<code>git worktree add ../&lt;repo-name&gt;-worktrees/&lt;slug&gt; -b pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt; origin/main</code>), ejecuta <code>bun install</code> allí, hace todas las escrituras dentro, y escribe el cuerpo del PR en <code>$(git rev-parse --git-dir)/sync-pr-body.md</code> &mdash; dentro de un worktree eso resuelve al directorio git privado del worktree, así que las sesiones concurrentes nunca colisionan. Ejecuta <code>bun scripts/dev-sync.ts</code> desde la raíz del worktree (el guarda de CWD se ancla a la copia propia del script, que cada worktree posee completa) y elimina el worktree después de abrir el PR. El checkout compartido no se toca durante la sesión.</p>
 
   <p><strong>Recuperación cuando una sesión ajena voltea el checkout en pleno vuelo</strong> &mdash; cinco pasos:</p>
   <ol>
     <li>No restaures por la fuerza: nada de <code>git checkout -f</code>, nada de <code>git reset --hard</code>, no repunteres la rama de otra sesión, no borres archivos untracked ajenos.</li>
     <li>Guarda en stash la suciedad ajena solo si bloquea un checkout necesario &mdash; acotado y con nombre (<code>git stash push -m "foreign-&lt;session&gt;-&lt;date&gt;" -- &lt;paths&gt;</code>); de lo contrario déjala intacta.</li>
     <li>Deja los commits ajenos en paz: la rama y los commits de otra sesión no son nuestro rebase, reset ni delete.</li>
-    <li>Vuelve a crear la rama desde <code>origin/main</code>: <code>git fetch origin &amp;&amp; git checkout -b pr/&lt;YYYYMMDD&gt;-&lt;slug&gt;-retry origin/main</code>, y reaplica tu propio trabajo en staging.</li>
+    <li>Vuelve a crear la rama desde <code>origin/main</code>: <code>git fetch origin &amp;&amp; git checkout -b pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt;-retry origin/main</code>, y reaplica tu propio trabajo en staging.</li>
     <li>Reporta la colisión en el informe de tarea y en el bloque de memoria de la sesión (quién volteó, cuándo se detectó, qué se guardó en stash).</li>
   </ol>
 
@@ -593,7 +593,7 @@ git log --oneline</code></pre>
 
   <p>En el harness de IA, también se pueden definir hooks a nivel de herramienta. Por ejemplo, los Claude Code hooks pueden activar scripts cuando un agente de IA intenta editar un archivo, proporcionando una capa adicional de cumplimiento más allá de lo que ofrecen los Git hooks.</p>
 
-  <p>Dicho de forma sencilla, los hooks a nivel de herramienta son <strong>dispositivos de seguridad automáticos</strong> para el agente de IA. Intervienen justo en el momento en que el agente está a punto de editar un archivo o llamar a otro agente, detectando los problemas antes de que crezcan. El <code>.claude/settings.json</code> de este workspace registra realmente los siguientes hooks de herramienta (a fecha de 2026-08-24).</p>
+  <p>Dicho de forma sencilla, los hooks a nivel de herramienta son <strong>dispositivos de seguridad automáticos</strong> para el agente de IA. Intervienen justo en el momento en que el agente está a punto de editar un archivo o llamar a otro agente, detectando los problemas antes de que crezcan. El <code>.claude/settings.json</code> de este workspace registra realmente los siguientes hooks de herramienta (a fecha de 2026-12-14).</p>
 
   <table>
     <thead>
@@ -605,6 +605,16 @@ git log --oneline</code></pre>
     </thead>
     <tbody>
       <tr>
+        <td><code>delete-guard.ts</code></td>
+        <td>PreToolUse &middot; Bash</td>
+        <td><strong>Guarda de borrado recursivo</strong> &mdash; detecta un borrado recursivo (<code>rm -r</code>, <code>trash</code>) dirigido dentro del workspace y pide confirmación antes de ejecutarlo.</td>
+      </tr>
+      <tr>
+        <td><code>orca-model-gate.ts</code></td>
+        <td>PreToolUse &middot; Bash</td>
+        <td><strong>Comprobación de modelo en el despacho Orca</strong> &mdash; verifica que el comando de lanzamiento de un agente Orca indique <code>--model</code> (y <code>--effort</code>).</td>
+      </tr>
+      <tr>
         <td><code>gateguard-fact-force.ts</code></td>
         <td>PreToolUse &middot; Edit/Write/MultiEdit</td>
         <td><strong>Puerta de verificación previa</strong> &mdash; antes de cualquier edición de archivo, comprueba dónde se usa el archivo y verifica los hechos detrás del cambio.</td>
@@ -613,6 +623,11 @@ git log --oneline</code></pre>
         <td><code>agent-model-gate.ts</code></td>
         <td>PreToolUse &middot; Agent</td>
         <td><strong>Imposición del nivel de modelo</strong> &mdash; comprueba que los agentes despachados usen el nivel de modelo (High/Medium/Low) adecuado para la dificultad de la tarea.</td>
+      </tr>
+      <tr>
+        <td><code>pm-dispatch-gate.ts</code></td>
+        <td>PreToolUse &middot; Agent</td>
+        <td><strong>Puerta de despacho del PM</strong> &mdash; comprueba que el despacho pase por la puerta del PM y lleve el registro de autorización necesario.</td>
       </tr>
       <tr>
         <td><code>post-write-lifecycle-check.ts</code></td>
@@ -628,6 +643,11 @@ git log --oneline</code></pre>
         <td><code>git config core.hooksPath .githooks</code></td>
         <td>SessionStart / WorktreeCreate</td>
         <td><strong>Conexión de los Git hooks</strong> &mdash; cuando arranca una sesión o un worktree, apunta Git a la carpeta <code>.githooks</code> para que Git hooks como pre-commit funcionen siempre.</td>
+      </tr>
+      <tr>
+        <td><code>pm-role-bootstrap.ts</code></td>
+        <td>SessionStart</td>
+        <td><strong>Arranque del rol de PM</strong> &mdash; inyecta el recordatorio de leer AGENTS.md y <code>agents/pm.md</code> antes de la primera respuesta, y deja la marca de sesión.</td>
       </tr>
     </tbody>
   </table>
@@ -770,7 +790,7 @@ git add agents/my-agent.md
 <button type="button" class="copy-btn">Copiar</button>
 </div>
 
-  <h2 id="standards-operations">Estándares operativos: instrucciones ligeras, propiedad clara y cambios mediante PR</h2><p>AGENTS.md es un despachador ligero, no una copia de todas las reglas. Conserva solo límites esenciales y enlaces; mantén la gobernanza detallada en documentos de fuente única. Distingue la propiedad de skills entre estándares L0, plantillas L1 y variantes L2, y trata las instantáneas de entrega de proyectos L3 como resultados de despliegue que no se sincronizan automáticamente.</p><p>Crea ramas con <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code>. Los cambios generados por <code>/sync</code> también requieren revisión por PR, verificación de CI y fusión.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea del proyecto L3 → PR"><title>AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea del proyecto L3 → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea del proyecto L3 → PR</text></svg></div><div class="keypoints"><div class="kp-title">Lista de verificación</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
+  <h2 id="standards-operations">Estándares operativos: instrucciones ligeras, propiedad clara y cambios mediante PR</h2><p>AGENTS.md es un despachador ligero, no una copia de todas las reglas. Conserva solo límites esenciales y enlaces; mantén la gobernanza detallada en documentos de fuente única. Distingue la propiedad de skills entre estándares L0, plantillas L1 y variantes L2, y trata las instantáneas de entrega de proyectos L3 como resultados de despliegue que no se sincronizan automáticamente.</p><p>Crea ramas con <code>pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt;</code>. Los cambios generados por <code>/sync</code> también requieren revisión por PR, verificación de CI y fusión.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea del proyecto L3 → PR"><title>AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea del proyecto L3 → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea del proyecto L3 → PR</text></svg></div><div class="keypoints"><div class="kp-title">Lista de verificación</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
   <div class="chapter-nav">
     <a href="../ch13/13_Building_Agent_Team_es.html" class="prev">
       <div class="dir">&larr; Capítulo anterior</div>

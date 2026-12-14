@@ -691,6 +691,8 @@ bun scripts/agent-verify.ts</code></pre>
 
   <p>The following is the complete content of <code>agents/summarizer.md</code>. Use it as-is or adapt it to your needs.</p>
 
+  <p><strong>Check handoff names:</strong> list only agents that exist in the same project under <code>handoff_to</code>/<code>handoff_from</code>. The example's <code>research</code> and <code>source-verifier</code> are co-deck agents; <code>data-analyst</code> exists only in co-consult. When you carry the example into another variant, rename the entries to that project's agents; a name that does not exist is a dangling reference error in Check 13 of <code>scripts/agent-lifecycle-audit.ts</code>.</p>
+
   <div class="code-block">
 <pre><code>---
 name: summarizer
@@ -717,9 +719,9 @@ handoff_to:
   - html-build
 handoff_from:
   - research
-  - data-analyst
+  - source-verifier
 lifecycle:
-  phase: review
+  phase: development
   created: "2026-08-24"
   last_updated: "2026-08-24"
   governance: docs/lifecycle/agents/summarizer.md

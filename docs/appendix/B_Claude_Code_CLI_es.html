@@ -166,7 +166,7 @@
 
   <h3>Requisitos previos</h3>
   <ul>
-    <li><strong>Node.js 18 o superior</strong> &mdash; el Claude Code CLI funciona sobre Node.js</li>
+    <li><strong>Node.js 18 o superior</strong> &mdash; el instalador nativo no lo necesita; solo hace falta para instalar con npm</li>
     <li><strong>Autenticación compatible</strong> &mdash; Usa un plan de pago compatible, una cuenta de organización, Console o un proveedor de nube compatible. <a href="https://code.claude.com/docs/en/setup#authenticate" target="_blank" rel="noopener noreferrer">Claude Code authentication</a></li>
     <li><strong>Una app de terminal</strong> &mdash; macOS Terminal, Windows PowerShell, Linux Bash, etc.</li>
   </ul>
@@ -204,7 +204,7 @@
 <pre><code>claude --version</code></pre>
 <button type="button" class="copy-btn">Copiar</button>
 </div>
-        <p><strong>Resultado esperado:</strong> se muestra el número de versión de Claude Code (por ejemplo, <code>1.0.x</code>). Si da un error, repite el paso 2.</p>
+        <p><strong>Resultado esperado:</strong> se muestra el número de versión de Claude Code (2.x.x o superior, o el valor que reporte esta instalación). Si da un error, repite el paso 2.</p>
       </div>
     </div>
 
@@ -421,7 +421,7 @@ Ctrl + C</code></pre>
         <tr>
           <td><code>/model</code></td>
           <td>Cambiar el modelo en uso</td>
-          <td><code>/model claude-sonnet-5</code></td>
+          <td><code>/model sonnet</code></td>
         </tr>
         <tr>
           <td><code>/cost</code></td>
@@ -457,10 +457,10 @@ Ctrl + C</code></pre>
   <p>Cambia el modelo de Claude usado en la sesión actual. La lista de modelos disponibles depende de tu nivel de suscripción de Claude:</p>
   <div class="code-block">
 <pre><code># Cambiar al modelo Sonnet (rápido y eficiente en costo)
-/model claude-sonnet-5
+/model sonnet
 
-# Cambiar al modelo Opus (el más potente, mayor costo)
-/model claude-opus-5</code></pre>
+# Cambiar al modelo Opus (nivel superior, mayor costo)
+/model opus</code></pre>
 <button type="button" class="copy-btn">Copiar</button>
 </div>
 
@@ -531,7 +531,7 @@ Ctrl + C</code></pre>
         <div class="prompt-box">
           <div class="prompt-text">Genera el design_spec.md de este proyecto</div>
         </div>
-        <p>Claude Code despacha al agente <code>design</code> a través de la puerta de enlace del PM y realiza la tarea.</p>
+        <p>Claude Code despacha al agente <code>design</code> a través de la puerta de enlace del PM &mdash; ese agente pertenece a una variante como co-deck y no existe en <code>agents/</code> del workspace raíz.</p>
       </div>
     </div>
   </div>

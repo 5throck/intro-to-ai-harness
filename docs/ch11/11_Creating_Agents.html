@@ -691,6 +691,8 @@ bun scripts/agent-verify.ts</code></pre>
 
   <p>다음은 <code>agents/summarizer.md</code>의 전체 내용 예시입니다. 이 예시를 그대로 사용해도 되고, 필요에 맞게 수정해도 됩니다.</p>
 
+  <p><strong>핸드오프 이름 확인:</strong> <code>handoff_to</code>/<code>handoff_from</code>에는 같은 프로젝트에 실제로 존재하는 에이전트만 적습니다. 예시의 <code>research</code>·<code>source-verifier</code>는 co-deck 에이전트이고 <code>data-analyst</code>는 co-consult에만 있습니다. 예시를 다른 변형으로 옮길 때는 그 프로젝트의 에이전트 이름으로 바꾸고, 없는 이름을 적으면 <code>scripts/agent-lifecycle-audit.ts</code>의 Check 13이 dangling 참조 오류로 잡습니다.</p>
+
   <div class="code-block">
 <pre><code>---
 name: summarizer
@@ -717,9 +719,9 @@ handoff_to:
   - html-build
 handoff_from:
   - research
-  - data-analyst
+  - source-verifier
 lifecycle:
-  phase: review
+  phase: development
   created: "2026-08-24"
   last_updated: "2026-08-24"
   governance: docs/lifecycle/agents/summarizer.md

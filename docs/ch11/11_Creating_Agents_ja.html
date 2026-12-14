@@ -686,6 +686,8 @@ bun scripts/agent-verify.ts</code></pre>
 
   <p>以下は<code>agents/summarizer.md</code>の全文例です。そのまま使ってもよいですし、必要に応じて修正してもかまいません。</p>
 
+  <p><strong>ハンドオフ名の確認:</strong> <code>handoff_to</code>/<code>handoff_from</code>には、同じプロジェクトに実在するエージェントだけを書きます。例の<code>research</code>と<code>source-verifier</code>はco-deckのエージェントで、<code>data-analyst</code>はco-consultにのみ存在します。例を別の変種へ移すときはそのプロジェクトのエージェント名に置き換えます。存在しない名前は<code>scripts/agent-lifecycle-audit.ts</code>のCheck 13でdangling参照エラーになります。</p>
+
   <div class="code-block">
 <pre><code>---
 name: summarizer
@@ -712,9 +714,9 @@ handoff_to:
   - html-build
 handoff_from:
   - research
-  - data-analyst
+  - source-verifier
 lifecycle:
-  phase: review
+  phase: development
   created: "2026-08-24"
   last_updated: "2026-08-24"
   governance: docs/lifecycle/agents/summarizer.md

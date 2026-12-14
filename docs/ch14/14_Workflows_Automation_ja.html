@@ -280,19 +280,19 @@
   <div class="note">
     <p><strong>/syncの追加安全ゲート</strong>（2026-09-09時点）&mdash; 上記の5ステップに加えて、パイプライン内で以下のチェックが自動的に実行されます。ユーザーは通常、プロンプトが表示されたら答えるだけで大丈夫です。</p>
     <ul>
-      <li><strong>言語ゲート</strong> &mdash; コミットメッセージとPRタイトルが英語ルールに合っているか検査します。2026-09からは、Markdownだけでなく<code>.yaml</code>/<code>.yml</code>ファイルも検査対象です（<code>validate-md-language.ts</code> v1.9.0）。</li>
+      <li><strong>言語ゲート</strong> &mdash; コミットメッセージとPRタイトルが英語ルールに合っているか検査します。2026-09からは、Markdownだけでなく<code>.yaml</code>/<code>.yml</code>ファイルも検査対象です（<code>validate-md-language.ts</code>）。</li>
       <li><strong>CHANGELOGゲート</strong> &mdash; <code>dev-sync</code>のステップ3で<code>CHANGELOG.md</code>の<code>[Unreleased]</code>セクションに項目があるか検査し、空の場合は同期を中断します（FATAL）。項目がない場合は、先に<code>/changelog</code>で追加してから再実行してください。</li>
       <li><strong>スペックレジストリチェック</strong> &mdash; <code>audit.ts --spec-check</code>: 今回の作業が<code>docs/specs/registry.json</code>に登録された設計ドキュメント（スペック）と紐付いているか確認し、なければ同期を中断します（FATAL）。タイポ修正などの軽微な変更は、例外コードE1〜E5（<code>--spec-exempt</code>または<code>SYNC_SPEC_EXEMPT</code>）で免除できます。</li>
       <li><strong>ガバナンス反映ゲート（ADR-0059）</strong> &mdash; 変更内容が関連するADR（設計決定記録）と紐付いているか検査します。</li>
       <li><strong>型チェックゲート</strong> &mdash; <code>dev-sync</code> の3.95bステップで、<code>scripts/</code> を対象とする <code>tsc --noEmit</code> を実行する <code>scripts/typecheck.ts</code> を動かし、<code>scripts/helpers/typecheck-baseline.json</code> のエラーゼロ基準と比較します。新しい型エラーがあれば同期は中断されます（FATAL）。</li>
-      <li><strong>スキルグラフゲート（ADR-0060）</strong> &mdash; スキル間の依存関係グラフを作成・検証し、循環参照などの問題を早期に発見します。audit.ts v2.30.0（改正9）以降は、コミット済みの <code>docs/skill-graph.json</code> もソースと再照合し、ドリフトがあれば失敗します。その場合は <code>bun scripts/generate-skill-graph.ts</code> を実行し、再生成したプロジェクションをコミットしてください。</li>
+      <li><strong>スキルグラフゲート（ADR-0060）</strong> &mdash; スキル間の依存関係グラフを作成・検証し、循環参照などの問題を早期に発見します。audit.ts は、コミット済みの <code>docs/skill-graph.json</code> もソースと再照合し、ドリフトがあれば失敗します。その場合は <code>bun scripts/generate-skill-graph.ts</code> を実行し、再生成したプロジェクションをコミットしてください。</li>
       <li><strong>アップグレード網羅性ゲート（ADR-0073）</strong> &mdash; <code>audit.ts</code> が <code>check-upgrade-coverage.ts --strict</code> を実行します。有効なテンプレートツリーのすべてのファイルが <code>lib/upgrade-policy.ts</code> で解決可能なアップグレード分類を維持しているかを検査し、テンプレートの変更がプロジェクトアップグレードから静かに漏れることを防ぎます。</li>
       <li><strong>デザインlintゲート</strong> &mdash; スキーマが有効化した場所（<code>docs/workspace-schema.json</code> の <code>designLint:</code> ブロック）では、UIソースファイルがデザイントークンではなく生の色値をハードコードすると失敗します。ルートを設定していないプロジェクトはスキップされます。</li>
       <li><strong>セッション証拠スキルレビュー</strong>（非致命的）&mdash; セッションログ <code>memory/YYYY-MM-DD.md</code> の <code>## Skills Used</code> セクションを読み、観測結果を <code>memory/skill-review/YYYY-MM-DD.md</code> に追記します。実際のセッション証拠からスキルの問題を見つけるための仕組みです。</li>
       <li><strong>VERSION_MANIFEST再生成</strong> &mdash; <code>docs/VERSION_MANIFEST.md</code>のバージョン一覧を最新状態で作り直します。</li>
       <li><strong>依存関係監査ゲート</strong> &mdash; <code>scripts/dependency-audit.ts</code> がCIのインライン <code>bun audit</code> 重大度フィルタを置き換え、high/criticalのアドザーリが1つでもあれば失敗します。レビュー済みの例外は <code>.github/dependency-waivers.toml</code> の <code>[[waiver]]</code> エントリとして記録します（advisory、package、version、scope、reason、decided_by、revisit_by &mdash; 7フィールドすべて必須）。<code>revisit_by</code> の日付が過ぎている場合や、対象アドザーリが監査結果に現れないワイバーは実行を失敗させます。ワイバーは最後の手段です &mdash; まず範囲内のバージョン更新でアドザーリを解消し、修正経路が本当にない場合だけワイバーを残します（2026-11-28 のワイバー・ドクトリン、設計 <code>2026-11-28-dependency-waiver-doctrine-design.md</code>）。<code>decided_by</code> には文章ではなく意思決定記録のid（DEC-/T-）を引用し、監査で消費できるロックファイルがないリポジトリは失敗の代わりに <code>NOT-APPLICABLE</code> を報告して終了コード0で終わります（2026-11-26）。</li>
-      <li><strong>docsフォルダマニフェストゲート（audit.ts v2.48.0）</strong> &mdash; <code>validate-doc-folder.ts --workspace</code> が、<code>docs/</code> のトップレベル項目がすべて <code>docs/README.md</code> のマニフェストに登録済みか検査します。フォルダの乱造は監査失敗になります（ワークスペースルートのみ）。</li>
-      <li><strong>docsディープリンクゲート（audit.ts v2.48.2）</strong> &mdash; 相対リンクゲートは <code>validate-docs-links.ts --all</code> を強制するようになりました。<code>docs/</code> の全サブディレクトリ（adr/、designs/、architecture/、governance/）を走査し、壊れたディープリンクがあれば監査が失敗します。</li>
+      <li><strong>docsフォルダマニフェストゲート</strong> &mdash; <code>validate-doc-folder.ts --workspace</code> が、<code>docs/</code> のトップレベル項目がすべて <code>docs/README.md</code> のマニフェストに登録済みか検査します。フォルダの乱造は監査失敗になります（ワークスペースルートのみ）。</li>
+      <li><strong>docsディープリンクゲート</strong> &mdash; 相対リンクゲートは <code>validate-docs-links.ts --all</code> を強制するようになりました。<code>docs/</code> の全サブディレクトリ（adr/、designs/、architecture/、governance/）を走査し、壊れたディープリンクがあれば監査が失敗します。</li>
       <li><strong>スキルグラフスキーマv2</strong> &mdash; 2026-10からコミットされるグラフ（<code>docs/skill-graph.json</code>）はスキーマv2を使用します。ノードidはスコープ込み（<code>skill:&lt;scope&gt;/&lt;name&gt;</code>、例: <code>skill:co-abap/abap-dev</code>）で、ドリフトゲートがグラフを再導出して不一致を検出します。</li>
     </ul>
   </div>
@@ -318,21 +318,21 @@
   <p><strong>分離が必要な場合</strong> &mdash; 次のいずれか一つでも当てはまれば同時性の証拠です。共有ツリーがdirty（<code>git status --porcelain</code>が空でない）、共有チェックアウトが<code>main</code>にない、開いているPRが存在する。PMはディスパッチ時に確認して結果をタスクブリーフに記し、スペシャリストは開始時に再確認してタスク報告に記します。</p>
 
   <table><thead><tr><th>タスクの形</th><th>ルール</th></tr></thead><tbody>
-    <tr><td>同時性の証拠がある複数ファイルの書き込みバッチ</td><td><strong>worktree必須</strong> &mdash; <code>origin/main</code>から<code>pr/&lt;YYYYMMDD&gt;-&lt;slug&gt;</code>ブランチを作成</td></tr>
+    <tr><td>同時性の証拠がある複数ファイルの書き込みバッチ</td><td><strong>worktree必須</strong> &mdash; <code>origin/main</code>から<code>pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt;</code>ブランチを作成</td></tr>
     <tr><td>読み取り専用タスク</td><td>worktree推奨</td></tr>
     <tr><td>同時性の証拠がある単一ファイルの書き込み</td><td>worktree推奨。共有チェックアウトに留まる場合は、変更を伴うコマンドの前に必ずverify-branch-before-mutateが必要</td></tr>
     <tr><td>PMの事務作業（チケット移動、メモリログ、CHANGELOG）</td><td><strong>決して分離しない</strong> &mdash; 共有チェックアウトにそのまま</td></tr>
     <tr><td>自明な単一ファイル変更、同時性の証拠なし</td><td>既存の規律とともに共有チェックアウトを使用</td></tr>
   </tbody></table>
 
-  <p><strong>ランディング変種（syncスキル v1.9.0）</strong>は次のように動きます。リポジトリの外の兄弟ディレクトリとしてworktreeを作り（<code>git worktree add ../&lt;repo-name&gt;-worktrees/&lt;slug&gt; -b pr/&lt;YYYYMMDD&gt;-&lt;slug&gt; origin/main</code>）、そこで<code>bun install</code>を実行し、すべての書き込みをその中で行い、PR本文は<code>$(git rev-parse --git-dir)/sync-pr-body.md</code>に書きます。worktreeの中ではこれはworktree専用のgit dirに解決されるため、同時セッションどうしが衝突することはありません。<code>bun scripts/dev-sync.ts</code>はworktreeルートから実行し（CWDガードはスクリプト自身のコピーを基準に合わせ、すべてのworktreeがそのコピーを完全に所有します）、PRが開かれた後にworktreeを削除します。セッション中、共有チェックアウトには決して触れません。</p>
+  <p><strong>ランディング変種</strong>は次のように動きます。リポジトリの外の兄弟ディレクトリとしてworktreeを作り（<code>git worktree add ../&lt;repo-name&gt;-worktrees/&lt;slug&gt; -b pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt; origin/main</code>）、そこで<code>bun install</code>を実行し、すべての書き込みをその中で行い、PR本文は<code>$(git rev-parse --git-dir)/sync-pr-body.md</code>に書きます。worktreeの中ではこれはworktree専用のgit dirに解決されるため、同時セッションどうしが衝突することはありません。<code>bun scripts/dev-sync.ts</code>はworktreeルートから実行し（CWDガードはスクリプト自身のコピーを基準に合わせ、すべてのworktreeがそのコピーを完全に所有します）、PRが開かれた後にworktreeを削除します。セッション中、共有チェックアウトには決して触れません。</p>
 
   <p><strong>別セッションが実行中にチェックアウトを切り替えたときの復旧</strong> &mdash; 5ステップ:</p>
   <ol>
     <li>強制復元をしない: <code>git checkout -f</code>、<code>git reset --hard</code>、別セッションのブランチの付け替え、他人のuntrackedファイルの削除を行いません。</li>
     <li>他人のdirty状態は、必要なチェックアウトを妨げるときだけstashします。範囲を限定して名前を付け（<code>git stash push -m "foreign-&lt;session&gt;-&lt;date&gt;" -- &lt;paths&gt;</code>）、それ以外では触れません。</li>
     <li>他人のコミットはそのままにします。別セッションのブランチとコミットは、こちらがrebase・reset・deleteする対象ではありません。</li>
-    <li><code>origin/main</code>からブランチを作り直します。<code>git fetch origin &amp;&amp; git checkout -b pr/&lt;YYYYMMDD&gt;-&lt;slug&gt;-retry origin/main</code>を実行し、自分のstaged作業を再適用します。</li>
+    <li><code>origin/main</code>からブランチを作り直します。<code>git fetch origin &amp;&amp; git checkout -b pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt;-retry origin/main</code>を実行し、自分のstaged作業を再適用します。</li>
     <li>衝突をタスク報告とセッションメモリブロックに記録します（誰が切り替えたか、いつ検知したか、何をstashしたか）。</li>
   </ol>
 
@@ -593,7 +593,7 @@ git log --oneline</code></pre>
 
   <p>AIハーネスでは、フックはツールレベルでも定義できます。例えば、Claude Codeのフックは、AIエージェントがファイルを編集しようとした時にスクリプトをトリガーでき、Gitフック以上の追加の強制レイヤーを提供します。</p>
 
-  <p>簡単に言えば、ツールレベルのフックはAIエージェントのための<strong>自動安全装置</strong>です。エージェントがファイルを編集しようとする瞬間や、別のエージェントを呼び出す瞬間に割り込んで、問題が大きくなる前に捕まえます。実際にこのワークスペースの<code>.claude/settings.json</code>には、以下のようなツールフックが登録されています（2026-08-24時点）。</p>
+  <p>簡単に言えば、ツールレベルのフックはAIエージェントのための<strong>自動安全装置</strong>です。エージェントがファイルを編集しようとする瞬間や、別のエージェントを呼び出す瞬間に割り込んで、問題が大きくなる前に捕まえます。実際にこのワークスペースの<code>.claude/settings.json</code>には、以下のようなツールフックが登録されています（2026-12-14時点）。</p>
 
   <table>
     <thead>
@@ -605,6 +605,16 @@ git log --oneline</code></pre>
     </thead>
     <tbody>
       <tr>
+        <td><code>delete-guard.ts</code></td>
+        <td>PreToolUse &middot; Bash</td>
+        <td><strong>再帰削除ガード</strong> &mdash; ワークスペース内を対象とする再帰削除（<code>rm -r</code>、<code>trash</code>）を実行前に検出して確認を求めます。</td>
+      </tr>
+      <tr>
+        <td><code>orca-model-gate.ts</code></td>
+        <td>PreToolUse &middot; Bash</td>
+        <td><strong>Orcaディスパッチのモデル確認</strong> &mdash; Orcaエージェント起動コマンドに<code>--model</code>（および<code>--effort</code>）が指定されているか検査します。</td>
+      </tr>
+      <tr>
         <td><code>gateguard-fact-force.ts</code></td>
         <td>PreToolUse &middot; Edit/Write/MultiEdit</td>
         <td><strong>事前検証ゲート</strong> &mdash; ファイルを編集する前に、そのファイルが使われている場所と変更の事実関係を先に確認します。</td>
@@ -613,6 +623,11 @@ git log --oneline</code></pre>
         <td><code>agent-model-gate.ts</code></td>
         <td>PreToolUse &middot; Agent</td>
         <td><strong>モデル等級の強制</strong> &mdash; エージェントを呼び出す際に、タスクの難易度に合ったモデル等級（High/Medium/Low）を使っているか検査します。</td>
+      </tr>
+      <tr>
+        <td><code>pm-dispatch-gate.ts</code></td>
+        <td>PreToolUse &middot; Agent</td>
+        <td><strong>PMディスパッチゲート</strong> &mdash; PMゲートウェイ経由のディスパッチか、必要な権限付与の記録があるかを検査します。</td>
       </tr>
       <tr>
         <td><code>post-write-lifecycle-check.ts</code></td>
@@ -628,6 +643,11 @@ git log --oneline</code></pre>
         <td><code>git config core.hooksPath .githooks</code></td>
         <td>SessionStart / WorktreeCreate</td>
         <td><strong>Gitフックの接続</strong> &mdash; セッションやワークツリー（worktree）の開始時にGitフックフォルダ（<code>.githooks</code>）を接続し、pre-commitなどのGitフックが常に動くようにします。</td>
+      </tr>
+      <tr>
+        <td><code>pm-role-bootstrap.ts</code></td>
+        <td>SessionStart</td>
+        <td><strong>PM役割のブートストラップ</strong> &mdash; 最初の応答の前にAGENTS.mdと<code>agents/pm.md</code>を読むよう促す案内を注入し、セッションマーカーを残します。</td>
       </tr>
     </tbody>
   </table>
@@ -770,7 +790,7 @@ git add agents/my-agent.md
 <button type="button" class="copy-btn">コピー</button>
 </div>
 
-  <h2 id="standards-operations">運用標準：薄い指示、明確な所有権、PR による変更</h2><p>AGENTS.md はすべての規則を複製するファイルではなく、薄いディスパッチャである。重要な境界と参照先だけを置き、詳細なガバナンスは単一の正本に分ける。スキルは L0 標準、L1 テンプレート、L2 バリアントの所有権を区別し、L3 プロジェクトの配布スナップショットは自動同期されない配布結果として扱う。</p><p>ブランチは <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code> 形式で作成する。<code>/sync</code> による変更も必ず PR、CI 検証、マージを経る。</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクトのスナップショット → PR"><title>AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクトのスナップショット → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクトのスナップショット → PR</text></svg></div><div class="keypoints"><div class="kp-title">チェックリスト</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
+  <h2 id="standards-operations">運用標準：薄い指示、明確な所有権、PR による変更</h2><p>AGENTS.md はすべての規則を複製するファイルではなく、薄いディスパッチャである。重要な境界と参照先だけを置き、詳細なガバナンスは単一の正本に分ける。スキルは L0 標準、L1 テンプレート、L2 バリアントの所有権を区別し、L3 プロジェクトの配布スナップショットは自動同期されない配布結果として扱う。</p><p>ブランチは <code>pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt;</code> 形式で作成する。<code>/sync</code> による変更も必ず PR、CI 検証、マージを経る。</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクトのスナップショット → PR"><title>AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクトのスナップショット → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクトのスナップショット → PR</text></svg></div><div class="keypoints"><div class="kp-title">チェックリスト</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
   <div class="chapter-nav">
     <a href="../ch13/13_Building_Agent_Team_ja.html" class="prev">
       <div class="dir">&larr; 前の章</div>

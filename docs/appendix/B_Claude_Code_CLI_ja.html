@@ -166,7 +166,7 @@
 
   <h3>前提条件</h3>
   <ul>
-    <li><strong>Node.js 18以降</strong> &mdash; Claude Code CLIはNode.js環境で動作します</li>
+    <li><strong>Node.js 18以降</strong> &mdash; ネイティブインストーラーには不要で、npmでインストールする場合のみ必要です</li>
     <li><strong>対応する認証</strong> &mdash; 対応する有料プラン、組織アカウント、Console、または対応クラウド提供元を使用します。 <a href="https://code.claude.com/docs/en/setup#authenticate" target="_blank" rel="noopener noreferrer">Claude Code authentication</a></li>
     <li><strong>ターミナルアプリ</strong> &mdash; macOS Terminal、Windows PowerShell、Linux Bashなど</li>
   </ul>
@@ -204,7 +204,7 @@
 <pre><code>claude --version</code></pre>
 <button type="button" class="copy-btn">コピー</button>
 </div>
-        <p><strong>期待される結果:</strong> Claude Codeのバージョン番号が出力されます（例: <code>1.0.x</code>）。エラーが出た場合はステップ2をやり直してください。</p>
+        <p><strong>期待される結果:</strong> Claude Codeのバージョン番号が出力されます（2.x.x以降、またはこのインストールが表示する値）。エラーが出た場合はステップ2をやり直してください。</p>
       </div>
     </div>
 
@@ -421,7 +421,7 @@ Ctrl + C</code></pre>
         <tr>
           <td><code>/model</code></td>
           <td>使用モデルを変更</td>
-          <td><code>/model claude-sonnet-5</code></td>
+          <td><code>/model sonnet</code></td>
         </tr>
         <tr>
           <td><code>/cost</code></td>
@@ -457,10 +457,10 @@ Ctrl + C</code></pre>
   <p>現在のセッションで使用するClaudeモデルを変更します。利用可能なモデル一覧はClaudeのサブスクリプションレベルによって異なります:</p>
   <div class="code-block">
 <pre><code># Sonnetモデルに変更（高速・低コスト）
-/model claude-sonnet-5
+/model sonnet
 
-# Opusモデルに変更（最も強力・高コスト）
-/model claude-opus-5</code></pre>
+# Opusモデルに変更（上位グレード・高コスト）
+/model opus</code></pre>
 <button type="button" class="copy-btn">コピー</button>
 </div>
 
@@ -531,7 +531,7 @@ Ctrl + C</code></pre>
         <div class="prompt-box">
           <div class="prompt-text">このプロジェクトのdesign_spec.mdを作成して</div>
         </div>
-        <p>Claude CodeはPMゲートウェイを通じて <code>design</code> エージェントをディスパッチし、作業を実行します。</p>
+        <p>Claude CodeはPMゲートウェイを通じて <code>design</code> エージェントをディスパッチします &mdash; このエージェントはco-deckのようなバリアントプロジェクトに属し、ルートworkspaceの<code>agents/</code>にはありません。</p>
       </div>
     </div>
   </div>

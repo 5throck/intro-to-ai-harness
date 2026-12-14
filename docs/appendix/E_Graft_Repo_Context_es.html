@@ -51,7 +51,7 @@
        ============================================================ -->
   <h2 id="what-is-graft">1. Qué es trail</h2>
 
-  <p>trail analiza un repositorio y genera un grafo de pequeños nodos en markdown —uno por archivo— que explica qué hace cada archivo, qué símbolos define y quién los llama. Este grafo vive en un directorio <code>.trail/cache/</code> (los checkouts de la era graft que aún no han ejecutado <code>trail init</code> siguen usando <code>graft/</code>) y se mantiene sincronizado con el código a través de git a medida que evoluciona el proyecto.</p>
+  <p>trail analiza un repositorio y genera un grafo de pequeños nodos en markdown —uno por archivo— que explica qué hace cada archivo, qué símbolos define y quién los llama. Este grafo vive en un directorio <code>.trail/cache/</code> (los checkouts de la era graft que aún no han ejecutado <code>trail init</code> siguen usando <code>graft/</code>). Es una caché regenerable y no se confirma en git (<code>.gitignore</code>); las herramientas de consulta lo actualizan antes de responder, así que refleja tus últimas ediciones.</p>
 
   <div class="flow-box">
     grep solo te dice <strong>dónde aparece una cadena de texto</strong>. trail es un mapa ya construido que te dice <strong>dónde se define un concepto, cómo se comporta y quién lo usa</strong>. Es la diferencia entre recorrer una ciudad nueva calle por calle y que alguien ya te entregue el mapa.
@@ -232,8 +232,8 @@ trail callers formatCurrency --depth all</code></pre>
     </div>
     <div class="step">
       <div class="step-content">
-        <div class="step-label">Paso 4: Actualiza el grafo tras grandes cambios</div>
-        <p>Después de un cambio de código significativo, ejecuta <code>trail build</code> para poner el grafo al día.</p>
+        <div class="step-label">Paso 4: Actualizar normalmente no hace falta</div>
+        <p>Las herramientas de consulta actualizan el grafo antes de responder. Ejecuta <code>trail build</code> solo para una comprobación de frescura en CI o una regeneración grande.</p>
       </div>
     </div>
   </div>
@@ -243,7 +243,7 @@ trail callers formatCurrency --depth all</code></pre>
        ============================================================ -->
   <h2 id="build">6. Actualizar el grafo (trail build)</h2>
 
-  <p>El grafo de trail se genera de forma determinista y se puede actualizar de forma gratuita, sin necesidad de una clave de API de LLM. Después de un cambio de código grande —archivos nuevos, una refactorización mayor— reconstruye el grafo para mantenerlo al día.</p>
+  <p>El grafo de trail se genera de forma determinista y se puede actualizar de forma gratuita, sin necesidad de una clave de API de LLM. Las herramientas de consulta lo actualizan antes de responder, así que <code>trail build</code> normalmente no hace falta: úsalo de forma selectiva para la comprobación de frescura en CI (<code>trail build --check</code>) o para reconstruir la capa de significado tras un cambio grande.</p>
 
   <div class="code-block">
 <pre><code>trail build</code></pre>
@@ -251,7 +251,7 @@ trail callers formatCurrency --depth all</code></pre>
 </div>
 
   <div class="warn">
-    No es necesario ejecutar build después de cada pequeña edición. El grafo está bajo control de versiones junto con git; actualizarlo una vez tras un bloque de trabajo significativo es suficiente. Dos comandos relacionados: <code>trail check</code> comprueba conflictos entre cambios de la rama y aprendizajes guardados, y en un repositorio migrado con <code>trail init</code> hay que pasar <code>--dir .trail/cache</code> a <code>trail build</code> — el binario todavía usa el directorio por defecto de la era graft, <code>&lt;repo&gt;/graft</code>.
+    La caché no se versiona (<code>.gitignore</code>) y las herramientas de consulta la actualizan por ti, así que no hay nada que ejecutar tras una edición pequeña. Usa <code>trail build</code> para la comprobación de frescura en CI (<code>--check</code>) o una regeneración grande como <code>--deep</code>. No hay una opción para el directorio del grafo: pasa un directorio posicional solo cuando lo ejecutes fuera de la raíz del repositorio (el valor por defecto es <code>.</code>). <code>trail check</code> comprueba conflictos entre cambios de la rama y aprendizajes guardados.
   </div>
 
   <div class="note">

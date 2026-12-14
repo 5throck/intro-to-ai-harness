@@ -36,20 +36,15 @@
  <article class="reading">
   <div class="chapter-eyebrow">付録D</div>
   <h1>韓国オープンデータAPIキーの取得と設定 (DART · ECOS · KRX · KOSIS · 法制処 · 公共データポータル)</h1>
-  <p class="lead">この付録では、国別スコープの <strong>k-*</strong> スキルが利用する韓国の公共オープンデータAPI &mdash; 金融監督院のDART電子公示、韓国銀行経済統計システム（ECOS）、韓国取引所（KRX）データマーケットプレイス、法制処の国家法令情報センター、統計庁のKOSIS国家統計ポータル、公共データポータル（data.go.kr） &mdash; のキーを取得し、環境変数として設定する方法を説明します。</p>
+  <p class="lead">国別スコープの<strong>k-*</strong>スキルは、韓国の公共オープンデータAPIを呼び出して動作する。この付録では、DART、ECOS、KRX、国家法令情報センター、KOSIS、公共データポータルのキーをどこで発行し、どの環境変数に設定するか、発行手続きがサービスごとにどう違うかを扱う。設定後にcurlで呼び出しを確認する方法と、失敗したときに見る箇所もまとめる。</p>
   <p class="source-line">出典: <a href="https://opendart.fss.or.kr/intro/main.do" target="_blank" rel="noopener noreferrer">Open DART</a> · <a href="https://www.data.go.kr/" target="_blank" rel="noopener noreferrer">公共データポータル</a></p>
   <div class="keypoints">
-    <div class="kp-title">この付録で扱う内容</div>
+    <div class="kp-title">この付録で扱うこと</div>
     <ul>
-      <li>公共APIサービスと発行ポータルの一覧</li>
-      <li>DART電子公示APIキーの取得（即時発行）</li>
-      <li>ECOSキーの取得と公開デモキーの利用</li>
-      <li>KRXデータマーケットプレイスの管理者承認手続き</li>
-      <li>国家法令情報センターOC識別子の申請（1&ndash;2営業日）</li>
-      <li>KOSIS国家統計ポータルAPIキーの申請</li>
-      <li>公共データポータル（data.go.kr）のサービスキー取得とデータセット別利用申請</li>
-      <li><code>.env</code>への環境変数設定（Windows / macOS / Linux）</li>
-      <li>curlによる動作確認とトラブルシューティング</li>
+      <li>6つの公共APIの発行ポータルと承認手続きの違い</li>
+      <li>即時発行されるキーと営業日がかかる申請の区別</li>
+      <li><code>.env</code>に設定する環境変数名とOS別の設定方法</li>
+      <li>curlでの確認から失敗原因を切り分ける判断基準</li>
     </ul>
   </div>
 

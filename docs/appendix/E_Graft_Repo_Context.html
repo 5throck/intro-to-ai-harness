@@ -31,16 +31,14 @@
  <article class="reading">
   <div class="chapter-eyebrow">별첨 E</div>
   <h1>trail로 저장소 컨텍스트 탐색하기</h1>
-  <p class="lead">trail은 저장소를 미리 인덱싱해 둔 컨텍스트 그래프입니다. 코드를 이해하거나, 어디서 무엇을 고쳐야 할지 찾거나, 변경의 영향 범위를 파악할 때 grep이나 파일을 직접 여는 대신 trail에 먼저 물어보면 훨씬 적은 토큰으로 정확한 file:line 위치를 얻을 수 있습니다.</p>
+  <p class="lead">trail은 저장소를 미리 인덱싱해 둔 컨텍스트 그래프다. 이 부록은 코드를 읽기 전에 trail에 먼저 묻는 이유, ask·grep·skeleton·callers·map 다섯 명령이 각각 답하는 질문, 같은 정보를 MCP 도구로 얻는 방법, 코드를 바꾼 뒤 그래프를 갱신하는 절차를 다룬다.</p>
   <div class="keypoints">
-    <div class="kp-title">이 별첨에서 다루는 것</div>
+    <div class="kp-title">이 부록에서 다루는 것</div>
     <ul>
-      <li>trail이란 무엇이고 왜 필요한가</li>
-      <li>grep/파일 읽기 대신 trail을 먼저 써야 하는 이유</li>
-      <li>핵심 명령어 5가지 (ask, grep, skeleton, callers, map)</li>
-      <li>MCP 도구로 trail 사용하기 (지원 환경)</li>
-      <li>실전 워크플로우 예시</li>
-      <li>코드 변경 후 그래프 갱신하기</li>
+      <li>파일을 여는 대신 그래프에 먼저 묻는 이유</li>
+      <li>다섯 명령이 각각 답하는 질문의 종류</li>
+      <li>MCP 도구로 같은 정보를 얻는 경로</li>
+      <li>어떤 작업에 어떤 명령을 쓸지 가르는 기준</li>
     </ul>
   </div>
 

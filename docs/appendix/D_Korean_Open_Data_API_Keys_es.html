@@ -36,20 +36,15 @@
  <article class="reading">
   <div class="chapter-eyebrow">Apéndice D</div>
   <h1>Claves de API de datos abiertos de Corea (DART · ECOS · KRX · KOSIS · Ley · Portal de Datos Públicos)</h1>
-  <p class="lead">Este apéndice explica cómo obtener y configurar las credenciales de API de datos abiertos de Corea que usan los skills con alcance de país <strong>k-*</strong> &mdash; la divulgación electrónica DART del Servicio Financiero de Supervisión (금융감독원), el sistema de estadísticas ECOS del Banco de Corea, el Data Marketplace de KRX (Bolsa de Corea), el Centro Nacional de Información Legal (국가법령정보센터), el portal de estadísticas nacionales KOSIS (KOSTAT) y el Portal de Datos Públicos (data.go.kr).</p>
+  <p class="lead">Los skills con alcance de país <strong>k-*</strong> funcionan llamando a las API de datos abiertos públicas de Corea. Este apéndice cubre dónde se emiten las claves de DART, ECOS, KRX, el Centro Nacional de Información Legal, KOSIS y el Portal de Datos Públicos, en qué variable de entorno entra cada clave y en qué se diferencia la ruta de aprobación de cada servicio. También cubre cómo confirmar una llamada con curl después de la configuración y los puntos que se revisan cuando la llamada falla.</p>
   <p class="source-line">Fuente: <a href="https://opendart.fss.or.kr/intro/main.do" target="_blank" rel="noopener noreferrer">Open DART</a> · <a href="https://www.data.go.kr/" target="_blank" rel="noopener noreferrer">Portal de Datos Públicos</a></p>
   <div class="keypoints">
-    <div class="kp-title">Lo que cubre este apéndice</div>
+    <div class="kp-title">Qué cubre este apéndice</div>
     <ul>
-      <li>Panorama de los servicios públicos y sus portales</li>
-      <li>Obtención de la clave de DART (emisión inmediata)</li>
-      <li>Obtención de la clave de ECOS y uso de la clave de demostración pública</li>
-      <li>El proceso de aprobación administrativa del Data Marketplace de KRX</li>
-      <li>Solicitud del identificador OC del portal legal (1&ndash;2 días hábiles)</li>
-      <li>Solicitud de la clave del portal estadístico KOSIS</li>
-      <li>Obtención de la clave de servicio del Portal de Datos Públicos (data.go.kr) y solicitudes por conjunto de datos</li>
-      <li>Configuración de las claves en <code>.env</code> (Windows / macOS / Linux)</li>
-      <li>Verificación con curl y solución de problemas</li>
+      <li>Los portales de emisión y las vías de aprobación de las seis API públicas</li>
+      <li>Qué claves se emiten al instante y qué solicitudes tardan días hábiles</li>
+      <li>Los nombres de las variables de entorno en <code>.env</code> y su configuración por sistema operativo</li>
+      <li>Cómo distinguir la causa de un fallo a partir de la comprobación con curl</li>
     </ul>
   </div>
 

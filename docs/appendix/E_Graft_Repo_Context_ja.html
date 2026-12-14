@@ -31,16 +31,14 @@
  <article class="reading">
   <div class="chapter-eyebrow">付録E</div>
   <h1>trailでリポジトリコンテキストを探索する</h1>
-  <p class="lead">trailはリポジトリをあらかじめインデックス化したコンテキストグラフです。コードを理解したり、どこを修正すべきか探したり、変更の影響範囲を把握したりするとき、grepやファイルを直接開く代わりに先にtrailへ尋ねると、はるかに少ないトークンで正確なfile:line位置が得られます。</p>
+  <p class="lead">trailはリポジトリからあらかじめ構築したコンテキストグラフである。この付録では、コードを読む前にtrailへ先に問い合わせる理由、ask・grep・skeleton・callers・mapの5コマンドがそれぞれ答える問い、同じ情報をMCPツールで得る方法、コードを変更した後にグラフを更新する手順を扱う。</p>
   <div class="keypoints">
-    <div class="kp-title">この付録で扱う内容</div>
+    <div class="kp-title">この付録で扱うこと</div>
     <ul>
-      <li>trailとは何か、なぜ必要か</li>
-      <li>grep/ファイル直接読み込みより先にtrailを使うべき理由</li>
-      <li>主要コマンド5つ (ask, grep, skeleton, callers, map)</li>
-      <li>MCPツールとしてtrailを使う方法（対応環境）</li>
-      <li>実践ワークフローの例</li>
-      <li>コード変更後のグラフ更新</li>
+      <li>ファイルを開く前にグラフへ問い合わせる理由</li>
+      <li>5つのコマンドがそれぞれ答える問いの種類</li>
+      <li>MCPツールで同じ情報を得る経路</li>
+      <li>作業に応じてコマンドを選ぶ判断基準</li>
     </ul>
   </div>
 

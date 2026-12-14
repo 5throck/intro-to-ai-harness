@@ -26,8 +26,16 @@
 <main><article class="reading">
   <div class="chapter-eyebrow">Chapter 10</div>
   <h1>Chapter 10 · i18n Design and Content Quality</h1>
-  <p class="lead">Design internationalization as a product contract for language, country rules, formatting, and screen states—not as a pile of translated files.</p>
-  <div class="keypoints"><div class="kp-title">In this chapter</div><ul><li>Separate locales from country profiles</li><li>Translatable assets and SSOT</li><li>Layouts for length, format, and state</li><li>Parity validation and operations</li></ul></div>
+  <p class="lead">This chapter explains how to treat a multilingual screen as a product contract rather than a growing pile of translation files. It covers what a locale decides, what a country profile decides, and where wording and structure are kept. It ends with the criteria that show whether the same task can be finished in every language.</p>
+  <div class="keypoints">
+    <div class="kp-title">What this chapter covers</div>
+    <ul>
+      <li>What a locale changes on screen and what a country profile changes</li>
+      <li>Which items a translation tends to drop when wording and structure are kept in one place</li>
+      <li>What to settle in advance so a longer translation does not break the layout</li>
+      <li>How to check parity between languages by user task rather than sentence count</li>
+    </ul>
+  </div>
   <h2 id="scope">i18n is broader than a language switch</h2><p>Internationalization lets people complete the same product task across languages and regions. A locale affects words, dates, numbers, and ordering. A country profile affects regulations, currencies, data providers, and disclosure rules. Combining them makes a text change capable of changing business rules.</p><p>Think of a trip: a locale is the language and local notation on a guide; a country profile is the border rule and currency. They may be chosen together, but they have different owners and validation.</p><div class="diagram-frame">
   <svg viewBox="0 0 640 145" width="100%" role="img" aria-label="i18n is broader than a language switch">
     <title>i18n is broader than a language switch</title>

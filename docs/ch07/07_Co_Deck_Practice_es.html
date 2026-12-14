@@ -396,7 +396,7 @@
       <!-- Stage 1.5 -->
       <text x="24" y="292" font-size="9" font-weight="bold" style="fill:var(--accent-amber)">Stage 1.5 — Source Verifier (opcional)</text>
       <text x="24" y="306" font-size="9" style="fill:var(--text-dim)">source-verifier comprueba la accesibilidad de URL y la coincidencia de contenido.</text>
-      <text x="24" y="318" font-size="9" style="fill:var(--text-dim)">Produce un Trust Score; si baja del 70%, el proyecto se pausa.</text>
+      <text x="24" y="318" font-size="9" style="fill:var(--text-dim)">Menos del 90% o una fuente principal fallida exige nueva investigación.</text>
 
       <!-- Stage 2-3 -->
       <text x="24" y="340" font-size="9" font-weight="bold" style="fill:var(--accent-amber)">Stage 2-3 — Content</text>
@@ -443,7 +443,7 @@
   </div>
 
   <div class="note">
-    Las etapas 1.5, 3.5 y 4 son <strong>opcionales/automáticas</strong>. El usuario solo aprueba en el <strong>Gate 2 (aprobación del contenido)</strong> y en el <strong>Gate 5 (aprobación del PDF de muestra)</strong>. Las demás etapas avanzan con el PM despachando agentes automáticamente.
+    La verificación de Stage 1.5 y el trabajo de imágenes y diagramas de Stage 3.5 son opcionales. <strong>Stage 4 debe generar design_spec.md</strong>; la revisión Gate 3 es opcional. La aprobación del usuario es obligatoria en Gate 2 y Gate 5.
   </div>
 
   <h3>Entregables clave por etapa</h3>
@@ -460,7 +460,7 @@
       </li>
       <li>
         <strong>Stage 1.5 — Source Verifier (verificación de fuentes, opcional)</strong><br>
-        El agente <code>source-verifier</code> verifica la accesibilidad de las URL y la coincidencia de contenido de las fuentes recopiladas. Produce un Trust Score; si queda por debajo del 70%, el proyecto se detiene temporalmente.
+        El agente verifica la accesibilidad de las URL y la coherencia del contenido, y genera un Trust Score.
       </li>
       <li>
         <strong>Stage 2-3 — Content (storyline + mazo de diapositivas)</strong><br>
@@ -578,6 +578,10 @@
         <td><code>visual-heavy</code></td>
         <td>Estilo centrado en lo visual. Adecuado para presentaciones con muchas imágenes</td>
       </tr>
+      <tr>
+        <td><code>white-bubble</code></td>
+        <td>Estilo de burbujas blancas solo para el tema zen</td>
+      </tr>
     </tbody>
   </table>
 
@@ -666,7 +670,7 @@
         <td>Gate 1.5</td>
         <td>Tras el Stage 1.5</td>
         <td>Trust Score de source-verification.md</td>
-        <td>Muestra el Trust Score y avanza automáticamente si es del 70% o más</td>
+        <td>Menos del 90% o una fuente principal fallida exige nueva investigación.</td>
       </tr>
       <tr>
         <td>Gate 3</td>
@@ -688,7 +692,8 @@
   <ul>
     <li><strong>Gate 2:</strong> el usuario revisa el contenido de las diapositivas (estructura, textos de cada una, planes de imagen/diagramas) y «aprueba» explícitamente. Si pide cambios, esas partes se corrigen y se vuelve a solicitar la aprobación.</li>
     <li><strong>Gate 5:</strong> el usuario revisa la maquetación del PDF de muestra (fuentes, márgenes, colores, colocación) y «aprueba» explícitamente. Si hay problemas de maquetación, se corrigen y se vuelve a pedir la aprobación.</li>
-    <li><strong>Gate 1.5:</strong> se supera automáticamente si el Trust Score es del 70% o más. Por debajo del 70%, el proyecto se detiene y el PM avisa al usuario.</li>
+    <li><strong>Gate 1.5:</strong> La política devuelve a investigación un resultado inferior al 90% o una fuente principal fallida y escala los casos no resueltos al PM tras dos reintentos.</li>
+    <li>El informe del agente clasifica 70–90% como precaución y describe la escalada cuando sigue por debajo del 70% tras dos reintentos. Comprueba la configuración y la decisión del PM.</li>
   </ul>
 
   <div class="warn">

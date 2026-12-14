@@ -396,7 +396,7 @@
       <!-- Stage 1.5 -->
       <text x="24" y="292" font-size="9" font-weight="bold" style="fill:var(--accent-amber)">Stage 1.5 — Source Verifier (optional)</text>
       <text x="24" y="306" font-size="9" style="fill:var(--text-dim)">The source-verifier checks URL accessibility and content consistency of the sources.</text>
-      <text x="24" y="318" font-size="9" style="fill:var(--text-dim)">It produces a Trust Score; below 70%, the project pauses.</text>
+      <text x="24" y="318" font-size="9" style="fill:var(--text-dim)">Below 90% or a failed core source triggers re-research.</text>
 
       <!-- Stage 2-3 -->
       <text x="24" y="340" font-size="9" font-weight="bold" style="fill:var(--accent-amber)">Stage 2-3 — Content</text>
@@ -443,7 +443,7 @@
   </div>
 
   <div class="note">
-    Stage 1.5, 3.5, and 4 are <strong>optional/automatic stages</strong>. The user approves only at <strong>Gate 2 (content approval)</strong> and <strong>Gate 5 (sample PDF approval)</strong>. All remaining Stages proceed with the PM dispatching agents automatically.
+    Stage 1.5 source verification and Stage 3.5 image and diagram work are optional. <strong>Stage 4 must produce design_spec.md</strong>; Gate 3 review is optional. User approval is mandatory at Gate 2 and Gate 5.
   </div>
 
   <h3>Key Deliverables per Stage</h3>
@@ -460,7 +460,7 @@
       </li>
       <li>
         <strong>Stage 1.5 — Source Verifier (source verification, optional)</strong><br>
-        The <code>source-verifier</code> agent verifies URL accessibility and content consistency of the collected sources. It produces a Trust Score; below 70%, the project pauses.
+        The agent checks URL accessibility and content consistency and produces a Trust Score.
       </li>
       <li>
         <strong>Stage 2-3 — Content (storyline + slide deck)</strong><br>
@@ -578,6 +578,10 @@
         <td><code>visual-heavy</code></td>
         <td>Visual-first style. Suited to image-rich presentations</td>
       </tr>
+      <tr>
+        <td><code>white-bubble</code></td>
+        <td>White bubble style for the zen theme only</td>
+      </tr>
     </tbody>
   </table>
 
@@ -666,7 +670,7 @@
         <td>Gate 1.5</td>
         <td>After Stage 1.5</td>
         <td>Trust Score in source-verification.md</td>
-        <td>Prints the Trust Score and proceeds automatically if it is 70% or higher</td>
+        <td>Below 90% or a failed core source triggers re-research.</td>
       </tr>
       <tr>
         <td>Gate 3</td>
@@ -688,7 +692,8 @@
   <ul>
     <li><strong>Gate 2:</strong> The user reviews the slide content (structure, per-slide text, image/diagram plans) and explicitly "approves." If changes are requested, those parts are revised and approval is requested again.</li>
     <li><strong>Gate 5:</strong> The user reviews the sample PDF's layout (fonts, margins, colors, placement) and explicitly "approves." If there are layout problems, they are fixed and approval is requested again.</li>
-    <li><strong>Gate 1.5:</strong> Passes automatically when the Trust Score is 70% or higher. Below 70%, the project halts and the PM notifies the user.</li>
+    <li><strong>Gate 1.5:</strong> The retry policy returns to research below 90% or when a core source fails, escalating unresolved cases to the PM after two retries.</li>
+    <li>The separate agent report classifies 70–90% as caution and describes escalation when the score remains below 70% after two retries. Check the active configuration and PM decision.</li>
   </ul>
 
   <div class="warn">

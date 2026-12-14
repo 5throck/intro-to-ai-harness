@@ -132,7 +132,7 @@
   <!-- ============================================================ -->
   <h2 id="setup-folder">フォルダのセットアップ</h2>
 
-  <p>インストール中に使用するスクリプトと設定ファイルを保存するための<strong>専用フォルダ</strong>を作成します。このフォルダは今後のすべての実践演習の拠点として機能します。</p>
+  <p>作業フォルダと別のsetup-repoを使います。 作業フォルダは自動では入力されません。</p>
 
   <h3>フォルダの作成</h3>
 
@@ -154,77 +154,11 @@
 </div>
   </div>
 
-  <p>このフォルダには、これ以降インストール検証スクリプト、設定ファイル、プロジェクトテンプレートが保存されます。フォルダの場所はいつでも変更できますが、このハンドブックでは上記のパスを参照標準として使用します。</p>
+  <p>検証ツールは別のsetup-repoにあり、このフォルダは実習ファイル用です。</p>
 
   <h3>フォルダ構造</h3>
 
-  <p>セットアップフォルダは以下の構造になります。現時点では空ですが、インストールを進めるにつれて各項目が設定されていきます。</p>
-
-  <div class="diagram-frame" style="max-width:700px;margin:24px auto;">
-    <svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="setupフォルダ構造図" style="width:100%;height:auto;">
-      <defs>
-        <marker id="arrowSetup" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
-        </marker>
-      </defs>
-
-      <!-- Root folder -->
-      <rect x="160" y="16" width="200" height="40" rx="8" fill="var(--accent)" stroke="none" opacity="0.9"/>
-      <text x="260" y="42" text-anchor="middle" font-size="14" font-weight="bold" style="fill:var(--text-inverse);font-family:var(--font-family);">setup/</text>
-
-      <!-- Branch lines -->
-      <line x1="210" y1="56" x2="210" y2="80" stroke="var(--accent)" stroke-width="1.5"/>
-      <line x1="260" y1="56" x2="260" y2="80" stroke="var(--accent)" stroke-width="1.5"/>
-      <line x1="310" y1="56" x2="310" y2="80" stroke="var(--accent)" stroke-width="1.5"/>
-      <line x1="360" y1="56" x2="360" y2="80" stroke="var(--accent)" stroke-width="1.5"/>
-
-      <!-- Sub items - Row 1 -->
-      <rect x="155" y="82" width="110" height="32" rx="6" fill="var(--bg-info)" stroke="var(--accent)" stroke-width="1.2"/>
-      <text x="210" y="103" text-anchor="middle" font-size="11" style="fill:var(--text);font-family:var(--font-family);">scripts/</text>
-
-      <rect x="205" y="82" width="110" height="32" rx="6" fill="var(--bg-info)" stroke="var(--accent)" stroke-width="1.2"/>
-      <text x="260" y="103" text-anchor="middle" font-size="11" style="fill:var(--text);font-family:var(--font-family);">projects/</text>
-
-      <rect x="255" y="82" width="110" height="32" rx="6" fill="var(--bg-info)" stroke="var(--accent)" stroke-width="1.2"/>
-      <text x="310" y="103" text-anchor="middle" font-size="11" style="fill:var(--text);font-family:var(--font-family);">templates/</text>
-
-      <rect x="305" y="82" width="110" height="32" rx="6" fill="var(--bg-info)" stroke="var(--accent)" stroke-width="1.2"/>
-      <text x="360" y="103" text-anchor="middle" font-size="11" style="fill:var(--text);font-family:var(--font-family);">logs/</text>
-
-      <!-- Branch lines from scripts -->
-      <line x1="210" y1="114" x2="210" y2="140" stroke="var(--accent-green)" stroke-width="1.2"/>
-      <line x1="210" y1="140" x2="175" y2="160" stroke="var(--accent-green)" stroke-width="1.2"/>
-      <line x1="210" y1="140" x2="245" y2="160" stroke="var(--accent-green)" stroke-width="1.2"/>
-
-      <!-- Scripts sub-items -->
-      <rect x="120" y="162" width="110" height="28" rx="5" fill="var(--bg-note)" stroke="var(--accent-green)" stroke-width="1"/>
-      <text x="175" y="181" text-anchor="middle" font-size="10" style="fill:var(--text);font-family:var(--font-family);">setup-common.ts</text>
-
-      <rect x="190" y="162" width="110" height="28" rx="5" fill="var(--bg-note)" stroke="var(--accent-green)" stroke-width="1"/>
-      <text x="245" y="181" text-anchor="middle" font-size="10" style="fill:var(--text);font-family:var(--font-family);">verify-install.ts</text>
-
-      <!-- Branch lines from projects -->
-      <line x1="260" y1="114" x2="260" y2="140" stroke="var(--accent-amber)" stroke-width="1.2"/>
-      <line x1="260" y1="140" x2="260" y2="162" stroke="var(--accent-amber)" stroke-width="1.2"/>
-
-      <!-- Projects sub-items -->
-      <rect x="205" y="162" width="110" height="28" rx="5" fill="var(--bg-note)" stroke="var(--accent-amber)" stroke-width="1"/>
-      <text x="260" y="181" text-anchor="middle" font-size="10" style="fill:var(--text);font-family:var(--font-family);">co-deck/</text>
-
-      <!-- Legend -->
-      <rect x="40" y="230" width="12" height="12" rx="2" fill="var(--accent)" opacity="0.9"/>
-      <text x="58" y="241" font-size="10" style="fill:var(--text);font-family:var(--font-family);">ルートフォルダ</text>
-
-      <rect x="150" y="230" width="12" height="12" rx="2" fill="var(--bg-info)" stroke="var(--accent)" stroke-width="1"/>
-      <text x="168" y="241" font-size="10" style="fill:var(--text);font-family:var(--font-family);">サブフォルダ</text>
-
-      <rect x="260" y="230" width="12" height="12" rx="2" fill="var(--bg-note)" stroke="var(--accent-green)" stroke-width="1"/>
-      <text x="278" y="241" font-size="10" style="fill:var(--text);font-family:var(--font-family);">スクリプトファイル</text>
-
-      <rect x="380" y="230" width="12" height="12" rx="2" fill="var(--bg-note)" stroke="var(--accent-amber)" stroke-width="1"/>
-      <text x="398" y="241" font-size="10" style="fill:var(--text);font-family:var(--font-family);">プロジェクトフォルダ</text>
-    </svg>
-  </div>
+  <p>作業用setup/と検証ツールのsetup-repo/を並べて配置します。</p>
 
   <div class="note">
     <strong>フォルダパスにスペースや非英語文字を使用しないでください。</strong><code>C:\My Documents\project</code>のようなパスは一部のツールでエラーを引き起こす可能性があります。<code>C:\git\project</code>や<code>~/git/project</code>のような英語のみのパスを使用してください。
@@ -457,7 +391,7 @@
 
   <h3>検証スクリプトの実行</h3>
 
-  <p>セットアップフォルダの検証スクリプトは、すべてのツールのインストール状態を一度にチェックします。</p>
+  <p>検証スクリプトは別のsetup-repoにあります。</p>
 
   <p>検証スクリプトはGit、GitHub CLI、BunのほかPython、uv、設定されたツールも検査します。必須・任意の最新条件はsetupリポジトリを確認してください。</p>
 
@@ -534,7 +468,7 @@ bun setup-common.ts</code></pre>
       <line x1="70" y1="222" x2="450" y2="222" stroke="var(--border)" stroke-width="1"/>
 
       <!-- Result summary -->
-      <text x="70" y="248" font-size="12" font-weight="700" style="fill:var(--accent-green);font-family:var(--font-family);">4/4チェック合格 -- インストール完了！</text>
+      <text x="70" y="248" font-size="12" font-weight="700" style="fill:var(--accent-green);font-family:var(--font-family);">一部の例 — 全結果を確認</text>
 
       <!-- Legend -->
       <circle cx="70" cy="272" r="6" fill="var(--bg-success)" stroke="var(--accent-green)" stroke-width="1"/>
@@ -545,15 +479,21 @@ bun setup-common.ts</code></pre>
     </svg>
   </div>
 
+  <p>この図は一部の検査例です。最新スクリプトの必須・任意項目を含む全結果を確認してください。</p>
+
+  <p>他の必須項目も実行結果で確認します。</p>
+
+  <p>現在のsetup-common.tsはBun、Python 3、uv、Git、gh、claude、codex、agyを必須とし、gitleaksとgh認証は任意です。</p>
+
   <div class="keypoints">
     <div class="kp-title">検証チェックリスト</div>
     <ul>
       <li><code>git --version</code>がバージョン番号を表示するか？</li>
       <li><code>gh --version</code>がバージョン番号を表示するか？</li>
       <li><code>bun --version</code>がバージョン番号を表示するか？</li>
-      <li><code>gh auth status</code>がログイン中のアカウントを表示するか？</li>
+      <li><code>gh auth status</code>: gh認証（任意）</li>
     </ul>
-    すべての項目がチェックされれば、インストールは完了です！
+    これは一部の確認項目です。必須ツールの全検査結果を確認してください。
   </div>
 
   <!-- ============================================================ -->

@@ -132,7 +132,7 @@
   <!-- ============================================================ -->
   <h2 id="setup-folder">Configurando la carpeta</h2>
 
-  <p>Crearemos una <strong>carpeta dedicada</strong> para almacenar los scripts y archivos de configuración utilizados durante la instalación. Esta carpeta servirá como base principal para todos los futuros ejercicios prácticos.</p>
+  <p>Usa una carpeta de práctica y un setup-repo separado. La carpeta de práctica no se rellena automáticamente.</p>
 
   <h3>Creación de la carpeta</h3>
 
@@ -154,77 +154,11 @@
 </div>
   </div>
 
-  <p>Esta carpeta almacenará scripts de verificación de instalación, archivos de configuración y plantillas de proyecto de ahora en adelante. Puedes cambiar la ubicación de la carpeta en cualquier momento, pero este manual usa las rutas anteriores como estándar de referencia.</p>
+  <p>Las herramientas de verificación están en setup-repo; esta carpeta es para archivos de práctica.</p>
 
   <h3>Estructura de la carpeta</h3>
 
-  <p>La carpeta de configuración tendrá la siguiente estructura. Ahora mismo está vacía, pero cada elemento se irá llenando a medida que avances en la instalación.</p>
-
-  <div class="diagram-frame" style="max-width:700px;margin:24px auto;">
-    <svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="setup folder structure diagram" style="width:100%;height:auto;">
-      <defs>
-        <marker id="arrowSetup" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
-        </marker>
-      </defs>
-
-      <!-- Carpeta raíz -->
-      <rect x="160" y="16" width="200" height="40" rx="8" fill="var(--accent)" stroke="none" opacity="0.9"/>
-      <text x="260" y="42" text-anchor="middle" font-size="14" font-weight="bold" style="fill:var(--text-inverse);font-family:var(--font-family);">setup/</text>
-
-      <!-- Branch lines -->
-      <line x1="210" y1="56" x2="210" y2="80" stroke="var(--accent)" stroke-width="1.5"/>
-      <line x1="260" y1="56" x2="260" y2="80" stroke="var(--accent)" stroke-width="1.5"/>
-      <line x1="310" y1="56" x2="310" y2="80" stroke="var(--accent)" stroke-width="1.5"/>
-      <line x1="360" y1="56" x2="360" y2="80" stroke="var(--accent)" stroke-width="1.5"/>
-
-      <!-- Sub items - Row 1 -->
-      <rect x="155" y="82" width="110" height="32" rx="6" fill="var(--bg-info)" stroke="var(--accent)" stroke-width="1.2"/>
-      <text x="210" y="103" text-anchor="middle" font-size="11" style="fill:var(--text);font-family:var(--font-family);">scripts/</text>
-
-      <rect x="205" y="82" width="110" height="32" rx="6" fill="var(--bg-info)" stroke="var(--accent)" stroke-width="1.2"/>
-      <text x="260" y="103" text-anchor="middle" font-size="11" style="fill:var(--text);font-family:var(--font-family);">projects/</text>
-
-      <rect x="255" y="82" width="110" height="32" rx="6" fill="var(--bg-info)" stroke="var(--accent)" stroke-width="1.2"/>
-      <text x="310" y="103" text-anchor="middle" font-size="11" style="fill:var(--text);font-family:var(--font-family);">templates/</text>
-
-      <rect x="305" y="82" width="110" height="32" rx="6" fill="var(--bg-info)" stroke="var(--accent)" stroke-width="1.2"/>
-      <text x="360" y="103" text-anchor="middle" font-size="11" style="fill:var(--text);font-family:var(--font-family);">logs/</text>
-
-      <!-- Branch lines from scripts -->
-      <line x1="210" y1="114" x2="210" y2="140" stroke="var(--accent-green)" stroke-width="1.2"/>
-      <line x1="210" y1="140" x2="175" y2="160" stroke="var(--accent-green)" stroke-width="1.2"/>
-      <line x1="210" y1="140" x2="245" y2="160" stroke="var(--accent-green)" stroke-width="1.2"/>
-
-      <!-- Scripts sub-items -->
-      <rect x="120" y="162" width="110" height="28" rx="5" fill="var(--bg-note)" stroke="var(--accent-green)" stroke-width="1"/>
-      <text x="175" y="181" text-anchor="middle" font-size="10" style="fill:var(--text);font-family:var(--font-family);">setup-common.ts</text>
-
-      <rect x="190" y="162" width="110" height="28" rx="5" fill="var(--bg-note)" stroke="var(--accent-green)" stroke-width="1"/>
-      <text x="245" y="181" text-anchor="middle" font-size="10" style="fill:var(--text);font-family:var(--font-family);">verify-install.ts</text>
-
-      <!-- Branch lines from projects -->
-      <line x1="260" y1="114" x2="260" y2="140" stroke="var(--accent-amber)" stroke-width="1.2"/>
-      <line x1="260" y1="140" x2="260" y2="162" stroke="var(--accent-amber)" stroke-width="1.2"/>
-
-      <!-- Proyectos sub-items -->
-      <rect x="205" y="162" width="110" height="28" rx="5" fill="var(--bg-note)" stroke="var(--accent-amber)" stroke-width="1"/>
-      <text x="260" y="181" text-anchor="middle" font-size="10" style="fill:var(--text);font-family:var(--font-family);">co-deck/</text>
-
-      <!-- Legend -->
-      <rect x="40" y="230" width="12" height="12" rx="2" fill="var(--accent)" opacity="0.9"/>
-      <text x="58" y="241" font-size="10" style="fill:var(--text);font-family:var(--font-family);">Carpeta raíz</text>
-
-      <rect x="150" y="230" width="12" height="12" rx="2" fill="var(--bg-info)" stroke="var(--accent)" stroke-width="1"/>
-      <text x="168" y="241" font-size="10" style="fill:var(--text);font-family:var(--font-family);">Subcarpeta</text>
-
-      <rect x="260" y="230" width="12" height="12" rx="2" fill="var(--bg-note)" stroke="var(--accent-green)" stroke-width="1"/>
-      <text x="278" y="241" font-size="10" style="fill:var(--text);font-family:var(--font-family);">Archivo de script</text>
-
-      <rect x="380" y="230" width="12" height="12" rx="2" fill="var(--bg-note)" stroke="var(--accent-amber)" stroke-width="1"/>
-      <text x="398" y="241" font-size="10" style="fill:var(--text);font-family:var(--font-family);">Carpeta de proyecto</text>
-    </svg>
-  </div>
+  <p>Mantén setup/ junto al setup-repo/ separado que contiene las herramientas de verificación.</p>
 
   <div class="note"> 
      <strong>Evita espacios o caracteres no ingleses en las rutas de carpeta.</strong> Las rutas como <code>C:\My Documents\project</code> pueden causar errores con algunas herramientas. Quédate con rutas solo en inglés como <code>C:\git\project</code> o <code>~/git/project</code> para estar seguro.
@@ -457,7 +391,7 @@
 
   <h3>Ejecución del script de verificación</h3>
 
-  <p>El script de verificación en la carpeta de configuración comprueba el estado de instalación de todas las herramientas a la vez.</p>
+  <p>El script de verificación está en el setup-repo separado.</p>
 
   <p>El script comprueba Python, uv y herramientas configuradas además de Git, GitHub CLI y Bun. Consulta el repositorio setup para conocer los controles obligatorios y opcionales actuales.</p>
 
@@ -526,7 +460,7 @@ bun setup-common.ts</code></pre>
       <polyline points="414,172 418,176 426,168" fill="none" stroke="var(--accent-green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 
       <!-- GitHub Auth row - PASS -->
-      <text x="70" y="206" font-size="12" style="fill:var(--text);font-family:var(--font-mono);">GitHub Auth</text>
+      <text x="70" y="206" font-size="12" style="fill:var(--text);font-family:var(--font-mono);">GitHub Auth (opcional)</text>
       <circle cx="420" cy="202" r="10" fill="var(--bg-success)" stroke="var(--accent-green)" stroke-width="1.5"/>
       <polyline points="414,202 418,206 426,198" fill="none" stroke="var(--accent-green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 
@@ -534,7 +468,7 @@ bun setup-common.ts</code></pre>
       <line x1="70" y1="222" x2="450" y2="222" stroke="var(--border)" stroke-width="1"/>
 
       <!-- Result summary -->
-      <text x="70" y="248" font-size="12" font-weight="700" style="fill:var(--accent-green);font-family:var(--font-family);">4/4 verificaciones aprobadas -- ¡Instalación completa!</text>
+      <text x="70" y="248" font-size="12" font-weight="700" style="fill:var(--accent-green);font-family:var(--font-family);">Ejemplo parcial — revisa todos los resultados</text>
 
       <!-- Legend -->
       <circle cx="70" cy="272" r="6" fill="var(--bg-success)" stroke="var(--accent-green)" stroke-width="1"/>
@@ -545,15 +479,21 @@ bun setup-common.ts</code></pre>
     </svg>
   </div>
 
+  <p>Este diagrama muestra solo algunas comprobaciones. Revisa el resultado completo y las herramientas obligatorias y opcionales del script vigente.</p>
+
+  <p>Revisa también las demás herramientas requeridas.</p>
+
+  <p>El setup-common.ts actual requiere Bun, Python 3, uv, Git, gh, claude, codex y agy. Gitleaks y la autenticación gh son opcionales.</p>
+
   <div class="keypoints">
     <div class="kp-title">Verification Checklist</div>
     <ul>
       <li>Does <code>git --version</code> display a version number?</li>
       <li>Does <code>gh --version</code> display a version number?</li>
       <li>Does <code>bun --version</code> display a version number?</li>
-      <li>¿Muestra <code>gh auth status</code> tu cuenta con sesión iniciada?</li>
+      <li><code>gh auth status</code>: Autenticación gh (opcional)</li>
     </ul>
-    Si todos los elementos están verificados, ¡tu instalación está completa!
+    Esta lista es parcial. Revisa el resultado completo de todas las herramientas requeridas.
   </div>
 
   <!-- ============================================================ -->

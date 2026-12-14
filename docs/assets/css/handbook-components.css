@@ -464,6 +464,19 @@ table + table { margin-top: calc(var(--spacing-unit) * 3); }
   white-space: nowrap;
 }
 
+/* Field reference tables inside a two-column compare grid (ch11 required
+   fields). The first column holds one field name (`name`, `handoff_from`),
+   which is short, bounded vocabulary; auto layout otherwise starves it until
+   `overflow-wrap: anywhere` breaks the label mid-word or clips it behind the
+   description column. Two-class selector = deliberate opt-in, per the policy
+   above. `16ch` covers the longest label (12 monospace characters) plus
+   padding, since the label is rendered in a code font wider than body `ch`. */
+.compare-grid .table-fields th:first-child,
+.compare-grid .table-fields td:first-child {
+  width: calc(16ch + 2 * var(--table-cell-padding));
+  white-space: nowrap;
+}
+
 /* Table type: Plan — PM execution plan table (AGENTS.md §5.1 Standard
    Execution Plan Template: # | Task | Agent | Tier | Model | Spec). Fixed
    layout because the Task column routinely holds a long inline <code>

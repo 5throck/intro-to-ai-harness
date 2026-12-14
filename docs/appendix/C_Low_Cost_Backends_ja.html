@@ -141,13 +141,13 @@
   <h2 id="deepseek">2. DeepSeekバックエンド</h2>
 
   <h3>DeepSeekとは？</h3>
-  <p>DeepSeekは中国の低価格・高性能AIプラットフォームです。DeepSeek-V3などの最新モデルは、コード生成、数学的推論、多言語理解など様々な分野で優れた性能を示します。Claude互換APIを提供しているため、Claude Codeでは<strong>環境変数を変えるだけ</strong>ですぐに使い始められます。</p>
+  <p>DeepSeekは中国の低価格・高性能AIプラットフォームです。DeepSeek-V4.1-FlashやDeepSeek-V4-Proなどの最新モデルは、コード生成、数学的推論、多言語理解など様々な分野で優れた性能を示します。Claude互換APIを提供しているため、Claude Codeでは<strong>環境変数を変えるだけ</strong>ですぐに使い始められます。</p>
 
   <h3>主な特徴</h3>
   <ul>
     <li><strong>Claude互換API</strong> — Anthropic API形式をそのままサポートし、Claude Codeとシームレスに連携</li>
     <li><strong>手頃な価格</strong> — 月$20のClaude Proより少ない使用量ならはるかに安い</li>
-    <li><strong>極低料金</strong> — DeepSeek-V3基準で100万入力トークンあたり約$0.27、100万出力トークンあたり約$1.10</li>
+    <li><strong>極低料金</strong> — DeepSeek-V4.1-Flash（<code>deepseek-flash</code>）基準で100万入力トークンあたり$0.30（キャッシュミス）、100万出力トークンあたり$1.20（2026年12月時点のピーク料金。オフピークは半額）</li>
     <li><strong>強力なコード生成</strong> — プログラミング言語の理解とコード作成能力に優れる</li>
     <li><strong>オープンソースモデル</strong> — DeepSeek-V3/R1系などオープンソースモデルも提供</li>
   </ul>
@@ -332,7 +332,7 @@ $env:ANTHROPIC_BASE_URL="https://api.z.ai/api/anthropic"</code></pre>
     </table>
   </div>
 
-  <p>クレジットはトークンベースでモデルごとの倍率が適用され、5時間ごとおよび毎週リセットされます。すべてのプランにはGLM-5.3、GLM-5-Turbo、GLM-4.7モデルとVision、Web Search、Web Reader、Zread MCPサーバーが含まれます。最新の価格はサブスクリプションページで確認してください。ピーク時間帯（月〜金 14:00-18:00、UTC+8）以外の利用では50%割引が適用されます。</p>
+  <p>クレジットはトークンベースでモデルごとの倍率が適用され、5時間ごとおよび毎週リセットされます。すべてのプランにはGLM-5.4、GLM-5.3、GLM-5.3-FlashモデルとVision、Web Search、Web Reader、Zread MCPサーバーが含まれます。最新の価格はサブスクリプションページで確認してください。ピーク時間帯（月〜金 14:00-18:00、UTC+8）以外の利用では50%割引が適用されます。</p>
 
   <div class="code-block">
 <pre><code># macOS / Linux
@@ -355,24 +355,24 @@ $env:ANTHROPIC_BASE_URL="https://api.z.ai/api/anthropic"</code></pre>
 
   <h3>モデル選択ガイド</h3>
 
-  <p>以下は軽量/高性能モデルを選ぶ一般的な基準です。Coding Plan基準の現在提供モデルは<strong>GLM-5.3、GLM-5-Turbo、GLM-4.7</strong>です（GLM-4系の名称は一部の旧ドキュメントに残るレガシー表記です）。詳細な仕様とコンテキストウィンドウはZ.ai公式ドキュメントを確認してください。</p>
+  <p>以下は軽量/高性能モデルを選ぶ一般的な基準です。Coding Plan基準の現在提供モデルは<strong>GLM-5.4、GLM-5.3、GLM-5.3-Flash</strong>です（2026年12月時点）。以下の例もこの系統から挙げます。詳細な仕様とコンテキストウィンドウはZ.ai公式ドキュメントを確認してください。</p>
   <div class="compare-grid">
     <div class="compare-col">
-      <h4>GLM-4-Flash</h4>
+      <h4>GLM-5.3-Flash</h4>
       <ul>
-        <li>最安コスト（無料ティアあり）</li>
+        <li>系統内で最安コスト</li>
         <li>高速な応答速度</li>
         <li>簡単なタスクに最適: フォーマット、要約、翻訳</li>
-        <li>8Kコンテキストウィンドウ</li>
+        <li>1Mコンテキストウィンドウ</li>
       </ul>
     </div>
     <div class="compare-col">
-      <h4>GLM-4-Plus</h4>
+      <h4>GLM-5.4</h4>
       <ul>
-        <li>コストはやや高いが依然として妥当な価格</li>
+        <li>系統内で最高性能（フラッグシップ）</li>
         <li>強力な推論・コーディング能力</li>
         <li>複雑なタスクに最適: 多段階の計画、コード生成</li>
-        <li>128Kコンテキストウィンドウ</li>
+        <li>1Mコンテキストウィンドウ</li>
       </ul>
     </div>
   </div>

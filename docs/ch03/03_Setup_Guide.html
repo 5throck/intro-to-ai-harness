@@ -17,6 +17,7 @@
   <div class="nav-title">3장 &middot; 실습 환경 구축</div>
   <a href="#pre-checklist">사전 체크리스트</a>
   <a href="#setup-folder">setup 폴더 준비</a>
+  <a href="#install-script">공식 설치 스크립트</a>
   <a href="#install-macos">MacOS 설치</a>
   <a href="#install-windows">Windows 설치</a>
   <a href="#install-linux">Linux 설치</a>
@@ -164,6 +165,51 @@
   <div class="note">
     <strong>폴더 경로에 공백이나 한글이 없도록</strong> 하세요. <code>C:\내 문서\project</code> 같은 경로는 일부 도구에서 오류를 일으킬 수 있습니다. <code>C:\git\project</code>나 <code>~/git/project</code>처럼 영문으로 작성하는 것이 안전합니다.
   </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2B: 공식 설치 스크립트                                  -->
+  <!-- ============================================================ -->
+  <h2 id="install-script">공식 설치 스크립트 (권장)</h2>
+
+  <p>이 장에서 검증하는 필수 도구(Bun, Python 3, uv, Git, gh, Claude Code, Codex, Antigravity CLI)는 공식 설치 스크립트로 한 번에 설치할 수 있습니다. 아래 순서를 마친 뒤 <a href="#verify">설치 검증</a>으로 이동하세요.</p>
+
+  <div class="code-block">
+<pre><code>git clone https://github.com/5throck/setup.git setup-repo
+cd setup-repo</code></pre>
+<button class="copy-btn">복사</button>
+</div>
+
+  <p>복제한 <code>setup-repo</code> 폴더 안에서 운영체제에 맞는 스크립트를 실행합니다.</p>
+
+  <div class="platform-block claude">
+    <div class="platform-block-title">MacOS</div>
+    <div class="code-block">
+<pre><code>bash setup-mac.sh</code></pre>
+<button class="copy-btn">복사</button>
+</div>
+  </div>
+
+  <div class="platform-block claude">
+    <div class="platform-block-title">Linux (Ubuntu / Debian)</div>
+    <div class="code-block">
+<pre><code>bash setup-linux.sh</code></pre>
+<button class="copy-btn">복사</button>
+</div>
+  </div>
+
+  <div class="platform-block claude">
+    <div class="platform-block-title">Windows (PowerShell, 관리자 권한)</div>
+    <div class="code-block">
+<pre><code>powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1</code></pre>
+<button class="copy-btn">복사</button>
+</div>
+  </div>
+
+  <div class="note">
+    스크립트 실행이 끝나면 터미널을 닫았다가 다시 열어 PATH 변경을 반영한 뒤, <a href="#verify">설치 검증</a>에서 <code>bun setup-common.ts</code>를 실행하세요. 스크립트 옵션과 설치 도구 전체 목록은 <a href="../setup/SETUP.html">설치 스크립트 안내</a>에 정리되어 있습니다.
+  </div>
+
+  <p>다음 세 섹션의 수동 설치 절차는 공식 스크립트를 사용할 수 없을 때를 위한 대안입니다. 공식 스크립트로 설치했다면 해당 섹션을 건너뛰세요.</p>
 
   <!-- ============================================================ -->
   <!-- SECTION 3: MacOS 설치                                          -->

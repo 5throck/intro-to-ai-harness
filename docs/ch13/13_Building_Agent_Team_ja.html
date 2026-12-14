@@ -207,7 +207,7 @@
 
   <ul>
     <li><strong>AIレイヤー（Steps 1〜5）</strong> &mdash; Claude（AI）が直接実行するステップです。要件インタビュー、ベンチマーク、診断、提案書の生成、ユーザー承認ゲートを含みます。</li>
-    <li><strong>スクリプトレイヤー（Steps 6〜14）</strong> &mdash; ユーザーが承認した提案書JSONをもとに、<code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>スクリプトがエージェントファイルを自動生成し、システムに登録します。</li>
+    <li><strong>スクリプトレイヤー（Steps 6〜16）</strong> &mdash; ユーザーが承認した提案書JSONをもとに、<code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code>スクリプトがエージェントファイルを自動生成し、システムに登録します。</li>
   </ul>
 
   <div class="warning-box">
@@ -220,7 +220,7 @@
 
   <ul>
     <li><strong>AIが得意なこと</strong> &mdash; 意図の理解、リサーチの実施、トレードオフの評価、創造的な提案の生成です。Step 1〜4はまさにこれらの強みを活かします。</li>
-    <li><strong>スクリプトが得意なこと</strong> &mdash; 決定論的なファイル操作です。ディレクトリの作成、正確な書式でのファイル書き込み、相互参照される複数ドキュメントの同時更新、毎回一貫した結果の出力が該当します。Step 6〜14にはまさにこの信頼性が必要です。</li>
+    <li><strong>スクリプトが得意なこと</strong> &mdash; 決定論的なファイル操作です。ディレクトリの作成、正確な書式でのファイル書き込み、相互参照される複数ドキュメントの同時更新、毎回一貫した結果の出力が該当します。Step 6〜16にはまさにこの信頼性が必要です。</li>
     <li><strong>ユーザーがゲートになる</strong> &mdash; Step 5で、ユーザーの同意なしには一切の変更が起きないことを保証します。これにより、AIが誤ってエージェントを削除したり、ハンドオフチェーンを切断したり、ガバナンス文書を不整合にしたりする事故を防げます。</li>
   </ul>
 
@@ -632,25 +632,37 @@
   <div class="step-list">
     <ol>
       <li>
-        <strong>エージェントファイル生成</strong> &mdash; <code>agentsToCreate</code>一覧にある各エージェントの<code>agents/&lt;name&gt;.md</code>ファイルを生成します。フロントマター（名前、ティア、役割、スキル）と本文が含まれます。
+        <strong>事前条件チェック（Step 6）</strong> &mdash; Git作業ツリーがクリーンか、<code>bun scripts/audit.ts</code>が通るか、提案書に<code>approvedBy</code>/<code>approvedAt</code>があるかを確認します。
       </li>
       <li>
-        <strong>エージェント転換</strong> &mdash; <code>agentsToConvert</code>一覧のエージェントファイル名を変更し、役割とスキルを更新します。
+        <strong>事前スキル移譲（Step 7）</strong> &mdash; 削除されるエージェントが所有するスキルを、先に新しいオーナーへ移譲します。
       </li>
       <li>
-        <strong>エージェント削除</strong> &mdash; <code>agentsToDelete</code>一覧のエージェントファイルを削除する前に、そのエージェントが所有するスキルを新しいオーナーへ移譲します。
+        <strong>エージェント削除（Step 8）</strong> &mdash; <code>agentsToDelete</code>一覧のエージェントファイルを削除します。
       </li>
       <li>
-        team builderはAGENTS.mdへの行追加を試みますが、両方のrosterへの正確な登録を保証しません。実行後、所有文書のrosterとmetadataを確認・修正します。
+        <strong>エージェント転換（Step 9）</strong> &mdash; <code>agentsToConvert</code>一覧のエージェントファイル名を変更し、役割とスキルを更新します。
       </li>
       <li>
-        <strong>スキルインストール</strong> &mdash; <code>skillsToCreate</code>一覧のスキルディレクトリとSKILL.mdファイルを生成し、VERSION_MANIFEST.mdに登録します。
+        <strong>エージェントファイル生成（Step 10）</strong> &mdash; <code>agentsToCreate</code>一覧にある各エージェントの<code>agents/&lt;name&gt;.md</code>ファイルを生成します。フロントマター（名前、ティア、役割、スキル）と本文が含まれます。
       </li>
       <li>
-        <strong>ワークフロー設定</strong> &mdash; <code>workflowPhases</code>に基づいてパイプラインの段階とエージェントのディスパッチ順序を定義します。
+        <strong>AGENTS.md更新（Step 11）</strong> &mdash; team builderはAGENTS.mdの行更新を試みますが、両方のrosterへの正確な登録を保証しません。実行後、所有文書のrosterとmetadataを確認・修正します。
       </li>
       <li>
-        検証 &mdash; すべてのファイルが正しく生成されたかを検証スクリプトで確認します。
+        <strong>ワークフロー文書更新（Step 12）</strong> &mdash; <code>workflowPhases</code>に基づいて<code>docs/phase-definitions.md</code>の段階定義とエージェントのディスパッチ順序を更新します。
+      </li>
+      <li>
+        <strong>既存スキル修正（Step 13）</strong> &mdash; <code>skillsToModify</code>一覧のSKILL.mdに変更メモを追記します。詳細な編集は手作業で仕上げる必要がある場合があります。
+      </li>
+      <li>
+        <strong>新規スキル生成（Step 14）</strong> &mdash; <code>skillsToCreate</code>一覧のスキルディレクトリとSKILL.mdファイルを生成します。
+      </li>
+      <li>
+        <strong>最終検証（Step 15）</strong> &mdash; <code>bun scripts/audit.ts</code>と<code>bun scripts/skill-lifecycle-audit.ts</code>を実行します。
+      </li>
+      <li>
+        <strong>変更履歴の記録（Step 16）</strong> &mdash; 生成・転換・削除したエージェントとスキルの変更履歴を<code>memory/YYYY-MM-DD.md</code>に記録します。
       </li>
     </ol>
   </div>
@@ -910,7 +922,7 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
 
   <h3>実習の目標</h3>
 
-  <p>今回の実習では、Claude Desktop Appで<code>/team-builder</code>コマンドを使って<strong>独自のカスタムエージェントチーム</strong>を構成してみます。関心のある分野を選び、要件を準備して、Claudeにチーム構成を依頼してみましょう。</p>
+  <p>今回の実習では、Claude Desktop Appで<strong>「build new agent team」</strong>と依頼して<strong>独自のカスタムエージェントチーム</strong>を構成してみます。関心のある分野を選び、要件を準備して、Claudeにチーム構成を依頼してみましょう。</p>
 
   <h3>実習のステップ</h3>
 
@@ -942,7 +954,7 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
   <div class="prompt-box">
     <strong>Claudeに送るメッセージ例:</strong>
     <div class="code-block">
-<pre><code>/team-builder
+<pre><code>build new agent team
 
 教育コンテンツ制作のためのエージェントチームを構成したいと思っています。
 

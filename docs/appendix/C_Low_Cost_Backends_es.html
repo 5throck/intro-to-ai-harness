@@ -141,13 +141,13 @@
   <h2 id="deepseek">2. Backend de DeepSeek</h2>
 
   <h3>¿Qué es DeepSeek?</h3>
-  <p>DeepSeek es una plataforma china de IA de bajo costo y alto rendimiento. Sus modelos más recientes, como DeepSeek-V3, muestran un rendimiento sobresaliente en generación de código, razonamiento matemático, comprensión multilingüe y más. Como ofrece una API compatible con Claude, puedes usarlo en Claude Code con solo <strong>cambiar variables de entorno</strong>.</p>
+  <p>DeepSeek es una plataforma china de IA de bajo costo y alto rendimiento. Sus modelos más recientes, como DeepSeek-V4.1-Flash y DeepSeek-V4-Pro, muestran un rendimiento sobresaliente en generación de código, razonamiento matemático, comprensión multilingüe y más. Como ofrece una API compatible con Claude, puedes usarlo en Claude Code con solo <strong>cambiar variables de entorno</strong>.</p>
 
   <h3>Características principales</h3>
   <ul>
     <li><strong>API compatible con Claude</strong> — Admite el formato de la API de Anthropic tal cual, integrándose sin fricciones con Claude Code</li>
     <li><strong>Precio accesible</strong> — Con poco uso, mucho más barato que Claude Pro a $20 al mes</li>
-    <li><strong>Tarifas ultrabajas</strong> — En DeepSeek-V3, unos $0.27 por 1M de tokens de entrada y $1.10 por 1M de tokens de salida</li>
+    <li><strong>Tarifas ultrabajas</strong> — En DeepSeek-V4.1-Flash (<code>deepseek-flash</code>), $0.30 por 1M de tokens de entrada (fallo de caché) y $1.20 por 1M de tokens de salida (tarifas de hora pico a diciembre de 2026; fuera de pico es la mitad)</li>
     <li><strong>Poderosa generación de código</strong> — Excelente comprensión de lenguajes de programación y capacidad de escritura de código</li>
     <li><strong>Modelos de código abierto</strong> — También ofrece modelos abiertos como la familia DeepSeek-V3/R1</li>
   </ul>
@@ -250,7 +250,7 @@ $env:ANTHROPIC_BASE_URL="https://api.deepseek.com/anthropic"</code></pre>
 
   <h3>¿Qué es GLM/ZhipuAI?</h3>
   <p>ZhipuAI es una empresa china de investigación en IA que desarrolla la serie GLM (General Language Model). La serie GLM destaca en procesamiento multilingüe y su <strong>capacidad para el coreano es excelente</strong>, lo que la hace adecuada para proyectos en coreano. Igual que DeepSeek, ofrece una API compatible con Claude. ZhipuAI también opera <strong>Z.ai</strong>, su plataforma global para desarrolladores en inglés.</p>
-  <div class="note">La alineación actual de modelos del GLM Coding Plan son GLM-5.3, GLM-5-Turbo y GLM-4.7. Los nombres GLM-4 (como GLM-4-Flash y GLM-4-Plus) que aparecen en la guía de selección de modelos son denominaciones heredadas (legacy); no se aplican a los modelos del plan actual.</div>
+  <div class="note">A fecha de diciembre de 2026, el GLM Coding Plan incluye los modelos GLM-5.4, GLM-5.3 y GLM-5.3-Flash, y la guía de selección de modelos usa ejemplos de esa misma familia. Los nombres GLM-4 (como GLM-4-Flash y GLM-4-Plus) que aparecen en documentos antiguos son denominaciones heredadas (legacy).</div>
 
   <h3>Características principales</h3>
   <ul>
@@ -333,7 +333,7 @@ $env:ANTHROPIC_BASE_URL="https://api.z.ai/api/anthropic"</code></pre>
     </table>
   </div>
 
-  <p>Los créditos se basan en tokens, aplican multiplicadores por modelo y se reinician cada 5 horas y cada semana. Todos los planes incluyen los modelos GLM-5.3, GLM-5-Turbo y GLM-4.7 además de los servidores MCP Vision, Web Search, Web Reader y Zread. Consulta los precios vigentes en la página de suscripción. El uso fuera de las horas pico (lunes-viernes 14:00-18:00, UTC+8) recibe un descuento del 50%.</p>
+  <p>Los créditos se basan en tokens, aplican multiplicadores por modelo y se reinician cada 5 horas y cada semana. Todos los planes incluyen los modelos GLM-5.4, GLM-5.3 y GLM-5.3-Flash además de los servidores MCP Vision, Web Search, Web Reader y Zread. Consulta los precios vigentes en la página de suscripción. El uso fuera de las horas pico (lunes-viernes 14:00-18:00, UTC+8) recibe un descuento del 50%.</p>
 
   <div class="code-block">
 <pre><code># macOS / Linux
@@ -358,21 +358,21 @@ $env:ANTHROPIC_BASE_URL="https://api.z.ai/api/anthropic"</code></pre>
 
   <div class="compare-grid">
     <div class="compare-col">
-      <h4>GLM-4-Flash</h4>
+      <h4>GLM-5.3-Flash</h4>
       <ul>
-        <li>El costo más bajo (hay nivel gratuito)</li>
+        <li>El costo más bajo de la familia</li>
         <li>Respuestas rápidas</li>
         <li>Apto para tareas simples: formato, resúmenes, traducción</li>
-        <li>Ventana de contexto de 8K</li>
+        <li>Ventana de contexto de 1M</li>
       </ul>
     </div>
     <div class="compare-col">
-      <h4>GLM-4-Plus</h4>
+      <h4>GLM-5.4</h4>
       <ul>
-        <li>Más caro, pero aún a un precio razonable</li>
+        <li>El mayor rendimiento de la familia (flagship)</li>
         <li>Potente razonamiento y capacidad de código</li>
         <li>Apto para tareas complejas: planificación de varios pasos, generación de código</li>
-        <li>Ventana de contexto de 128K</li>
+        <li>Ventana de contexto de 1M</li>
       </ul>
     </div>
   </div>

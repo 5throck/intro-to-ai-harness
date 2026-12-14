@@ -17,6 +17,7 @@
   <div class="nav-title">第3章 &middot; ラボ環境のセットアップ</div>
   <a href="#pre-checklist">事前チェックリスト</a>
   <a href="#setup-folder">フォルダのセットアップ</a>
+  <a href="#install-script">公式インストールスクリプト</a>
   <a href="#install-macos">MacOSインストール</a>
   <a href="#install-windows">Windowsインストール</a>
   <a href="#install-linux">Linuxインストール</a>
@@ -164,6 +165,51 @@
   <div class="note">
     <strong>フォルダパスにスペースや非英語文字を使用しないでください。</strong><code>C:\My Documents\project</code>のようなパスは一部のツールでエラーを引き起こす可能性があります。<code>C:\git\project</code>や<code>~/git/project</code>のような英語のみのパスを使用してください。
   </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2B: 公式インストールスクリプト                          -->
+  <!-- ============================================================ -->
+  <h2 id="install-script">公式インストールスクリプト（推奨）</h2>
+
+  <p>この章で検証する必須ツール（Bun、Python 3、uv、Git、gh、Claude Code、Codex、Antigravity CLI）は、公式インストールスクリプトでまとめてインストールできます。以下の手順を終えたら<a href="#verify">インストール検証</a>に進んでください。</p>
+
+  <div class="code-block">
+<pre><code>git clone https://github.com/5throck/setup.git setup-repo
+cd setup-repo</code></pre>
+<button class="copy-btn">コピー</button>
+</div>
+
+  <p>複製した<code>setup-repo</code>フォルダの中で、OSに合ったスクリプトを実行します。</p>
+
+  <div class="platform-block claude">
+    <div class="platform-block-title">MacOS</div>
+    <div class="code-block">
+<pre><code>bash setup-mac.sh</code></pre>
+<button class="copy-btn">コピー</button>
+</div>
+  </div>
+
+  <div class="platform-block claude">
+    <div class="platform-block-title">Linux (Ubuntu / Debian)</div>
+    <div class="code-block">
+<pre><code>bash setup-linux.sh</code></pre>
+<button class="copy-btn">コピー</button>
+</div>
+  </div>
+
+  <div class="platform-block claude">
+    <div class="platform-block-title">Windows (PowerShell、管理者権限)</div>
+    <div class="code-block">
+<pre><code>powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1</code></pre>
+<button class="copy-btn">コピー</button>
+</div>
+  </div>
+
+  <div class="note">
+    スクリプトの実行が終わったらターミナルを閉じて開き直し、PATHの変更を反映してから<a href="#verify">インストール検証</a>で<code>bun setup-common.ts</code>を実行してください。スクリプトのオプションとインストールされるツールの一覧は<a href="../setup/SETUP_ja.html">インストールスクリプトの案内</a>にまとまっています。
+  </div>
+
+  <p>続く3つのセクションの手動インストール手順は、公式スクリプトを使えない環境向けの代替手段です。公式スクリプトでインストールした場合はこれらのセクションを飛ばしてください。</p>
 
   <!-- ============================================================ -->
   <!-- SECTION 3: MacOS Installation                                 -->

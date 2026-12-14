@@ -207,7 +207,7 @@
 
   <ul>
     <li><strong>AI Layer (Steps 1&ndash;5)</strong> &mdash; Steps performed directly by Claude (the AI). Includes the requirements interview, benchmarking, diagnosis, proposal generation, and the user approval gate.</li>
-    <li><strong>Script Layer (Steps 6&ndash;14)</strong> &mdash; Based on the proposal JSON you approved, the <code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code> script automatically creates agent files and registers them into the system.</li>
+    <li><strong>Script Layer (Steps 6&ndash;16)</strong> &mdash; Based on the proposal JSON you approved, the <code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code> script automatically creates agent files and registers them into the system.</li>
   </ul>
 
   <div class="warning-box">
@@ -220,7 +220,7 @@
 
   <ul>
     <li><strong>What AI excels at</strong> &mdash; understanding intent, conducting research, evaluating trade-offs, and generating creative proposals. Steps 1&ndash;4 leverage exactly these strengths.</li>
-    <li><strong>What scripts excel at</strong> &mdash; deterministic file operations: creating directories, writing files in exact formats, updating multiple cross-referenced documents simultaneously, and producing consistent results every time. Steps 6&ndash;14 require exactly this reliability.</li>
+    <li><strong>What scripts excel at</strong> &mdash; deterministic file operations: creating directories, writing files in exact formats, updating multiple cross-referenced documents simultaneously, and producing consistent results every time. Steps 6&ndash;16 require exactly this reliability.</li>
     <li><strong>You are the gate</strong> &mdash; Step 5 guarantees that no change occurs without your consent. This prevents accidents where the AI deletes agents by mistake, breaks handoff chains, or leaves governance documents inconsistent.</li>
   </ul>
 
@@ -632,25 +632,37 @@
   <div class="step-list">
     <ol>
       <li>
-        <strong>Create agent files</strong> &mdash; Generates the <code>agents/&lt;name&gt;.md</code> file for each agent in the <code>agentsToCreate</code> list, including frontmatter (name, tier, role, skills) and body.
+        <strong>Pre-condition check (Step 6)</strong> &mdash; Verifies the Git working tree is clean, <code>bun scripts/audit.ts</code> passes, and the proposal carries <code>approvedBy</code>/<code>approvedAt</code>.
       </li>
       <li>
-        <strong>Convert agents</strong> &mdash; Renames the agent files in the <code>agentsToConvert</code> list and updates their roles and skills.
+        <strong>Proactive skill transfer (Step 7)</strong> &mdash; Transfers the skills owned by agents that will be deleted to their new owners first.
       </li>
       <li>
-        <strong>Delete agents</strong> &mdash; Before deleting the agent files in the <code>agentsToDelete</code> list, transfers the skills they own to their new owners.
+        <strong>Delete agents (Step 8)</strong> &mdash; Deletes the agent files in the <code>agentsToDelete</code> list.
       </li>
       <li>
-        The team builder attempts to add AGENTS.md rows but does not guarantee correct registration in both rosters. After execution, verify and correct the rosters and metadata in their owning documents.
+        <strong>Convert agents (Step 9)</strong> &mdash; Renames the agent files in the <code>agentsToConvert</code> list and updates their roles and skills.
       </li>
       <li>
-        <strong>Install skills</strong> &mdash; Creates the skill directories and SKILL.md files from the <code>skillsToCreate</code> list and registers them in VERSION_MANIFEST.md.
+        <strong>Create agent files (Step 10)</strong> &mdash; Generates the <code>agents/&lt;name&gt;.md</code> file for each agent in the <code>agentsToCreate</code> list, including frontmatter (name, tier, role, skills) and body.
       </li>
       <li>
-        <strong>Configure workflows</strong> &mdash; Defines pipeline phases and agent dispatch order based on <code>workflowPhases</code>.
+        <strong>Update AGENTS.md (Step 11)</strong> &mdash; The team builder attempts to update AGENTS.md rows but does not guarantee correct registration in both rosters. After execution, verify and correct the rosters and metadata in their owning documents.
       </li>
       <li>
-        Validation &mdash; Runs validation scripts to verify every file was created correctly.
+        <strong>Update workflow documentation (Step 12)</strong> &mdash; Updates the phase definitions and agent dispatch order in <code>docs/phase-definitions.md</code> from <code>workflowPhases</code>.
+      </li>
+      <li>
+        <strong>Modify existing skills (Step 13)</strong> &mdash; Appends a change note to the SKILL.md of each entry in <code>skillsToModify</code>. The detailed edit may still need to be finished by hand.
+      </li>
+      <li>
+        <strong>Create new skills (Step 14)</strong> &mdash; Creates the skill directories and SKILL.md files from the <code>skillsToCreate</code> list.
+      </li>
+      <li>
+        <strong>Final validation (Step 15)</strong> &mdash; Runs <code>bun scripts/audit.ts</code> and <code>bun scripts/skill-lifecycle-audit.ts</code>.
+      </li>
+      <li>
+        <strong>Record change history (Step 16)</strong> &mdash; Records the created, converted, and deleted agents and the skill changes in <code>memory/YYYY-MM-DD.md</code>.
       </li>
     </ol>
   </div>
@@ -911,7 +923,7 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
 
   <h3>Practice Goal</h3>
 
-  <p>In this exercise, you will use the <code>/team-builder</code> command in the Claude Desktop App to compose <strong>your own custom agent team</strong>. Pick a domain you care about, prepare your requirements, and ask Claude to build the team.</p>
+  <p>In this exercise, you will say <strong>&ldquo;build new agent team&rdquo;</strong> in the Claude Desktop App to compose <strong>your own custom agent team</strong>. Pick a domain you care about, prepare your requirements, and ask Claude to build the team.</p>
 
   <h3>Practice Steps</h3>
 
@@ -943,7 +955,7 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
   <div class="prompt-box">
     <strong>Example message to send to Claude:</strong>
     <div class="code-block">
-<pre><code>/team-builder
+<pre><code>build new agent team
 
 I want to build an agent team for educational content production.
 

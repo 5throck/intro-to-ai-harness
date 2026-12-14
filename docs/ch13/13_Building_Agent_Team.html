@@ -207,7 +207,7 @@
 
   <ul>
     <li><strong>AI 레이어 (Steps 1~5)</strong> &mdash; Claude(AI)가 직접 수행하는 단계입니다. 요구사항 인터뷰, 벤치마킹, 진단, 제안서 생성, 사용자 승인 게이트를 포함합니다.</li>
-    <li><strong>스크립트 레이어 (Steps 6~14)</strong> &mdash; 사용자가 승인한 제안서 JSON을 기반으로 <code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code> 스크립트가 자동으로 에이전트 파일을 생성하고 시스템에 등록합니다.</li>
+    <li><strong>스크립트 레이어 (Steps 6~16)</strong> &mdash; 사용자가 승인한 제안서 JSON을 기반으로 <code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code> 스크립트가 자동으로 에이전트 파일을 생성하고 시스템에 등록합니다.</li>
   </ul>
 
   <div class="warning-box">
@@ -220,7 +220,7 @@
 
   <ul>
     <li><strong>AI가 잘하는 것</strong> &mdash; 의도 이해, 리서치 수행, 트레이드오프 평가, 창의적인 제안 생성입니다. Step 1~4는 바로 이러한 강점을 활용합니다.</li>
-    <li><strong>스크립트가 잘하는 것</strong> &mdash; 결정론적 파일 작업입니다. 디렉터리 생성, 정확한 형식으로 파일 작성, 상호 참조되는 여러 문서의 동시 업데이트, 매번 일관된 결과 산출이 여기에 해당합니다. Step 6~14는 바로 이런 신뢰성을 필요로 합니다.</li>
+    <li><strong>스크립트가 잘하는 것</strong> &mdash; 결정론적 파일 작업입니다. 디렉터리 생성, 정확한 형식으로 파일 작성, 상호 참조되는 여러 문서의 동시 업데이트, 매번 일관된 결과 산출이 여기에 해당합니다. Step 6~16은 바로 이런 신뢰성을 필요로 합니다.</li>
     <li><strong>사용자가 게이트가 된다</strong> &mdash; Step 5에서 사용자가 동의 없이는 어떤 변경도 일어나지 않도록 보장합니다. 이를 통해 AI가 실수로 에이전트를 삭제하거나, 핸드오프 체인을 끊거나, 거버넌스 문서를 불일치시키는 사고를 예방합니다.</li>
   </ul>
 
@@ -632,25 +632,37 @@
   <div class="step-list">
     <ol>
       <li>
-        <strong>에이전트 파일 생성</strong> &mdash; <code>agentsToCreate</code> 목록에 있는 각 에이전트의 <code>agents/&lt;name&gt;.md</code> 파일을 생성합니다. 프론트매터(이름, 티어, 역할, 스킬)와 본문이 포함됩니다.
+        <strong>사전 조건 검사(Step 6)</strong> &mdash; Git 작업 트리가 깨끗한지, <code>bun scripts/audit.ts</code>가 통과하는지, 제안서에 <code>approvedBy</code>/<code>approvedAt</code>이 있는지 확인합니다.
       </li>
       <li>
-        <strong>에이전트 전환</strong> &mdash; <code>agentsToConvert</code> 목록의 에이전트 파일 이름을 변경하고, 역할과 스킬을 업데이트합니다.
+        <strong>사전 스킬 이전(Step 7)</strong> &mdash; 삭제될 에이전트가 소유한 스킬을 새 소유자에게 먼저 이전합니다.
       </li>
       <li>
-        <strong>에이전트 삭제</strong> &mdash; <code>agentsToDelete</code> 목록의 에이전트 파일을 삭제하기 전에, 해당 에이전트가 소유한 스킬을 새 소유자에게 이전합니다.
+        <strong>에이전트 삭제(Step 8)</strong> &mdash; <code>agentsToDelete</code> 목록의 에이전트 파일을 삭제합니다.
       </li>
       <li>
-        팀 생성 스크립트는 AGENTS.md 행을 삽입하려고 시도하지만 두 roster의 정확한 등록을 보장하지 않습니다. 실행 후 실제 소유 문서의 roster와 metadata를 확인·수정합니다.
+        <strong>에이전트 전환(Step 9)</strong> &mdash; <code>agentsToConvert</code> 목록의 에이전트 파일 이름을 변경하고, 역할과 스킬을 업데이트합니다.
       </li>
       <li>
-        <strong>스킬 설치</strong> &mdash; <code>skillsToCreate</code> 목록의 스킬 디렉토리와 SKILL.md 파일을 생성하고, VERSION_MANIFEST.md에 등록합니다.
+        <strong>에이전트 파일 생성(Step 10)</strong> &mdash; <code>agentsToCreate</code> 목록에 있는 각 에이전트의 <code>agents/&lt;name&gt;.md</code> 파일을 생성합니다. 프론트매터(이름, 티어, 역할, 스킬)와 본문이 포함됩니다.
       </li>
       <li>
-        <strong>워크플로우 설정</strong> &mdash; <code>workflowPhases</code>를 기반으로 파이프라인 단계와 에이전트 디스패치 순서를 정의합니다.
+        <strong>AGENTS.md 갱신(Step 11)</strong> &mdash; 팀 생성 스크립트는 AGENTS.md 행을 갱신하려고 시도하지만 두 roster의 정확한 등록을 보장하지 않습니다. 실행 후 실제 소유 문서의 roster와 metadata를 확인·수정합니다.
       </li>
       <li>
-        검증 &mdash; 모든 파일이 올바르게 생성되었는지 검증 스크립트를 실행합니다.
+        <strong>워크플로우 문서 갱신(Step 12)</strong> &mdash; <code>workflowPhases</code>를 기반으로 <code>docs/phase-definitions.md</code>의 단계 정의와 에이전트 디스패치 순서를 갱신합니다.
+      </li>
+      <li>
+        <strong>기존 스킬 수정(Step 13)</strong> &mdash; <code>skillsToModify</code> 목록의 SKILL.md에 변경 메모를 추가합니다. 세부 편집은 수동으로 마무리해야 할 수 있습니다.
+      </li>
+      <li>
+        <strong>새 스킬 생성(Step 14)</strong> &mdash; <code>skillsToCreate</code> 목록의 스킬 디렉토리와 SKILL.md 파일을 생성합니다.
+      </li>
+      <li>
+        <strong>최종 검증(Step 15)</strong> &mdash; <code>bun scripts/audit.ts</code>와 <code>bun scripts/skill-lifecycle-audit.ts</code>를 실행합니다.
+      </li>
+      <li>
+        <strong>변경 이력 기록(Step 16)</strong> &mdash; 생성·전환·삭제된 에이전트와 스킬 변경 이력을 <code>memory/YYYY-MM-DD.md</code>에 기록합니다.
       </li>
     </ol>
   </div>
@@ -910,7 +922,7 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
 
   <h3>실습 목표</h3>
 
-  <p>이번 실습에서는 Claude Desktop App에서 <code>/team-builder</code> 명령을 사용하여 <strong>나만의 커스텀 에이전트 팀</strong>을 구성해 봅니다. 관심 분야를 선택하고, 요구사항을 준비하여 Claude에게 팀 구성을 요청해 보세요.</p>
+  <p>이번 실습에서는 Claude Desktop App에서 <strong>&ldquo;build new agent team&rdquo;</strong>이라고 요청하여 <strong>나만의 커스텀 에이전트 팀</strong>을 구성해 봅니다. 관심 분야를 선택하고, 요구사항을 준비하여 Claude에게 팀 구성을 요청해 보세요.</p>
 
   <h3>실습 단계</h3>
 
@@ -942,7 +954,7 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
   <div class="prompt-box">
     <strong>Claude에게 보낼 메시지 예시:</strong>
     <div class="code-block">
-<pre><code>/team-builder
+<pre><code>build new agent team
 
 저는 교육 콘텐츠 제작을 위한 에이전트 팀을 구성하고 싶습니다.
 

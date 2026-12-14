@@ -141,13 +141,13 @@
   <h2 id="deepseek">2. DeepSeek Backend</h2>
 
   <h3>What is DeepSeek?</h3>
-  <p>DeepSeek is a Chinese low-cost, high-performance AI platform. Its latest models, such as DeepSeek-V3, show outstanding performance in code generation, mathematical reasoning, multilingual understanding, and more. Because it provides a Claude-compatible API, you can start using it in Claude Code by simply <strong>changing environment variables</strong>.</p>
+  <p>DeepSeek is a Chinese low-cost, high-performance AI platform. Its latest models, such as DeepSeek-V4.1-Flash and DeepSeek-V4-Pro, show outstanding performance in code generation, mathematical reasoning, multilingual understanding, and more. Because it provides a Claude-compatible API, you can start using it in Claude Code by simply <strong>changing environment variables</strong>.</p>
 
   <h3>Key Features</h3>
   <ul>
     <li><strong>Claude-compatible API</strong> — Supports the Anthropic API format as-is, integrating seamlessly with Claude Code</li>
     <li><strong>Affordable pricing</strong> — Far cheaper than Claude Pro at $20/month for modest usage</li>
-    <li><strong>Ultra-low rates</strong> — Roughly $0.27 per 1M input tokens and $1.10 per 1M output tokens on DeepSeek-V3</li>
+    <li><strong>Ultra-low rates</strong> — On DeepSeek-V4.1-Flash (<code>deepseek-flash</code>), $0.30 per 1M input tokens (cache miss) and $1.20 per 1M output tokens (peak rates as of Dec 2026; off-peak is half)</li>
     <li><strong>Powerful code generation</strong> — Excellent programming-language understanding and code-writing ability</li>
     <li><strong>Open-source models</strong> — Open-source models such as the DeepSeek-V3/R1 family are also available</li>
   </ul>
@@ -332,7 +332,7 @@ $env:ANTHROPIC_BASE_URL="https://api.z.ai/api/anthropic"</code></pre>
     </table>
   </div>
 
-  <p>Credits are token-based with per-model multipliers applied, and reset every 5 hours and weekly. Every plan includes the GLM-5.3, GLM-5-Turbo, and GLM-4.7 models plus the Vision, Web Search, Web Reader, and Zread MCP servers. Check the subscription page for current pricing. A 50% discount applies to usage outside peak hours (Mon&ndash;Fri 14:00-18:00, UTC+8).</p>
+  <p>Credits are token-based with per-model multipliers applied, and reset every 5 hours and weekly. Every plan includes the GLM-5.4, GLM-5.3, and GLM-5.3-Flash models plus the Vision, Web Search, Web Reader, and Zread MCP servers. Check the subscription page for current pricing. A 50% discount applies to usage outside peak hours (Mon&ndash;Fri 14:00-18:00, UTC+8).</p>
 
   <div class="code-block">
 <pre><code># macOS / Linux
@@ -355,25 +355,25 @@ $env:ANTHROPIC_BASE_URL="https://api.z.ai/api/anthropic"</code></pre>
 
   <h3>Model Selection Guide</h3>
 
-  <p>The criteria below are general guidelines for choosing between lightweight and high-performance models. The current Coding Plan lineup is <strong>GLM-5.3, GLM-5-Turbo, and GLM-4.7</strong> (GLM-4 names are legacy notations remaining in some older documents); check the official Z.ai documentation for detailed specs and context windows.</p>
+  <p>The criteria below are general guidelines for choosing between lightweight and high-performance models. The current Coding Plan lineup is <strong>GLM-5.4, GLM-5.3, and GLM-5.3-Flash</strong> (as of Dec 2026), and the examples below are drawn from that family; check the official Z.ai documentation for detailed specs and context windows.</p>
 
   <div class="compare-grid">
     <div class="compare-col">
-      <h4>GLM-4-Flash</h4>
+      <h4>GLM-5.3-Flash</h4>
       <ul>
-        <li>Lowest cost (free tier available)</li>
+        <li>Lowest cost in the family</li>
         <li>Fast response speed</li>
         <li>Suited to simple tasks: formatting, summarization, translation</li>
-        <li>8K context window</li>
+        <li>1M context window</li>
       </ul>
     </div>
     <div class="compare-col">
-      <h4>GLM-4-Plus</h4>
+      <h4>GLM-5.4</h4>
       <ul>
-        <li>Higher cost, yet still reasonably priced</li>
+        <li>Highest performance in the family (flagship)</li>
         <li>Strong reasoning and coding ability</li>
         <li>Suited to complex tasks: multi-step planning, code generation</li>
-        <li>128K context window</li>
+        <li>1M context window</li>
       </ul>
     </div>
   </div>

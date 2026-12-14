@@ -283,6 +283,7 @@
     <p><strong>/sync 추가 안전 게이트</strong>(2026-09-09 기준) &mdash; 위의 5단계 외에도 파이프라인 안에서 아래 검사들이 자동으로 실행됩니다. 사용자는 보통 프롬프트가 표시되면 답하기만 하면 됩니다.</p>
     <ul>
       <li><strong>언어 게이트</strong> &mdash; 커밋 메시지와 PR 제목이 영어 규칙에 맞는지 검사합니다. 2026-09부터는 마크다운뿐 아니라 <code>.yaml</code>/<code>.yml</code> 파일도 검사 대상에 포함됩니다(<code>validate-md-language.ts</code> v1.9.0).</li>
+      <li><strong>CHANGELOG 게이트</strong> &mdash; dev-sync 3단계에서 <code>CHANGELOG.md</code>의 <code>[Unreleased]</code> 섹션에 항목이 있는지 검사하고, 비어 있으면 동기화가 중단됩니다(FATAL). 항목이 없다면 <code>/changelog</code>로 먼저 추가한 뒤 다시 실행하세요.</li>
       <li><strong>스펙 레지스트리 검사</strong> &mdash; <code>audit.ts --spec-check</code>: 이번 작업이 <code>docs/specs/registry.json</code>에 등록된 설계 문서(스펙)와 연결돼 있는지 확인하고, 없으면 동기화가 중단됩니다(FATAL). 오타 수정 같은 사소한 변경은 예외 코드 E1~E5(<code>--spec-exempt</code> 또는 <code>SYNC_SPEC_EXEMPT</code>)로 면제할 수 있습니다.</li>
       <li><strong>거버넌스 반영 게이트(ADR-0059)</strong> &mdash; 변경 내용이 관련 ADR(설계 결정 기록)과 연결돼 있는지 검사합니다.</li>
       <li><strong>타입 검사 게이트</strong> &mdash; dev-sync 3.95b 단계에서 <code>scripts/typecheck.ts</code>(<code>scripts/</code> 대상 <code>tsc --noEmit</code>)를 실행해 <code>scripts/helpers/typecheck-baseline.json</code>의 무오류 기준선과 비교합니다. 새 타입 오류가 생기면 동기화가 중단됩니다(FATAL).</li>

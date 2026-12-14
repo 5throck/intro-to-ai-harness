@@ -281,6 +281,7 @@
     <p><strong>/syncの追加安全ゲート</strong>（2026-09-09時点）&mdash; 上記の5ステップに加えて、パイプライン内で以下のチェックが自動的に実行されます。ユーザーは通常、プロンプトが表示されたら答えるだけで大丈夫です。</p>
     <ul>
       <li><strong>言語ゲート</strong> &mdash; コミットメッセージとPRタイトルが英語ルールに合っているか検査します。2026-09からは、Markdownだけでなく<code>.yaml</code>/<code>.yml</code>ファイルも検査対象です（<code>validate-md-language.ts</code> v1.9.0）。</li>
+      <li><strong>CHANGELOGゲート</strong> &mdash; <code>dev-sync</code>のステップ3で<code>CHANGELOG.md</code>の<code>[Unreleased]</code>セクションに項目があるか検査し、空の場合は同期を中断します（FATAL）。項目がない場合は、先に<code>/changelog</code>で追加してから再実行してください。</li>
       <li><strong>スペックレジストリチェック</strong> &mdash; <code>audit.ts --spec-check</code>: 今回の作業が<code>docs/specs/registry.json</code>に登録された設計ドキュメント（スペック）と紐付いているか確認し、なければ同期を中断します（FATAL）。タイポ修正などの軽微な変更は、例外コードE1〜E5（<code>--spec-exempt</code>または<code>SYNC_SPEC_EXEMPT</code>）で免除できます。</li>
       <li><strong>ガバナンス反映ゲート（ADR-0059）</strong> &mdash; 変更内容が関連するADR（設計決定記録）と紐付いているか検査します。</li>
       <li><strong>型チェックゲート</strong> &mdash; <code>dev-sync</code> の3.95bステップで、<code>scripts/</code> を対象とする <code>tsc --noEmit</code> を実行する <code>scripts/typecheck.ts</code> を動かし、<code>scripts/helpers/typecheck-baseline.json</code> のエラーゼロ基準と比較します。新しい型エラーがあれば同期は中断されます（FATAL）。</li>

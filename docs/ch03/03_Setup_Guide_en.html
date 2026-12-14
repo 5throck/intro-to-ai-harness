@@ -17,6 +17,7 @@
   <div class="nav-title">Ch 3 &middot; Setting Up Your Lab</div>
   <a href="#pre-checklist">Pre-flight Checklist</a>
   <a href="#setup-folder">Setting Up the Folder</a>
+  <a href="#install-script">Official Install Script</a>
   <a href="#install-macos">MacOS Installation</a>
   <a href="#install-windows">Windows Installation</a>
   <a href="#install-linux">Linux Installation</a>
@@ -164,6 +165,51 @@
   <div class="note">
     <strong>Avoid spaces or non-English characters in folder paths.</strong> Paths like <code>C:\My Documents\project</code> can cause errors with some tools. Stick to English-only paths like <code>C:\git\project</code> or <code>~/git/project</code> to stay safe.
   </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2B: Official install script                            -->
+  <!-- ============================================================ -->
+  <h2 id="install-script">Official Install Script (Recommended)</h2>
+
+  <p>The required tools this chapter verifies (Bun, Python 3, uv, Git, gh, Claude Code, Codex, Antigravity CLI) can be installed in one pass with the official install script. Finish the steps below, then move on to <a href="#verify">Installation Verification</a>.</p>
+
+  <div class="code-block">
+<pre><code>git clone https://github.com/5throck/setup.git setup-repo
+cd setup-repo</code></pre>
+<button class="copy-btn">Copy</button>
+</div>
+
+  <p>Inside the cloned <code>setup-repo</code> folder, run the script for your operating system.</p>
+
+  <div class="platform-block claude">
+    <div class="platform-block-title">MacOS</div>
+    <div class="code-block">
+<pre><code>bash setup-mac.sh</code></pre>
+<button class="copy-btn">Copy</button>
+</div>
+  </div>
+
+  <div class="platform-block claude">
+    <div class="platform-block-title">Linux (Ubuntu / Debian)</div>
+    <div class="code-block">
+<pre><code>bash setup-linux.sh</code></pre>
+<button class="copy-btn">Copy</button>
+</div>
+  </div>
+
+  <div class="platform-block claude">
+    <div class="platform-block-title">Windows (PowerShell, administrator)</div>
+    <div class="code-block">
+<pre><code>powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1</code></pre>
+<button class="copy-btn">Copy</button>
+</div>
+  </div>
+
+  <div class="note">
+    When the script finishes, close and reopen your terminal so the PATH changes apply, then run <code>bun setup-common.ts</code> in <a href="#verify">Installation Verification</a>. Script options and the full list of installed tools are in the <a href="../setup/SETUP_en.html">install script guide</a>.
+  </div>
+
+  <p>The manual procedures in the next three sections are the alternative for environments where the official script cannot be used. If you installed with the official script, skip those sections.</p>
 
   <!-- ============================================================ -->
   <!-- SECTION 3: MacOS Installation                                 -->

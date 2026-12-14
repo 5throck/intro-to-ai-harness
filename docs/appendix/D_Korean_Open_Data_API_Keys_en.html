@@ -36,20 +36,15 @@
  <article class="reading">
   <div class="chapter-eyebrow">Appendix D</div>
   <h1>Korean Open-Data API Keys (DART · ECOS · KRX · KOSIS · LAW · Public Data Portal)</h1>
-  <p class="lead">This appendix explains how to obtain and configure the Korean public open-data API credentials that the country-scoped <strong>k-*</strong> skills rely on &mdash; DART electronic disclosures (Financial Supervisory Service), the Bank of Korea ECOS statistics system, the KRX (Korea Exchange) Data Marketplace, the National Law Information Center (Ministry of Government Legislation), the KOSIS national statistics portal (Statistics Korea), and the Public Data Portal (data.go.kr).</p>
+  <p class="lead">Country-scoped <strong>k-*</strong> skills work by calling Korean public open-data APIs. This appendix covers where the keys for DART, ECOS, KRX, the National Law Information Center, KOSIS, and the Public Data Portal are issued, which environment variable each key goes into, and how the approval path differs from service to service. It also covers how to confirm a call with curl after setup, and the points to check when the call fails.</p>
   <p class="source-line">Source: <a href="https://opendart.fss.or.kr/intro/main.do" target="_blank" rel="noopener noreferrer">Open DART</a> · <a href="https://www.data.go.kr/" target="_blank" rel="noopener noreferrer">Public Data Portal</a></p>
   <div class="keypoints">
-    <div class="kp-title">What This Appendix Covers</div>
+    <div class="kp-title">What this appendix covers</div>
     <ul>
-      <li>The public API services and their portals, at a glance</li>
-      <li>Getting a DART electronic-disclosure API key (issued immediately)</li>
-      <li>Getting an ECOS key and using the public demo key</li>
-      <li>The KRX Data Marketplace administrator-approval process</li>
-      <li>Requesting a National Law Information Center OC identifier (1&ndash;2 business days)</li>
-      <li>Requesting a KOSIS statistics portal API key</li>
-      <li>Getting a Public Data Portal (data.go.kr) service key and per-dataset applications</li>
-      <li>Configuring the keys in <code>.env</code> (Windows / macOS / Linux)</li>
-      <li>Verifying the setup with curl, plus troubleshooting</li>
+      <li>The issuing portals and approval paths of the six public APIs</li>
+      <li>Which keys are issued at once and which requests take business days</li>
+      <li>The environment variable names in <code>.env</code> and their per-OS setup</li>
+      <li>Judging the cause of a failure from a curl check</li>
     </ul>
   </div>
 

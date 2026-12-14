@@ -25,8 +25,8 @@
 <main><article class="reading">
   <div class="chapter-eyebrow">별첨 G</div>
   <h1>별첨 G · 통합 아키텍처 지도 — L0~L3 · 백포팅 · 티켓 · co-workspace</h1>
-  <p class="lead">워크스페이스 전체를 한 장으로 보는 지도다. 배포·업그레이드와 역방향 흐름, 티켓, co-workspace, 허브-스포크 서비스 토폴로지를 색으로 구분해 읽는다.</p>
-  <div class="keypoints"><div class="kp-title">이 장에서 다루는 내용</div><ul><li>L0→L3 배포·업그레이드</li><li>백포팅·upstream 요청</li><li>티켓과 co-workspace</li><li>외부 의존성(2026-11)</li><li>놓치기 쉬운 8가지</li></ul></div>
+  <p class="lead">워크스페이스는 L0부터 L3까지 네 계층이 각자 소유한 자산을 편집하고, 그 사이로 배포와 업그레이드, 역방향 흐름이 오간다. 이 부록은 그 전체 구조를 한 장의 지도로 보여 주고, 흐름을 색으로 구분해 읽는 방법과 외부 의존성, 지도에서 놓치기 쉬운 지점을 정리한다.</p>
+  <div class="keypoints"><div class="kp-title">이 부록에서 다루는 것</div><ul><li>계층별로 누가 무엇을 소유하는지</li><li>배포·업그레이드와 역방향 흐름을 색으로 구분해 읽는 방법</li><li>워크스페이스 밖에서 들어오는 의존성</li><li>지도를 읽을 때 놓치기 쉬운 지점과 확인 순서</li></ul></div>
   <h2 id="map">지도 전체 보기</h2><p>각 계층은 자신이 소유한 자산을 편집합니다. L0는 workspace 자산, L1은 공통 템플릿, L2는 변형, L3는 프로젝트를 소유합니다. 전달된 공통 자산은 원천과 전달 계약에 따라 갱신하며, 재사용 가능한 작업과 문제는 승격 또는 upstream 요청으로 전달합니다.</p>
   <div class="diagram-frame zoom-wrap" data-zoom><svg viewBox="0 0 2600 2390" width="100%" role="img" aria-label="L0 루트에서 L1 common, L2 변형, L3 프로젝트로 이어지는 배포·업그레이드 흐름과 백포팅, upstream 요청, 티켓 상태, co-workspace 파이프라인, 거버넌스 제어면을 한 장에 담은 통합 아키텍처 다이어그램, 허브-스포크 서비스 토폴로지 밴드 포함" lang="ko" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',Helvetica,Arial,sans-serif">
 <title>ai_workspace 통합 아키텍처 — 허브-스포크 서비스 토폴로지 포함</title>

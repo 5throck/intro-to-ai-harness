@@ -30,18 +30,15 @@
  <article class="reading">
   <div class="chapter-eyebrow">14장</div>
   <h1>워크플로우와 자동화 이해</h1>
-  <p class="lead">이 장에서는 AI 하니스의 워크플로우 자동화에 대해 다룹니다. <code>/sync</code> 명령어, Git/GitHub PR, 훅(Hooks), CI/CD 기초, 그리고 <code>dev-sync.ts</code>의 작동 원리를 배워보겠습니다.</p>
+  <p class="lead">자동화는 사람이 반복하던 확인과 기록을 명령 하나로 모으는 일이다. 이 장은 <code>/sync</code>가 커밋에서 검증과 PR 생성까지 거치는 단계, Git과 GitHub PR의 기본 개념, 훅과 CI/CD가 변경을 막거나 통과시키는 지점, <code>dev-sync.ts</code>가 그 순서를 실행하는 방식을 다룬다. 마지막으로 표준 운영 원칙을 실제 작업 흐름에 적용해 본다.</p>
   <p class="source-line">출처: <a href="https://github.com/5throck/ai-workspace-standards/blob/main/skills/sync/SKILL.md" target="_blank" rel="noopener noreferrer">sync 스킬 안내</a></p>
   <div class="keypoints">
-    <div class="kp-title">이 장에서 다루는 내용</div>
+    <div class="kp-title">이 장에서 다루는 것</div>
     <ul>
-      <li>자동화가 왜 중요한지</li>
-      <li><code>/sync</code> 명령어의 작동 방식</li>
-      <li>Git과 GitHub PR 기초</li>
-      <li>훅(Hook) 개념</li>
-      <li>CI/CD 기초</li>
-      <li><code>dev-sync.ts</code> 내부 구조</li>
-      <li>실습: 전체 워크플로우 직접 체험</li>
+      <li>반복되는 검증과 기록을 명령 하나로 모으는 이유</li>
+      <li><code>/sync</code>가 커밋에서 PR 생성까지 거치는 단계</li>
+      <li>훅과 CI/CD가 변경을 차단하거나 통과시키는 지점</li>
+      <li>변경을 PR로만 반영하도록 판단하는 운영 원칙</li>
     </ul>
   </div>
 
@@ -790,7 +787,7 @@ git add agents/my-agent.md
 <button type="button" class="copy-btn">복사</button>
 </div>
 
-  <h2 id="standards-operations">표준 운영 원칙: 얇은 지시, 명확한 소유권, PR 기반 변경</h2><p>AGENTS.md는 전체 규칙을 복제하는 파일이 아니라 얇은 디스패처다. 핵심 금지 사항과 읽을 문서의 포인터만 두고, 상세 거버넌스는 단일 출처 문서로 분리한다. 스킬은 L0 표준, L1 템플릿, L2 변형 소유권을 구분해 관리하며, L3 프로젝트의 전달 스냅샷은 자동 동기화되지 않는 배포 결과로 취급한다.</p><p>브랜치는 <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code> 형식으로 만들고, <code>/sync</code>가 만든 변경도 반드시 PR로 검토·CI 검증·병합한다.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 프로젝트 스냅샷 → PR"><title>AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 프로젝트 스냅샷 → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 프로젝트 스냅샷 → PR</text></svg></div><div class="keypoints"><div class="kp-title">Checklist</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
+  <h2 id="standards-operations">표준 운영 원칙: 얇은 지시, 명확한 소유권, PR 기반 변경</h2><p>AGENTS.md는 전체 규칙을 복제하는 파일이 아니라 얇은 디스패처다. 핵심 금지 사항과 읽을 문서의 포인터만 두고, 상세 거버넌스는 단일 출처 문서로 분리한다. 스킬은 L0 표준, L1 템플릿, L2 변형 소유권을 구분해 관리하며, L3 프로젝트의 전달 스냅샷은 자동 동기화되지 않는 배포 결과로 취급한다.</p><p>브랜치는 <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code> 형식으로 만들고, <code>/sync</code>가 만든 변경도 반드시 PR로 검토·CI 검증·병합한다.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 프로젝트 스냅샷 → PR"><title>AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 프로젝트 스냅샷 → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 프로젝트 스냅샷 → PR</text></svg></div><div class="keypoints"><div class="kp-title">체크리스트</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
   <div class="chapter-nav">
     <a href="../ch13/13_Building_Agent_Team.html" class="prev">
       <div class="dir">&larr; 이전 장</div>

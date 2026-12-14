@@ -30,18 +30,15 @@
  <article class="reading">
   <div class="chapter-eyebrow">Capítulo 14</div>
   <h1>Comprendiendo flujos de trabajo y automatización</h1>
-  <p class="lead">Este capítulo cubre la automatización de flujos de trabajo en el harness de IA &mdash; el comando /sync, los PRs de Git/GitHub, los hooks, lo básico de CI/CD y cómo funciona dev-sync.ts.</p>
+  <p class="lead">La automatización traslada las comprobaciones y los registros repetidos de las personas a un solo comando. Este capítulo cubre las etapas que ejecuta <code>/sync</code> desde el commit y la verificación hasta la creación del pull request, los fundamentos de Git y los PR de GitHub, los puntos donde los hooks y CI/CD bloquean o dejan pasar un cambio, y cómo <code>dev-sync.ts</code> ejecuta ese orden. Cierra aplicando los estándares operativos a un flujo de trabajo real.</p>
   <p class="source-line">Fuente: <a href="https://github.com/5throck/ai-workspace-standards/blob/main/skills/sync/SKILL.md" target="_blank" rel="noopener noreferrer">Guía del skill sync</a></p>
   <div class="keypoints">
-    <div class="kp-title">Lo que cubre este capítulo</div>
+    <div class="kp-title">Qué cubre este capítulo</div>
     <ul>
-      <li>Why automation matters</li>
-      <li>How /sync works</li>
-      <li>Git and GitHub PR basics</li>
-      <li>Hook concepts</li>
-      <li>CI/CD basics</li>
-      <li>dev-sync.ts internals</li>
-      <li>Practice: walk through a full workflow</li>
+      <li>Por qué las comprobaciones y los registros repetidos pasan a un solo comando</li>
+      <li>Las etapas que ejecuta <code>/sync</code> desde el commit hasta la creación del pull request</li>
+      <li>Los puntos donde los hooks y CI/CD bloquean un cambio o lo dejan pasar</li>
+      <li>La regla operativa de que todo cambio entra mediante un pull request</li>
     </ul>
   </div>
 
@@ -772,7 +769,7 @@ git add agents/my-agent.md
 <button type="button" class="copy-btn">Copiar</button>
 </div>
 
-  <h2 id="standards-operations">Estándares operativos: instrucciones ligeras, propiedad clara y cambios mediante PR</h2><p>AGENTS.md es un despachador ligero, no una copia de todas las reglas. Conserva solo límites esenciales y enlaces; mantén la gobernanza detallada en documentos de fuente única. Distingue la propiedad de skills entre estándares L0, plantillas L1 y variantes L2, y trata las instantáneas de entrega de proyectos L3 como resultados de despliegue que no se sincronizan automáticamente.</p><p>Crea ramas con <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code>. Los cambios generados por <code>/sync</code> también requieren revisión por PR, verificación de CI y fusión.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea del proyecto L3 → PR"><title>AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea del proyecto L3 → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea del proyecto L3 → PR</text></svg></div><div class="keypoints"><div class="kp-title">Checklist</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
+  <h2 id="standards-operations">Estándares operativos: instrucciones ligeras, propiedad clara y cambios mediante PR</h2><p>AGENTS.md es un despachador ligero, no una copia de todas las reglas. Conserva solo límites esenciales y enlaces; mantén la gobernanza detallada en documentos de fuente única. Distingue la propiedad de skills entre estándares L0, plantillas L1 y variantes L2, y trata las instantáneas de entrega de proyectos L3 como resultados de despliegue que no se sincronizan automáticamente.</p><p>Crea ramas con <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code>. Los cambios generados por <code>/sync</code> también requieren revisión por PR, verificación de CI y fusión.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea del proyecto L3 → PR"><title>AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea del proyecto L3 → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → documentos enlazados → propiedad L0/L1/L2 → instantánea del proyecto L3 → PR</text></svg></div><div class="keypoints"><div class="kp-title">Lista de verificación</div><ul><li>AGENTS.md is a pointer, not a second policy source.</li><li>L3 snapshots need an explicit refresh.</li><li>Every shared change lands through a reviewed PR.</li></ul></div>
   <div class="chapter-nav">
     <a href="../ch13/13_Building_Agent_Team_es.html" class="prev">
       <div class="dir">&larr; Capítulo anterior</div>

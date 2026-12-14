@@ -114,7 +114,7 @@
     </svg>
   </div>
 
-  <p>여섯 서비스 모두 <strong>무료로 제공</strong>되며 개인 개발자도 발급 절차만 거치면 바로 사용할 수 있습니다. 다만 승인 소요 시간은 서비스마다 다릅니다 — DART와 ECOS는 즉시 발급되고, 국가법령정보센터는 1–2 영업일이 걸리며, KRX와 공공데이터포털 일부 데이터셋은 관리자 승인이 필요하고, KOSIS는 공식 문서화된 기준이 없어 포털 공지로 확인해야 합니다.</p>
+  <p>여섯 서비스 모두 <strong>무료로 제공</strong>되며 개인 개발자도 발급 절차만 거치면 바로 사용할 수 있습니다. 다만 승인 소요 시간은 서비스마다 다릅니다 — DART와 ECOS는 즉시 발급되고, 국가법령정보센터는 1–2 영업일이 걸리며, KRX와 공공데이터포털 일부 데이터셋은 관리자 승인이 필요하고, KOSIS는 공식 문서에서 확인되지 않아 포털 공지로 확인해야 합니다.</p>
 
   <!-- ============================================================
        SECTION 2: API 키 한눈에 보기
@@ -180,7 +180,7 @@
   </table>
 
   <div class="note">
-    국가법령정보센터는 별도의 키 문자열 대신 <strong>가입 시 등록한 이메일 ID</strong>를 OC 식별자로 사용합니다. KOSIS의 승인 절차와 소요 시간은 공식적으로 문서화되어 있지 않으니, 신청 후 <strong>포털 공지사항</strong>에서 확인하세요.
+    국가법령정보센터는 별도의 키 문자열 대신 <strong>가입 시 등록한 이메일 ID</strong>를 OC 식별자로 사용합니다. KOSIS의 승인 절차와 소요 시간은 공식 문서에서 확인되지 않으므로, 신청 후 <strong>포털 공지사항</strong>에서 확인하세요.
   </div>
 
   <!-- ============================================================
@@ -309,7 +309,7 @@
   <p><a href="https://open.law.go.kr/" target="_blank">open.law.go.kr</a> 에서 회원가입한 뒤, 상단 메뉴 <strong>OPEN API &gt; 활용신청</strong>에서 사용할 API를 선택해 신청합니다. 승인까지 보통 <strong>1–2 영업일</strong>이 걸립니다.</p>
 
   <h3>OC 식별자</h3>
-  <p>국가법령정보센터 API는 별도의 키 문자열을 발급하지 않습니다. 대신 <strong>가입할 때 등록한 이메일 ID 전체</strong>(예: <code>myname@example.com</code>)를 OC 식별자로 사용합니다. 환경 변수 <code>LAW_API_OC</code>에 이메일 ID를 그대로 저장하고, 요청 시 <code>OC=</code> 파라미터로 전달합니다.</p>
+  <p>국가법령정보센터 API는 별도의 키 문자열을 발급하지 않습니다. 대신 <strong>가입할 때 등록한 이메일 ID</strong>를 OC 식별자로 사용합니다. 이메일 전체 주소(예: <code>myname@example.com</code>)인지 local part(예: <code>myname</code>)인지는 발급 환경에 따라 다를 수 있으므로, 첫 호출에서 통과하는 값을 확인해 <code>LAW_API_OC</code>에 저장하고 요청 시 <code>OC=</code> 파라미터로 전달합니다.</p>
 
   <div class="warn">
     요청에 <code>type=JSON</code>을 명시하지 않으면 API는 JSON 대신 <strong>HTML 페이지</strong>를 반환합니다. 요청마다 반드시 <code>type=JSON</code>을 포함하세요.
@@ -334,7 +334,7 @@
   <p><a href="https://kosis.kr/openapi/" target="_blank">kosis.kr/openapi</a> 에서 회원가입한 뒤 <strong>활용신청</strong> 메뉴에서 Open API 사용을 신청합니다.</p>
 
   <div class="note">
-    KOSIS의 활용신청 <strong>승인 절차와 소요 시간은 공식적으로 문서화되어 있지 않습니다</strong>. 신청 후 포털 공지사항과 마이페이지에서 승인 상태를 직접 확인하세요. 승인 전에는 API 호출이 거부됩니다.
+    KOSIS의 활용신청 <strong>승인 절차와 소요 시간은 공식 문서에서 확인되지 않습니다</strong>. 신청 후 포털 공지사항과 마이페이지에서 승인 상태를 직접 확인하세요. 승인 전에는 API 호출이 거부됩니다.
   </div>
 
   <h3>요청 방식</h3>
@@ -438,7 +438,7 @@ export DATA_GO_KR_API_KEY="발급받은-공공데이터포털-서비스키"</cod
   <p><strong>ECOS — 100대 통계지표 (공개 <code>sample</code> 키로 동작, 가입 불필요)</strong></p>
   <div class="code-block">
 <pre><code># ECOS — 100대 통계지표 (공개 데모 키로 동작)
-curl -fsS --get 'https://ecos.bok.or.kr/api/KeyStatisticList/sample/json/kr/0/10/'</code></pre>
+curl -fsS --get 'https://ecos.bok.or.kr/api/KeyStatisticList/sample/json/kr/1/10/'</code></pre>
 <button type="button" class="copy-btn">복사</button>
 </div>
   <p><strong>기대 결과:</strong> 환율·기준금리·성장률 등 최신 핵심 지표가 담긴 JSON이 출력됩니다. 직접 발급받은 키가 있으면 <code>sample</code>을 <code>$ECOS_API_KEY</code>로 바꾸세요.</p>
@@ -548,7 +548,7 @@ curl -fsS --get 'https://kosis.kr/openapi/statisticsList.do' \
        ============================================================ -->
   <h2 id="license">라이선스와 출처 표기</h2>
 
-  <p>각 데이터의 제공 기관, 자료별 이용약관과 라이선스를 확인하세요. 공공누리 유형에 따라 상업적 이용 또는 변경이 제한될 수 있고 제3자 권리가 적용될 수 있습니다. 출처 표기만으로 모든 재사용이 허용되는 것은 아닙니다. 법령 등은 적용되는 법적 지위가 다를 수 있습니다. <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp" target="_blank" rel="noopener noreferrer">KOGL</a></p>
+  <p>각 데이터의 제공 기관, 자료별 이용약관과 라이선스를 확인하세요. 공공누리 유형에 따라 상업적 이용 또는 변경이 제한될 수 있고 제3자 권리가 적용될 수 있습니다. 출처 표기만으로 모든 재사용이 허용되는 것은 아닙니다. 법령 등은 적용되는 법적 지위가 다를 수 있습니다. <a href="https://www.kogl.or.kr/info/licenseType.do" target="_blank" rel="noopener noreferrer">KOGL</a></p>
 
   <div class="chapter-nav">
     <a href="C_Low_Cost_Backends.html" class="prev">

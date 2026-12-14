@@ -316,7 +316,7 @@
       <tr>
         <td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:monospace;font-size:12px;">metadata.type</td>
         <td style="padding:8px 12px;border-bottom:1px solid var(--border);">任意</td>
-        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">automation / quality / lifecycle</td>
+        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">process / security / quality / lifecycle</td>
         <td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:monospace;font-size:12px;">quality</td>
       </tr>
       <tr>
@@ -348,7 +348,7 @@
         <strong>version</strong> &mdash; スキルのバージョン番号です。セマンティックバージョニング（Semantic Versioning）形式（<code>MAJOR.MINOR.PATCH</code>）を推奨します。例: <code>"1.0.0"</code>、<code>"1.1.0"</code>、<code>"2.0.0"</code>。
       </li>
       <li>
-        <strong>metadata.type</strong> &mdash; スキルの分類です。<code>automation</code>（自動化）、<code>quality</code>（品質管理）、<code>lifecycle</code>（ライフサイクル管理）のいずれかを選びます。スキル一覧の絞り込みや整理に便利です。
+        <strong>metadata.type</strong> &mdash; スキルの分類です。<code>process</code>（プロセス）、<code>security</code>（セキュリティ）、<code>quality</code>（品質管理）、<code>lifecycle</code>（ライフサイクル管理）のいずれかを選びます。スキル一覧の絞り込みや整理に便利です。
       </li>
       <li>
         <strong>metadata.triggers</strong> &mdash; スキルが自動で有効化されるトリガーキーワードの一覧です。ユーザーがこれらのキーワードを含む依頼をすると、PMがそのスキルをマッチングしてディスパッチします。トリガーは具体的なほど正確にマッチします。
@@ -636,7 +636,7 @@ metadata:
       <li><code>scripts/skill-session-review.ts</code> は失敗を<strong>観測された症状（Observed Symptoms）</strong>（例: <code>description_trigger_mismatch</code>、<code>missing_procedure</code>）に分類し、<code>memory/skill-review/YYYY-MM-DD.md</code> に記録します。</li>
       <li>修正は人のゲートで管理します。候補は <code>proposed &rarr; triaged &rarr; approved/rejected &rarr; applied</code> と進み、スクリプトがスキルを自動修正することはありません。</li>
     </ul>
-    <p>ロスターも変化し続けます。上の手順は、そのような変化を取り込めるように設計されています。<code>meeting</code> は現在 <code>meeting-facilitation</code> v1.6.0 のトリガー別名にすぎず（2026-11-21から会議をターンベースの対話で進めます。直後の最新情報ノートを参照。独立した <code>skills/meeting/</code> ディレクトリはありません）、<code>simulate-pipeline</code> v1.0.0 は2つのスモークテストスキルを1つに統合しました。また、<code>validate-docs-links</code> は <code>removal-date: 2026-12-09</code> とともに <code>deprecated</code> となり、リンク検査の役割は <code>project-review</code> ベースラインに移りました。最後の例は、この章の前半で見た <code>status</code> フィールド表が実務で機能する姿です。最新の動きは <code>decision-write-integrity</code> v1.0.0（2026-10-28）の追加です &mdash; 人間の意思決定の記録（承認、カウンターサイン、スナップショットハッシュ確認）をめぐる整合性ゲートの設計指針をまとめたフリートプロセススキルで、co-newbizのゲート整合性パターン（ADR-0186）から蒸留されました。</p>
+    <p>ロスターも変化し続けます。上の手順は、そのような変化を取り込めるように設計されています。<code>meeting</code> は現在 <code>meeting-facilitation</code> v1.6.0 のトリガー別名にすぎず（2026-11-21から会議をターンベースの対話で進めます。直後の最新情報ノートを参照。独立した <code>skills/meeting/</code> ディレクトリはありません）、<code>simulate-pipeline</code> v1.0.0 は2つのスモークテストスキルを1つに統合しました。また、<code>validate-docs-links</code> はすでに削除されました &mdash; 2026-09-09に <code>deprecated</code> となり、予定日（2026-12-09）より前の2026-09-12にスキルディレクトリが削除され（<code>docs/lifecycle/skills/validate-docs-links.md</code>）、リンク検査は <code>scripts/validate-docs-links.ts</code> と <code>project-review</code> ベースラインの検査が担います。最後の例は、この章の前半で見た <code>status</code> フィールド表が実務で機能する姿です。最新の動きは <code>decision-write-integrity</code> v1.0.0（2026-10-28）の追加です &mdash; 人間の意思決定の記録（承認、カウンターサイン、スナップショットハッシュ確認）をめぐる整合性ゲートの設計指針をまとめたフリートプロセススキルで、co-newbizのゲート整合性パターン（ADR-0186）から蒸留されました。</p>
   </div>
 
   <div class="note"><strong>最新情報（2026-11）：</strong><code>meeting-facilitation</code> v1.6.0（U-20261121-001）はエージェント会議をターンベースの対話方式に変えました。アジェンダ設定では2&ndash;5個の名前付き議題に絞り込み、各議題ごとに3&ndash;5人の参加者を選定します &mdash; 異議席（dissent seat）は必ず選定され、不参加者の沈黙は同意として数えません。議論はターン予算の中で進み、各ターンはちょうど1つのムーブです: <code>propose</code>、<code>ask</code>、<code>answer</code>、<code>rebut</code>、<code>concede</code>、<code>amend</code>、<code>pass</code> &mdash; すべてのターンは表示名で特定のピアに向けられます。発話者が変わるたびにファシリテーターは進行行を1行出します: <code>issue i/n &middot; speaker &lt;表示名&gt; &middot; turns used t/&lt;budget&gt;</code>。議題ごとの合意はその議題の参加者だけが投票し（<code>accept</code>、または1行の理由付き <code>reserve</code> &mdash; 議長は投票しません）、<code>agreed</code>、<code>narrowed</code>、<code>unresolved</code> で閉じます &mdash; すべての合意文はユーザーの承認を待つ PROPOSAL であり、決定ではありません。議事録は <code>memory/meeting-YYYY-MM-DD-[slug].md</code> に残り、KEY EXCHANGES と保存された異議を逐語的に引用し、ターン全文の transcript 付録を付けます。</div>
@@ -771,7 +771,7 @@ bun scripts/sync-skills.ts</code></pre>
     <div class="code-block">
 <pre><code>---
 name: my-reviewer
-status: active
+status: draft
 description: >
   Reviews document quality and provides structured feedback.
   Checks readability, consistency, and completeness of

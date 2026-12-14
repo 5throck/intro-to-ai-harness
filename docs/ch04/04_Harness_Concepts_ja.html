@@ -555,7 +555,7 @@ dispatch_triggers:
   <div class="step-list">
     <ol>
       <li>
-        <strong>Tool-Level（ツールレベル）</strong> &mdash; エージェントツール自体がPMを迂回する呼び出しを拒否します。最も強力な強制層で、正しい鍵でのみ開く施錠された扉のようなものです。2026年10月から、この層はコードで強制されます。<code>scripts/hooks/pm-dispatch-gate.ts</code> フックがスペシャリストのディスパッチ（Claude Codeの <code>Agent</code> ツール、Gemini CLIの <code>invoke_subagent</code>）を横取りし、セッションに新しいPMロールマーカー（<code>scripts/hooks/pm-role-bootstrap.ts</code> がSessionStart時に記録、24時間有効）がなければ、Claude Codeでは人間の確認へ回し、Gemini CLIでは理由付きで拒否します。ゲートはfail-openです。想定外のペイロードはブロックせずに通します。
+        <strong>Tool-Level（ツールレベル）</strong> &mdash; エージェントツール自体がPMを迂回する呼び出しを拒否します。最も強力な強制層で、正しい鍵でのみ開く施錠された扉のようなものです。2026年10月から、この層はコードで強制されます。<code>scripts/hooks/pm-dispatch-gate.ts</code> フックがスペシャリストのディスパッチ（Claude Codeの <code>Agent</code> ツール、Gemini CLIの <code>invoke_subagent</code>）を横取りし、セッションに新しいPMロールマーカー（<code>scripts/hooks/pm-role-bootstrap.ts</code> がSessionStart時に記録、7日間有効で、受け入れられたディスパッチごとに延長）がなければ、Claude Codeでは人間の確認へ回し、Gemini CLIでは理由付きで拒否します。ゲートはfail-openです。想定外のペイロードはブロックせずに通します。
       </li>
       <li>
         <strong>System Prompt-Level（システムプロンプトレベル）</strong> &mdash; プラットフォーム（Claude CodeまたはAntigravity CLI）がPMのルールを最初に読み込むため、AIは最初からリクエストをPM経由にすべきだと認識します。
@@ -564,7 +564,7 @@ dispatch_triggers:
         <strong>Agent File-Level（エージェントファイルレベル）</strong> &mdash; すべてのスペシャリストエージェント定義ファイルには、PMだけが自分をディスパッチできると明記した「PM-ONLY INVOCATION」セクションが含まれています。
       </li>
       <li>
-        <strong>QA Gate-Level（品質レビューレベル）</strong> &mdash; 監査（auditor）エージェントがフェーズ6の品質監査でPM迂回の試みを検出し、違反として報告します。
+        <strong>QA Gate-Level（品質レビューレベル）</strong> &mdash; プロジェクト内ではPMがフェーズ6の品質ゲート（<code>scripts/qa-gate.ts</code>）を自ら実行して結果を確認し、ワークスペースルートではそのゲートを監査（auditor）エージェントが実行・検証します。監査エージェントはプロジェクトへは派遣されません。
       </li>
     </ol>
   </div>

@@ -46,31 +46,34 @@
     <rect x="22" y="48" width="118" height="56" rx="10" fill="var(--bg-info)" stroke="var(--border)"/><text x="81" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Intent</text><path d="M142 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a0)"/><rect x="172" y="48" width="118" height="56" rx="10" fill="var(--bg-success)" stroke="var(--border)"/><text x="231" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Rules</text><path d="M292 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a0)"/><rect x="322" y="48" width="118" height="56" rx="10" fill="var(--bg-note)" stroke="var(--border)"/><text x="381" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Components</text><path d="M442 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a0)"/><rect x="472" y="48" width="118" height="56" rx="10" fill="var(--bg-warn)" stroke="var(--border)"/><text x="531" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Evidence</text>
     <defs><marker id="a0" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/></marker></defs>
   </svg>
-</div><table><thead><tr><th>Elemento</th><th>Intención</th></tr></thead><tbody><tr><td>Tarea</td><td> acción que se debe completar</td></tr><tr><td>Jerarquía</td><td> orden de lectura</td></tr><tr><td>Restricciones</td><td> accesibilidad, pantallas estrechas, texto largo y fallos</td></tr></tbody></table><div class="flow-box"><strong>Estándar:</strong> Solicitud → tarea de usuario → patrón estándar → implementación → revisión</div><h2 id="principles">Principios: consistencia, claridad y recuperación</h2><p>Los principios explican cómo decidir; los tokens dan a la decisión un nombre reutilizable. Un token semántico conserva la intención en código, documentación y modo oscuro.</p><p>Nombra un rol en lugar de un color bruto o píxeles arbitrarios. Un cambio de marca o accesibilidad actualizará una definición en vez de reparar cada pantalla.</p><div class="diagram-frame">
+</div><table><thead><tr><th>Elemento</th><th>Intención</th></tr></thead><tbody><tr><td>Tarea</td><td> acción que se debe completar</td></tr><tr><td>Jerarquía</td><td> orden de lectura</td></tr><tr><td>Restricciones</td><td> accesibilidad, pantallas estrechas, texto largo y fallos</td></tr></tbody></table><div class="flow-box"><strong>Estándar:</strong> Solicitud → tarea de usuario → patrón estándar → implementación → revisión</div><h2 id="principles">Principios: consistencia, claridad y recuperación</h2><p>Los principios explican cómo decidir; los tokens dan a la decisión un nombre reutilizable. Por ejemplo, “mostrar una solución junto con la advertencia, sin bloquear la acción” es un principio. Nombres semánticos como <code>--color-warning-bg</code> y <code>--color-warning-border</code> conservan esa misma intención en el código, la documentación y el modo oscuro.</p><p>Nombra un rol en lugar de un color bruto o píxeles arbitrarios. Un cambio de marca o accesibilidad actualizará una definición en vez de reparar cada pantalla.</p><div class="diagram-frame">
   <svg viewBox="0 0 640 145" width="100%" role="img" aria-label="Principios: consistencia, claridad y recuperación">
     <title>Principios: consistencia, claridad y recuperación</title>
     <text x="22" y="27" font-size="13" font-weight="700" fill="var(--text)">Rules · Principios: consistencia, claridad y recuperación</text>
     <rect x="22" y="48" width="118" height="56" rx="10" fill="var(--bg-info)" stroke="var(--border)"/><text x="81" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Intent</text><path d="M142 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/><rect x="172" y="48" width="118" height="56" rx="10" fill="var(--bg-success)" stroke="var(--border)"/><text x="231" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Rules</text><path d="M292 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/><rect x="322" y="48" width="118" height="56" rx="10" fill="var(--bg-note)" stroke="var(--border)"/><text x="381" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Components</text><path d="M442 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/><rect x="472" y="48" width="118" height="56" rx="10" fill="var(--bg-warn)" stroke="var(--border)"/><text x="531" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Evidence</text>
     <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/></marker></defs>
   </svg>
-</div><table><thead><tr><th>Elemento</th><th>Intención</th></tr></thead><tbody><tr><td>Consistencia</td><td> un significado tiene un tratamiento.</td></tr><tr><td>Claridad</td><td> una acción principal por pantalla.</td></tr><tr><td>Accesibilidad</td><td> el color no es la única señal.</td></tr><tr><td>Recuperación</td><td> confirma o permite cancelar acciones riesgosas.</td></tr></tbody></table><div class="flow-box"><strong>Estándar:</strong> Principio → token semántico → regla de componente → criterio</div><h3>Práctica</h3><p>Nombra un rol en lugar de un color bruto o píxeles arbitrarios. Un cambio de marca o accesibilidad actualizará una definición en vez de reparar cada pantalla.</p><div class="code-block"><pre><code># design-contract.yaml
-screen: report-review
-primary_task: approve-or-return-a-report
-states: [default, loading, empty, error, forbidden]
+</div><table><thead><tr><th>Elemento</th><th>Intención</th></tr></thead><tbody><tr><td>Consistencia</td><td> un significado tiene un tratamiento.</td></tr><tr><td>Claridad</td><td> una acción principal por pantalla.</td></tr><tr><td>Accesibilidad</td><td> el color no es la única señal.</td></tr><tr><td>Recuperación</td><td> confirma o permite cancelar acciones riesgosas.</td></tr></tbody></table><div class="flow-box"><strong>Estándar:</strong> Principio → token semántico → regla de componente → criterio</div><h3>Práctica</h3><p>Nombra un rol en lugar de un color bruto o píxeles arbitrarios. Un cambio de marca o accesibilidad actualizará una definición en vez de reparar cada pantalla.</p><div class="code-block"><pre><code># docs/design/components.registry.yaml (extracto)
 components:
-  - status-panel
-  - review-summary
-  - primary-action
-acceptance:
-  - one-primary-action
-  - keyboard-reachable
-  - semantic-tokens-only</code></pre><button class="copy-btn" aria-label="Copy code">Copy</button></div>
+  - id: button
+    tokens:
+      default: [--color-primary, --color-background, --border-radius-md, --spacing-md, --spacing-lg, --target-size, --motion-duration-fast]
+      focus: [--focus-ring, --focus-ring-offset]
+    layout_primitives: [flex]
+    status: active
+
+# docs/design/patterns.registry.yaml (extracto)
+patterns:
+  - id: feedback
+    trigger: "Async state surfaces: loading, empty, error, and mutation toasts"
+    entry_tokens: [--color-danger-bg, --color-success-bg, --motion-duration-normal, --target-size]
+    composes_from: [alert, skeleton, button, badge]</code></pre><button class="copy-btn" aria-label="Copy code">Copy</button></div>
 <h2 id="design-guides">Guías de diseño: espaciado, jerarquía, lenguaje y respuesta</h2><p>Las guías de diseño son un lenguaje de trabajo para que personas y pantallas completen la misma tarea de modo consistente. El espaciado muestra relaciones; títulos, cuerpo y texto auxiliar crean orden de lectura. El texto declara primero la acción.</p><p>Copia reglas existentes para una pantalla nueva y registra solo diferencias necesarias. No añadas espacios arbitrarios, anchos fijos ni etiquetas de botón ambiguas sin razón de revisión.</p><div class="diagram-frame"><svg viewBox="0 0 640 115" width="100%" role="img" aria-label="Guías de diseño: espaciado, jerarquía, lenguaje y respuesta"><title>Guías de diseño: espaciado, jerarquía, lenguaje y respuesta</title>
 <text x="20" y="26" font-size="13" font-weight="700" fill="var(--text)">Tarea → jerarquía → reglas de espacio y texto → revisión adaptable</text>
 <rect x="20" y="48" width="600" height="38" rx="10" fill="var(--bg-info)" stroke="var(--border)"/>
 <text x="320" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Guías de diseño: espaciado, jerarquía, lenguaje y respuesta</text></svg></div><table><thead><tr><th>Element</th><th>Rule</th></tr></thead><tbody><tr><td>Espaciado</td><td>Usa menos espacio para relaciones más cercanas.</td></tr><tr><td>Jerarquía</td><td>Da tipografía por rol a título, cuerpo y apoyo.</td></tr><tr><td>Lenguaje</td><td>Explica acción y resultado antes de adornos.</td></tr><tr><td>Respuesta</td><td>Usa ancho flexible y reflujo por prioridad.</td></tr></tbody></table><div class="flow-box"><strong>Guide:</strong> Tarea → jerarquía → reglas de espacio y texto → revisión adaptable</div>
 <h2 id="color-system">Sistema de Color y Accesibilidad</h2>
-<p>Un sistema de color es un contrato de significado, no una colección de paletas. La paleta base solo ofrece escalas; las pantallas usan tokens semánticos como <code>text</code>, <code>surface</code>, <code>border</code>, <code>action</code>, <code>success</code>, <code>warning</code> y <code>error</code>. Así, un cambio de marca o modo oscuro no redefine fallo, advertencia y finalización en cada pantalla.</p><p>La accesibilidad es una condición de validación del sistema de color. No comuniques éxito, error o selección solo con color: añade texto, iconos, bordes o patrones. Revisa contraste y foco de teclado para texto, iconos, anillos de foco y límites de error en modo claro y oscuro.</p>
+<p>Un sistema de color es un contrato de significado, no una colección de paletas. La paleta base solo ofrece escalas; las pantallas usan tokens semánticos como <code>--color-primary</code>, <code>--color-secondary</code>, <code>--color-background</code>, <code>--color-text</code>, <code>--color-success</code>, <code>--color-warning</code> y <code>--color-danger</code> (los colores de estado vienen en juegos bg/fg/border como <code>--color-danger-bg</code>, <code>--color-danger-fg</code> y <code>--color-danger-border</code>). Así, un cambio de marca o modo oscuro no redefine fallo, advertencia y finalización en cada pantalla.</p><p>La accesibilidad es una condición de validación del sistema de color. No comuniques éxito, error o selección solo con color: añade texto, iconos, bordes o patrones. Revisa contraste y foco de teclado para texto, iconos, anillos de foco y límites de error en modo claro y oscuro.</p>
 <div class="diagram-frame"><svg viewBox="0 0 640 170" width="100%" role="img" aria-label="Flujo de validación de tokens de color y accesibilidad">
 <title>Flujo de validación de tokens de color y accesibilidad</title>
 <rect x="20" y="55" width="120" height="60" rx="10" fill="var(--bg-info)" stroke="var(--border)"/><text x="80" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Palette</text>
@@ -87,13 +90,20 @@ acceptance:
 <div class="flow-box"><strong>Standard:</strong> Paleta base → tokens semánticos → estados de componente → revisión clara/oscura</div>
 <h3>Práctica de revisión de estados de color</h3><p>Pide a la IA usar tokens semánticos y no valores de color directos. Revisa estados normal, hover, focus, disabled y error en una pantalla; después verifica que el estado y la siguiente acción sigan claros sin color.</p>
 <div class="code-block"><pre><code>{
-  "color": {
-    "brand": { "$value": "#0969da", "$type": "color" },
-    "action-primary": { "$value": "{color.brand}", "$type": "color" },
-    "status-error": { "$value": "#cf222e", "$type": "color" },
-    "focus-ring": { "$value": "{color.action-primary}", "$type": "color" }
+  "primitive": {
+    "color": { "blue": { "500": "#0066cc" }, "red": { "500": "#dc3545" } }
+  },
+  "semantic": {
+    "color": {
+      "primary": "var(--color-blue-500)",
+      "danger": "var(--color-red-500)"
+    }
+  },
+  "component": {
+    "button": { "primary-bg": "var(--color-primary)" }
   }
 }</code></pre><button class="copy-btn" aria-label="Copy code">Copy</button></div>
+<p><code>bun scripts/compile-tokens.ts</code> compila estas tres capas en propiedades personalizadas de CSS y constantes de TypeScript. Las claves de capa (<code>primitive</code>/<code>semantic</code>/<code>component</code>) se quitan de los nombres de variable, así que <code>semantic.color.primary</code> pasa a ser <code>--color-primary</code>.</p>
 <h2 id="typography">Sistema de tipografía y fuentes</h2><p>Las fuentes son infraestructura de interfaz para velocidad de lectura y jerarquía. Separa roles de cuerpo, título, apoyo y código; administra familia, peso, tamaño, altura de línea y espaciado como tokens. Define cobertura de glifos y fallback multilingüe.</p><p>El documento debe leerse cuando una fuente web tarda o falla. Revisa fallback del sistema, código monoespaciado, salto de texto largo y tamaños legibles en tablas y botones.</p><div class="diagram-frame"><svg viewBox="0 0 640 115" width="100%" role="img" aria-label="Sistema de tipografía y fuentes"><title>Sistema de tipografía y fuentes</title>
 <text x="20" y="26" font-size="13" font-weight="700" fill="var(--text)">Rol de fuente → token tipográfico → fallback multilingüe → revisión</text>
 <rect x="20" y="48" width="600" height="38" rx="10" fill="var(--bg-info)" stroke="var(--border)"/>

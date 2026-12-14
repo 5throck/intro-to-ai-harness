@@ -17,6 +17,7 @@
   <div class="nav-title">Cap. 3 &middot; Configurando tu laboratorio</div>
   <a href="#pre-checklist">Lista de verificación previa al vuelo</a>
   <a href="#setup-folder">Configurando la carpeta</a>
+  <a href="#install-script">Script de instalación oficial</a>
   <a href="#install-macos">Instalación en MacOS</a>
   <a href="#install-windows">Instalación en Windows</a>
   <a href="#install-linux">Instalación en Linux</a>
@@ -164,6 +165,51 @@
   <div class="note"> 
      <strong>Evita espacios o caracteres no ingleses en las rutas de carpeta.</strong> Las rutas como <code>C:\My Documents\project</code> pueden causar errores con algunas herramientas. Quédate con rutas solo en inglés como <code>C:\git\project</code> o <code>~/git/project</code> para estar seguro.
    </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2B: Script de instalación oficial                     -->
+  <!-- ============================================================ -->
+  <h2 id="install-script">Script de instalación oficial (recomendado)</h2>
+
+  <p>Las herramientas obligatorias que verifica este capítulo (Bun, Python 3, uv, Git, gh, Claude Code, Codex, Antigravity CLI) se pueden instalar de una sola vez con el script de instalación oficial. Completa los pasos siguientes y después pasa a la <a href="#verify">Verificación de instalación</a>.</p>
+
+  <div class="code-block">
+<pre><code>git clone https://github.com/5throck/setup.git setup-repo
+cd setup-repo</code></pre>
+<button class="copy-btn">Copiar</button>
+</div>
+
+  <p>Dentro de la carpeta clonada <code>setup-repo</code>, ejecuta el script correspondiente a tu sistema operativo.</p>
+
+  <div class="platform-block claude">
+    <div class="platform-block-title">MacOS</div>
+    <div class="code-block">
+<pre><code>bash setup-mac.sh</code></pre>
+<button class="copy-btn">Copiar</button>
+</div>
+  </div>
+
+  <div class="platform-block claude">
+    <div class="platform-block-title">Linux (Ubuntu / Debian)</div>
+    <div class="code-block">
+<pre><code>bash setup-linux.sh</code></pre>
+<button class="copy-btn">Copiar</button>
+</div>
+  </div>
+
+  <div class="platform-block claude">
+    <div class="platform-block-title">Windows (PowerShell, administrador)</div>
+    <div class="code-block">
+<pre><code>powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1</code></pre>
+<button class="copy-btn">Copiar</button>
+</div>
+  </div>
+
+  <div class="note">
+    Cuando termine el script, cierra y vuelve a abrir la terminal para aplicar los cambios de PATH y después ejecuta <code>bun setup-common.ts</code> en la <a href="#verify">Verificación de instalación</a>. Las opciones del script y la lista completa de herramientas instaladas están en la <a href="../setup/SETUP_es.html">guía del script de instalación</a>.
+  </div>
+
+  <p>Los procedimientos manuales de las tres secciones siguientes son la alternativa para entornos donde no se puede usar el script oficial. Si has instalado con el script oficial, salta esas secciones.</p>
 
   <!-- ============================================================ -->
   <!-- SECTION 3: Instalación en MacOS                                 -->
@@ -410,7 +456,14 @@
 <button class="copy-btn">Copiar</button>
 </div>
 
-  <p>Detente si el resultado no es https://github.com/5throck/setup.git o la dirección SSH del mismo repositorio. Si coincide, ejecuta la verificación. Si ya estás dentro de setup-repo, verifica su remoto y ejecuta solo el último comando.</p>
+  <p>Detente si el resultado no es https://github.com/5throck/setup.git o la dirección SSH del mismo repositorio. Si coincide, pon al día el setup-repo existente; ejecuta el mismo comando cuando el clone falló y sigues con un setup-repo que ya tenías.</p>
+
+  <div class="code-block">
+<pre><code>git -C setup-repo pull --ff-only</code></pre>
+<button class="copy-btn">Copiar</button>
+</div>
+
+  <p>Después ejecuta la verificación. Si ya estás dentro de setup-repo, ejecuta solo <code>bun setup-common.ts</code>, sin <code>cd</code>.</p>
 
   <div class="code-block">
 <pre><code>cd setup-repo

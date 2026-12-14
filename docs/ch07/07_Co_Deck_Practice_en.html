@@ -323,24 +323,24 @@
       <!-- Arrow 2-3→4 (through the gate) -->
       <path d="M380 74 L392 74" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
 
-      <!-- Stage 4: Design -->
-      <rect x="394" y="30" width="70" height="88" rx="8" fill="var(--bg-note)" stroke="var(--accent-purple)" stroke-width="2"/>
-      <text x="429" y="50" text-anchor="middle" font-size="10" font-weight="bold" style="fill:var(--text)">Stage 4</text>
-      <text x="429" y="66" text-anchor="middle" font-size="9" style="fill:var(--text-dim)">Design</text>
-      <text x="429" y="82" text-anchor="middle" font-size="9" style="fill:var(--text-dim)">Visual spec</text>
-      <text x="429" y="112" text-anchor="middle" font-size="7" style="fill:var(--accent-purple)">design</text>
+      <!-- Stage 3.5: Image + Diagram (parallel, optional) -->
+      <rect x="394" y="30" width="70" height="88" rx="8" fill="var(--bg-note)" stroke="var(--accent-amber)" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <text x="429" y="50" text-anchor="middle" font-size="10" font-weight="bold" style="fill:var(--text)">3.5</text>
+      <text x="429" y="66" text-anchor="middle" font-size="9" style="fill:var(--text-dim)">Image</text>
+      <text x="429" y="80" text-anchor="middle" font-size="9" style="fill:var(--text-dim)">+ Diagram</text>
+      <text x="429" y="112" text-anchor="middle" font-size="7" style="fill:var(--accent-amber)">(parallel)</text>
 
-      <!-- Arrow 4→3.5 -->
+      <!-- Arrow 3.5→4 -->
       <path d="M466 74 L478 74" stroke="var(--text-dim)" stroke-width="2" marker-end="url(#arrowhead2)"/>
 
-      <!-- Stage 3.5: Image + Diagram (parallel, optional) -->
-      <rect x="480" y="30" width="70" height="88" rx="8" fill="var(--bg-note)" stroke="var(--accent-amber)" stroke-width="1.5" stroke-dasharray="6,3"/>
-      <text x="515" y="50" text-anchor="middle" font-size="10" font-weight="bold" style="fill:var(--text)">3.5</text>
-      <text x="515" y="66" text-anchor="middle" font-size="9" style="fill:var(--text-dim)">Image</text>
-      <text x="515" y="80" text-anchor="middle" font-size="9" style="fill:var(--text-dim)">+ Diagram</text>
-      <text x="515" y="112" text-anchor="middle" font-size="7" style="fill:var(--accent-amber)">(parallel)</text>
+      <!-- Stage 4: Design -->
+      <rect x="480" y="30" width="70" height="88" rx="8" fill="var(--bg-note)" stroke="var(--accent-purple)" stroke-width="2"/>
+      <text x="515" y="50" text-anchor="middle" font-size="10" font-weight="bold" style="fill:var(--text)">Stage 4</text>
+      <text x="515" y="66" text-anchor="middle" font-size="9" style="fill:var(--text-dim)">Design</text>
+      <text x="515" y="82" text-anchor="middle" font-size="9" style="fill:var(--text-dim)">Visual spec</text>
+      <text x="515" y="112" text-anchor="middle" font-size="7" style="fill:var(--accent-purple)">design</text>
 
-      <!-- Arrow 3.5→5-8 -->
+      <!-- Arrow 4→5-8 -->
       <path d="M552 74 L564 74" stroke="var(--text-dim)" stroke-width="2" marker-end="url(#arrowhead2)"/>
 
       <!-- Stage 5-8: HTML Build -->
@@ -402,14 +402,14 @@
       <text x="24" y="366" font-size="9" style="fill:var(--text-dim)">It creates storyline.md (overall narrative) and slide_deck.md (per-slide content).</text>
       <text x="24" y="378" font-size="9" style="fill:var(--text-dim)">Gate 2 approval is required here — proceed after reviewing the slide content.</text>
 
-      <!-- Stage 4 -->
-      <text x="24" y="400" font-size="9" font-weight="bold" style="fill:var(--accent-purple)">Stage 4 — Design</text>
-      <text x="24" y="414" font-size="9" style="fill:var(--text-dim)">The design agent decides the color palette, fonts, and layout to create design_spec.md.</text>
-
       <!-- Stage 3.5 -->
-      <text x="280" y="196" font-size="9" font-weight="bold" style="fill:var(--accent-amber)">Stage 3.5 — Image + Diagram (optional, parallel)</text>
-      <text x="280" y="210" font-size="9" style="fill:var(--text-dim)">image-curator and diagram-specialist run in parallel.</text>
-      <text x="280" y="222" font-size="9" style="fill:var(--text-dim)">They search/download images and generate SVG diagrams and charts.</text>
+      <text x="24" y="400" font-size="9" font-weight="bold" style="fill:var(--accent-amber)">Stage 3.5 — Image + Diagram (optional, parallel)</text>
+      <text x="24" y="414" font-size="9" style="fill:var(--text-dim)">image-curator and diagram-specialist run in parallel. They search/download images</text>
+      <text x="24" y="426" font-size="9" style="fill:var(--text-dim)">and generate SVG diagrams and charts.</text>
+
+      <!-- Stage 4 -->
+      <text x="280" y="196" font-size="9" font-weight="bold" style="fill:var(--accent-purple)">Stage 4 — Design</text>
+      <text x="280" y="210" font-size="9" style="fill:var(--text-dim)">The design agent decides the color palette, fonts, and layout to create design_spec.md.</text>
 
       <!-- Stage 5-8 -->
       <text x="280" y="244" font-size="9" font-weight="bold" style="fill:var(--accent-purple)">Stage 5-8 — HTML Build</text>
@@ -465,12 +465,12 @@
         Based on the research results, the <code>storyline</code> agent designs the deck's overall structure (<code>storyline.md</code>) and the per-slide content (<code>slide_deck.md</code>). At <strong>Gate 2</strong> the user approves the slide content.
       </li>
       <li>
-        <strong>Stage 4 — Design (design spec)</strong><br>
-        The <code>design</code> agent decides visual styles — color palette, fonts, layout — and organizes them into <code>design_spec.md</code>.
-      </li>
-      <li>
         <strong>Stage 3.5 — Image Curation + Diagram Generation (parallel)</strong><br>
         <code>image-curator</code> and <code>diagram-specialist</code> run in parallel. They search/download images for the slides and generate SVG diagrams and charts.
+      </li>
+      <li>
+        <strong>Stage 4 — Design (design spec)</strong><br>
+        The <code>design</code> agent decides visual styles — color palette, fonts, layout — and organizes them into <code>design_spec.md</code>.
       </li>
       <li>
         <strong>Stage 5-8 — HTML Build (creating the HTML slides)</strong><br>
@@ -625,7 +625,7 @@
 
   <h3>Required Gates</h3>
 
-  <p>The following two Gates are mandatory and require explicit user approval.</p>
+  <p>The Gates below are mandatory. Gates 2 and 5 need your explicit approval, and Gate 3.5 must pass as an automatic validation on any deck that uses images.</p>
 
   <div class="step-list">
     <ol>
@@ -639,6 +639,14 @@
         Here you can review the overall slide structure, the content of each slide, the image plan, and the diagram plan. If changes are needed, adjust direction at this point.
       </li>
       <li>
+        <strong>Gate 3.5 (required when images are used) — image manifest validation</strong><br>
+        When <code>image-curator</code> writes <code>image-manifest.json</code> at Stage 3.5, <code>validate-image-manifest.ts</code> automatically checks it, including the rule of zero duplicate content hashes. The handoff to <code>html-build</code> stays blocked until the check passes. It is an automated validation gate, not a user approval.
+        <div class="prompt-box">
+          <code>bun scripts/co-deck/validate-image-manifest.ts --workspace deliverables/&lt;project&gt;</code>
+          <button type="button" class="copy-btn">Copy</button>
+        </div>
+      </li>
+      <li>
         <strong>Gate 5 (required) — Sample PDF approval</strong><br>
         At Stage 11, the <code>pdf-export</code> agent first creates the 5-page <code>sample_5slides.pdf</code>. The PM requests approval like this:
         <div class="prompt-box">
@@ -649,6 +657,8 @@
       </li>
     </ol>
   </div>
+
+  <p class="text-dim"><em>Note: <code>AGENTS.md</code> and <code>docs/user-guide.md</code> list Gates 2 and 5 as the mandatory user-approval gates, while the Phase table in <code>AGENTS.md</code> and <code>docs/phase-definitions.md</code> add Gate 3.5 as mandatory when images are used. Gate 3.5 runs as automated validation (<code>validate-image-manifest.ts</code>) instead of user approval, so the two statements do not conflict.</em></p>
 
   <h3>Optional Gates</h3>
 
@@ -811,14 +821,14 @@
         <div class="prompt-box">
           <code>git clone https://github.com/5throck/ai-workspace-standards.git</code><br>
           <code>cd ai-workspace-standards</code><br>
-          <code>bun scripts/new-project.ts "co-deck" --variant co-deck</code>
+          <code>bun scripts/new-project.ts "ml-5-concepts-lecture" --variant co-deck</code>
           <button type="button" class="copy-btn">Copy</button>
         </div>
-        This command creates <code>Projects/co-deck/</code> as an independent Git repository, already populated with the co-deck variant's agents, skills, and settings.
+        This command creates <code>Projects/ml-5-concepts-lecture/</code> as an independent Git repository, already populated with the co-deck variant's agents, skills, and settings.
       </li>
       <li>
         <strong>Open the project in Claude Desktop App</strong><br>
-        Launch Claude Desktop App and open the <code>Projects/co-deck/</code> folder as a project. Tell Claude the following to start the PM:
+        Launch Claude Desktop App and open the <code>Projects/ml-5-concepts-lecture/</code> folder as a project. Tell Claude the following to start the PM:
         <div class="prompt-box">
           <code>"I'd like to start a new project."</code>
         </div>
@@ -900,7 +910,7 @@
   <p>All outputs are stored under the <code>deliverables/&lt;project&gt;/</code> directory. From the project root you reach them via the following path.</p>
 
   <div class="prompt-box">
-    <code>Projects/co-deck/deliverables/&lt;project-name&gt;/</code>
+    <code>Projects/ml-5-concepts-lecture/deliverables/&lt;project-name&gt;/</code>
     <button type="button" class="copy-btn">Copy</button>
   </div>
 
@@ -1007,7 +1017,7 @@
         <strong>Open the project folder</strong><br>
         Move to the project folder in a terminal.
         <div class="prompt-box">
-          <code>cd Projects/co-deck/deliverables/&lt;project-name&gt;/</code><br>
+          <code>cd Projects/ml-5-concepts-lecture/deliverables/&lt;project-name&gt;/</code><br>
           <code>ls</code>
           <button type="button" class="copy-btn">Copy</button>
         </div>

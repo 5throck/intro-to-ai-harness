@@ -316,7 +316,7 @@
       <tr>
         <td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:monospace;font-size:12px;">metadata.type</td>
         <td style="padding:8px 12px;border-bottom:1px solid var(--border);">선택</td>
-        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">automation / quality / lifecycle</td>
+        <td style="padding:8px 12px;border-bottom:1px solid var(--border);">process / security / quality / lifecycle</td>
         <td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:monospace;font-size:12px;">quality</td>
       </tr>
       <tr>
@@ -348,7 +348,7 @@
         <strong>version</strong> — 스킬의 버전 번호입니다. 시맨틱 버전(Semantic Versioning) 형식(<code>MAJOR.MINOR.PATCH</code>)을 권장합니다. 예: <code>"1.0.0"</code>, <code>"1.1.0"</code>, <code>"2.0.0"</code>.
       </li>
       <li>
-        <strong>metadata.type</strong> — 스킬의 분류입니다. <code>automation</code>(자동화), <code>quality</code>(품질 관리), <code>lifecycle</code>(생애주기 관리) 중 하나를 선택합니다. 이 값은 스킬 목록을 필터링하거나 정리할 때 유용합니다.
+        <strong>metadata.type</strong> — 스킬의 분류입니다. <code>process</code>(프로세스), <code>security</code>(보안), <code>quality</code>(품질 관리), <code>lifecycle</code>(생애주기 관리) 중 하나를 선택합니다. 이 값은 스킬 목록을 필터링하거나 정리할 때 유용합니다.
       </li>
       <li>
         <strong>metadata.triggers</strong> — 스킬이 자동으로 활성화되는 트리거 키워드 목록입니다. 사용자가 이 키워드를 포함한 요청을 하면, PM이 해당 스킬을 매칭하여 디스패치합니다. 트리거는 구체적일수록 정확하게 매칭됩니다.
@@ -630,7 +630,7 @@ PM이 자동으로 디스패치할 수 있습니다.</code></pre>
       <li><code>scripts/skill-session-review.ts</code>가 실패를 <strong>관찰된 증상(Observed Symptoms)</strong>(예: <code>description_trigger_mismatch</code>, <code>missing_procedure</code>)으로 분류해 <code>memory/skill-review/YYYY-MM-DD.md</code>에 남깁니다.</li>
       <li>수정은 사람이 관문을 통제합니다. 후보는 <code>proposed &rarr; triaged &rarr; approved/rejected &rarr; applied</code>로 진행되며, 스크립트가 스스로 스킬을 수정하는 일은 없습니다.</li>
     </ul>
-    <p>로스터도 계속 움직입니다. 위의 단계들이 바로 이런 변화를 흡수하도록 설계되어 있습니다. <code>meeting</code>은 이제 <code>meeting-facilitation</code> v1.6.0의 트리거 별칭일 뿐이고(2026-11-21부터 회의를 턴 기반 대화로 진행합니다. 바로 아래 새 소식 노트 참조. 별도의 <code>skills/meeting/</code> 디렉터리는 없습니다), <code>simulate-pipeline</code> v1.0.0이 스모크 테스트 스킬 두 개를 하나로 합쳤으며, <code>validate-docs-links</code>는 <code>removal-date: 2026-12-09</code>와 함께 <code>deprecated</code>가 되었습니다 &mdash; 링크 검사 역할은 <code>project-review</code> 베이스라인으로 이동했습니다. 마지막 사례는 이 장 앞에서 본 <code>status</code> 필드 표가 실무에서 작동하는 모습입니다. 가장 최근의 변화는 <code>decision-write-integrity</code> v1.0.0(2026-10-28)의 등장입니다 &mdash; 사람의 결정 기록(승인, 카운터사인, 스냅샷 해시 확인)을 둘러싼 무결성 게이트를 설계하기 위한 플릿 프로세스 스킬로, co-newbiz의 게이트 무결성 패턴(ADR-0186)에서 증류되었습니다.</p>
+    <p>로스터도 계속 움직입니다. 위의 단계들이 바로 이런 변화를 흡수하도록 설계되어 있습니다. <code>meeting</code>은 이제 <code>meeting-facilitation</code> v1.6.0의 트리거 별칭일 뿐이고(2026-11-21부터 회의를 턴 기반 대화로 진행합니다. 바로 아래 새 소식 노트 참조. 별도의 <code>skills/meeting/</code> 디렉터리는 없습니다), <code>simulate-pipeline</code> v1.0.0이 스모크 테스트 스킬 두 개를 하나로 합쳤으며, <code>validate-docs-links</code>는 이미 제거되었습니다 &mdash; 2026-09-09에 <code>deprecated</code>가 된 뒤 예정일(2026-12-09)보다 앞선 2026-09-12에 스킬 디렉터리가 삭제되었고(<code>docs/lifecycle/skills/validate-docs-links.md</code>), 링크 검사는 <code>scripts/validate-docs-links.ts</code>와 <code>project-review</code> 베이스라인 검사가 맡습니다. 마지막 사례는 이 장 앞에서 본 <code>status</code> 필드 표가 실무에서 작동하는 모습입니다. 가장 최근의 변화는 <code>decision-write-integrity</code> v1.0.0(2026-10-28)의 등장입니다 &mdash; 사람의 결정 기록(승인, 카운터사인, 스냅샷 해시 확인)을 둘러싼 무결성 게이트를 설계하기 위한 플릿 프로세스 스킬로, co-newbiz의 게이트 무결성 패턴(ADR-0186)에서 증류되었습니다.</p>
   </div>
 
   <div class="note"><strong>새 소식(2026-11):</strong> <code>meeting-facilitation</code> v1.6.0(U-20261121-001)이 에이전트 회의를 턴 기반 대화 방식으로 바꿨습니다. 안건 설정 단계에서 2&ndash;5개의 이름 붙은 안건을 뽑고, 각 안건마다 참여자 3&ndash;5명을 따로 선정합니다 &mdash; 이견 좌석(dissent seat)은 항상 선정되며, 비참여자의 침묵은 동의로 세지 않습니다. 토론은 턴 제한 안에서 진행되고 각 턴은 정확히 하나의 행동입니다: <code>propose</code>, <code>ask</code>, <code>answer</code>, <code>rebut</code>, <code>concede</code>, <code>amend</code>, <code>pass</code> &mdash; 모든 턴은 디스플레이 이름으로 동료를 지정해야 합니다. 발화자가 바뀔 때마다 진행자는 진행 줄 하나를 출력합니다: <code>issue i/n &middot; speaker &lt;디스플레이 이름&gt; &middot; turns used t/&lt;budget&gt;</code>. 안건별 합의는 그 안건의 참여자만 표결하고(<code>accept</code>, 또는 한 줄 이유와 함께 <code>reserve</code> &mdash; 사회자는 표결하지 않습니다) <code>agreed</code>, <code>narrowed</code>, <code>unresolved</code>로 닫힙니다 &mdash; 모든 합의문은 사용자 승인을 위한 PROPOSAL이지 결정이 아닙니다. 회의록은 <code>memory/meeting-YYYY-MM-DD-[slug].md</code>에 남으며, KEY EXCHANGES와 보존된 이견을 그대로 인용하고 전체 턴 기록 부록을 붙입니다.</div>
@@ -764,7 +764,7 @@ bun scripts/sync-skills.ts</code></pre>
     <div class="code-block">
 <pre><code>---
 name: my-reviewer
-status: active
+status: draft
 description: >
   Reviews document quality and provides structured feedback.
   Checks readability, consistency, and completeness of

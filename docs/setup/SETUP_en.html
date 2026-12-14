@@ -93,17 +93,21 @@ cd setup</pre>
     <button class="copy-btn">Copy</button>
   </div>
 
+  <div class="note">
+    <strong>Verify the script before running it</strong> &mdash; the install scripts change system settings with administrator privileges. Read each script in the <a href="https://github.com/5throck/setup" target="_blank">5throck/setup</a> repository first, and if the publisher provides a checksum, compare the SHA-256 of the file you downloaded. macOS: <code>shasum -a 256 setup-mac.sh</code>; Linux: <code>sha256sum setup-linux.sh</code>; Windows: <code>Get-FileHash .\setup-windows.ps1 -Algorithm SHA256</code>. If a value does not match, do not run the script and ask at the source. The repository's security notice and issues live in the same repository.
+  </div>
+
   <h2 id="step1">Step 1 — Complete the Checklist</h2>
   <p>Before running the script, first read and complete the <a href="SETUP_CHECKLIST_en.html">Pre-Installation Checklist</a>.</p>
   <p><strong>Key items to confirm</strong></p>
   <ul>
-    <li>Active subscription to <strong>Claude Pro/Max</strong>, <strong>ChatGPT Plus/Pro</strong> (for Codex), and <strong>Gemini Advanced</strong> (a subscription plan, not an API key)</li>
+    <li>An active <strong>Claude</strong> Pro/Max, Team, or Enterprise subscription, or a <strong>Claude Console</strong> (API) account; <strong>ChatGPT Plus/Pro</strong> (for Codex); and <strong>Gemini Advanced</strong></li>
     <li>A <strong>GitHub account</strong> created, ready for <code>gh auth login</code></li>
     <li>At least <strong>5 GB</strong> of free disk space and confirmed <strong>administrator/sudo privileges</strong></li>
   </ul>
 
   <h2 id="step2">Step 2 — Run the OS-Specific Script</h2>
-  <p>Open a terminal with administrator / sudo privileges and run the script for your OS.</p>
+  <p>Open a terminal with administrator / sudo privileges and run the script for your OS. First complete the script security check from Step 0 (read the script, compare its SHA-256).</p>
 
   <h3>macOS</h3>
   <div style="position:relative">

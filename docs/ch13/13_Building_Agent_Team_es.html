@@ -207,7 +207,7 @@
 
   <ul>
     <li><strong>Capa de IA (Steps 1~5)</strong> &mdash; pasos que Claude (la IA) ejecuta directamente. Incluye la entrevista de requisitos, el benchmarking, el diagnóstico, la generación de la propuesta y la puerta de aprobación del usuario.</li>
-    <li><strong>Capa de script (Steps 6~14)</strong> &mdash; a partir del JSON de propuesta aprobado por el usuario, el script <code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code> genera automáticamente los archivos de agentes y los registra en el sistema.</li>
+    <li><strong>Capa de script (Steps 6~16)</strong> &mdash; a partir del JSON de propuesta aprobado por el usuario, el script <code>bun scripts/team-builder.ts memory/team-builder-proposal-YYYY-MM-DD.json</code> genera automáticamente los archivos de agentes y los registra en el sistema.</li>
   </ul>
 
   <div class="warning-box">
@@ -220,7 +220,7 @@
 
   <ul>
     <li><strong>Lo que la IA hace bien</strong> &mdash; entender intenciones, realizar investigación, evaluar trade-offs y generar propuestas creativas. Los Steps 1~4 aprovechan justamente esas fortalezas.</li>
-    <li><strong>Lo que los scripts hacen bien</strong> &mdash; operaciones de archivos deterministas: crear directorios, escribir archivos con formato exacto, actualizar simultáneamente varios documentos con referencias cruzadas y producir siempre un resultado consistente. Los Steps 6~14 necesitan precisamente esa fiabilidad.</li>
+    <li><strong>Lo que los scripts hacen bien</strong> &mdash; operaciones de archivos deterministas: crear directorios, escribir archivos con formato exacto, actualizar simultáneamente varios documentos con referencias cruzadas y producir siempre un resultado consistente. Los Steps 6~16 necesitan precisamente esa fiabilidad.</li>
     <li><strong>Tú eres la puerta</strong> &mdash; el Step 5 garantiza que sin tu consentimiento no ocurra ningún cambio. Así se previene que la IA borre agentes por accidente, rompa cadenas de handoff o deje los documentos de gobernanza en un estado inconsistente.</li>
   </ul>
 
@@ -232,7 +232,7 @@
     <ol>
       <li><strong>Quick Assessment</strong> &mdash; equipo ligero de evaluación formado por 3 agentes. Adecuado para proyectos pequeños o diagnósticos rápidos.</li>
       <li><strong>Standard</strong> &mdash; equipo estándar de 6 agentes. Adecuado para la mayoría de los proyectos generales.</li>
-      <li><strong>Complex Transformation</strong> &mdash; equipo de gran escala formado por 11 agentes. Adecuado para cambios organizativos complejos o proyectos de gran tamaño.</li>
+      <li><strong>Complex Transformation</strong> &mdash; equipo de gran escala. Adecuado para cambios organizativos complejos o proyectos de gran tamaño (número de agentes: 11 según team-configuration-guide; el documento de visión general de la variante indica 12).</li>
       <li><strong>Specialized Expert</strong> &mdash; equipo de expertos formado por 4 agentes. Adecuado para análisis profundo de un campo concreto.</li>
     </ol>
   </div>
@@ -632,25 +632,37 @@
   <div class="step-list">
     <ol>
       <li>
-        <strong>Creación de archivos de agentes</strong> &mdash; genera el archivo <code>agents/&lt;name&gt;.md</code> de cada agente de la lista <code>agentsToCreate</code>. Incluye el frontmatter (nombre, tier, rol, skills) y el cuerpo.
+        <strong>Comprobación de condiciones previas (Step 6)</strong> &mdash; verifica que el árbol de trabajo de Git esté limpio, que <code>bun scripts/audit.ts</code> pase y que la propuesta tenga <code>approvedBy</code>/<code>approvedAt</code>.
       </li>
       <li>
-        <strong>Conversión de agentes</strong> &mdash; renombra los archivos de los agentes de la lista <code>agentsToConvert</code> y actualiza su rol y sus skills.
+        <strong>Transferencia previa de skills (Step 7)</strong> &mdash; transfiere primero al nuevo propietario las skills de los agentes que se van a eliminar.
       </li>
       <li>
-        <strong>Eliminación de agentes</strong> &mdash; antes de borrar los archivos de los agentes de la lista <code>agentsToDelete</code>, transfiere sus skills al nuevo propietario.
+        <strong>Eliminación de agentes (Step 8)</strong> &mdash; borra los archivos de los agentes de la lista <code>agentsToDelete</code>.
       </li>
       <li>
-        El generador intenta añadir filas a AGENTS.md, pero no garantiza el registro correcto en ambos rosters. Tras ejecutarlo, revisa y corrige los rosters y metadatos en sus documentos responsables.
+        <strong>Conversión de agentes (Step 9)</strong> &mdash; renombra los archivos de los agentes de la lista <code>agentsToConvert</code> y actualiza su rol y sus skills.
       </li>
       <li>
-        <strong>Instalación de skills</strong> &mdash; crea el directorio de skills y los archivos SKILL.md de la lista <code>skillsToCreate</code>, y los registra en VERSION_MANIFEST.md.
+        <strong>Creación de archivos de agentes (Step 10)</strong> &mdash; genera el archivo <code>agents/&lt;name&gt;.md</code> de cada agente de la lista <code>agentsToCreate</code>. Incluye el frontmatter (nombre, tier, rol, skills) y el cuerpo.
       </li>
       <li>
-        <strong>Configuración del workflow</strong> &mdash; define las etapas del pipeline y el orden de despacho de agentes a partir de <code>workflowPhases</code>.
+        <strong>Actualización de AGENTS.md (Step 11)</strong> &mdash; el generador intenta actualizar filas de AGENTS.md, pero no garantiza el registro correcto en ambos rosters. Tras ejecutarlo, revisa y corrige los rosters y metadatos en sus documentos responsables.
       </li>
       <li>
-        Verificación &mdash; ejecuta scripts de validación para comprobar que todos los archivos se generaron correctamente.
+        <strong>Actualización de la documentación del workflow (Step 12)</strong> &mdash; actualiza las definiciones de etapa y el orden de despacho de agentes en <code>docs/phase-definitions.md</code> a partir de <code>workflowPhases</code>.
+      </li>
+      <li>
+        <strong>Modificación de skills existentes (Step 13)</strong> &mdash; añade una nota de cambio al SKILL.md de cada entrada de <code>skillsToModify</code>. La edición detallada puede requerir un ajuste manual.
+      </li>
+      <li>
+        <strong>Creación de nuevas skills (Step 14)</strong> &mdash; crea el directorio de skills y los archivos SKILL.md de la lista <code>skillsToCreate</code>.
+      </li>
+      <li>
+        <strong>Verificación final (Step 15)</strong> &mdash; ejecuta <code>bun scripts/audit.ts</code> y <code>bun scripts/skill-lifecycle-audit.ts</code>.
+      </li>
+      <li>
+        <strong>Registro del historial de cambios (Step 16)</strong> &mdash; registra en <code>memory/YYYY-MM-DD.md</code> los agentes creados, convertidos y eliminados, así como los cambios de skills.
       </li>
     </ol>
   </div>
@@ -910,7 +922,7 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
 
   <h3>Objetivo de la práctica</h3>
 
-  <p>En esta práctica utilizarás el comando <code>/team-builder</code> de Claude Desktop App para componer <strong>tu propio equipo de agentes personalizado</strong>. Elige un campo de interés, prepara los requisitos y pide a Claude que configure el equipo.</p>
+  <p>En esta práctica dirás <strong>&ldquo;build new agent team&rdquo;</strong> en Claude Desktop App para componer <strong>tu propio equipo de agentes personalizado</strong>. Elige un campo de interés, prepara los requisitos y pide a Claude que configure el equipo.</p>
 
   <h3>Pasos de la práctica</h3>
 
@@ -942,7 +954,7 @@ bun scripts/team-builder.ts memory/team-builder-proposal-2026-08-10.json</code><
   <div class="prompt-box">
     <strong>Mensaje de ejemplo para enviar a Claude:</strong>
     <div class="code-block">
-<pre><code>/team-builder
+<pre><code>build new agent team
 
 Quiero componer un equipo de agentes para la producción de contenidos educativos.
 

@@ -31,7 +31,7 @@
   <div class="chapter-eyebrow">Capítulo 6</div>
   <h1>co-consult: consultoría con IA en la práctica</h1>
   <p class="lead">co-consult es un sistema que fija roles y procedimientos para que un equipo de agentes de IA ejecute un proyecto de consultoría. Este capítulo lee esa estructura y recorre el camino de formular una petición al PM y completar un análisis de mercado simple hasta revisar el resultado.</p>
-  <p class="source-line">Fuente: <a href="https://github.com/5throck/ai-workspace-standards/blob/main/docs/governance/variant/co-consult/phases.md" target="_blank" rel="noopener noreferrer">Definición de fases de co-consult</a></p>
+  <p class="source-line">Fuente: <a href="https://github.com/5throck/ai-workspace-standards/blob/main/templates/co-consult/docs/phase-definitions.md" target="_blank" rel="noopener noreferrer">Definición de fases de co-consult</a></p>
   <div class="keypoints">
     <div class="kp-title">Qué cubre este capítulo</div>
     <ul>
@@ -88,8 +88,8 @@
       <ul>
         <li>Strategic consulting analysis and reports</li>
         <li>strategy-analyst, industry-expert, sme, communications-lead, etc.</li>
-        <li>PM-dispatched 7-Phase workflow (Phases 0-6)</li>
-        <li>Resultado: Analysis report HTML + PDF</li>
+        <li>Flujo de trabajo PM-dispatched de fases 0-6 (incluida la validación cruzada 1.5)</li>
+        <li>Entregable: informe de análisis en Markdown (con conversión a DOCX/PDF)</li>
       </ul>
     </div>
   </div>
@@ -249,7 +249,7 @@
   <!-- ============================================================ -->
   <h2 id="phases">Cómo despacha el PM a los especialistas</h2>
 
-  <p>El flujo de dominio de co-consult es investigación → análisis → síntesis → entregable → entrega. Las fases actuales son 0 inicio, 1 investigación, 2 análisis, 3 diseño de solución y aprobación, 4 creación del entregable, 5 revisión y 6 entrega. El PM selecciona especialistas según el encargo; las etiquetas históricas del diagrama siguiente son ilustrativas. <a href="https://github.com/5throck/ai-workspace-standards/blob/main/docs/governance/variant/co-consult/phases.md" target="_blank" rel="noopener noreferrer">co-consult phases</a></p>
+  <p>El flujo de dominio de co-consult es investigación → análisis → síntesis → entregable → entrega. Las fases son 0 inicio, 1 investigación y análisis, 1.5 validación cruzada, 2 revisión y aprobación del diseño, 3 creación del entregable, 4 coordinación y entrega, 5 cierre del ciclo de vida y 6 aseguramiento de calidad y cierre. El PM asigna especialistas según el trabajo. <a href="https://github.com/5throck/ai-workspace-standards/blob/main/templates/co-consult/docs/phase-definitions.md" target="_blank" rel="noopener noreferrer">definición de fases de co-consult</a></p>
 
   <div class="diagram-frame" style="max-width:700px;margin:24px auto;">
     <svg width="100%" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="co-consult PM dispatch diagram">
@@ -331,7 +331,7 @@
   </div>
 
   <div class="note"> 
-    Define los requisitos al inicio y revisa los entregables con el PM. Valida la investigación y el análisis y obtén la aprobación del usuario o cliente en la puerta de diseño de solución de la fase 3. Vuelve a fases anteriores cuando sea necesario.
+    Define los requisitos al inicio y revisa los entregables con el PM. Los resultados de investigación y análisis pasan por la validación cruzada (fase 1.5) y después el usuario o cliente aprueba en la puerta de revisión y aprobación del diseño (fase 2). Vuelve a fases anteriores cuando sea necesario.
    </div>
 
   <!-- ============================================================ -->
@@ -568,14 +568,14 @@
         <div class="prompt-box">
           <code>git clone https://github.com/5throck/ai-workspace-standards.git</code><br>
           <code>cd ai-workspace-standards</code><br>
-          <code>bun scripts/new-project.ts "co-consult" --variant co-consult</code>
+          <code>bun scripts/new-project.ts "cafe-market-analysis" --variant co-consult</code>
           <button type="button" class="copy-btn">Copiar</button>
         </div>
-        Esto crea <code>Projects/co-consult/</code> como su propio repositorio Git independiente, con los agentes, las skills y la configuración de la variante co-consult ya copiados.
+        Esto crea <code>Projects/cafe-market-analysis/</code> como su propio repositorio Git independiente, con los agentes, las skills y la configuración de la variante co-consult ya copiados.
       </li>
       <li>
         <strong>Abre el proyecto en Claude Desktop App</strong><br>
-        Abre Claude Desktop App y abre la carpeta <code>Projects/co-consult/</code> como proyecto. Dile a Claude lo siguiente para iniciar el PM.
+        Abre Claude Desktop App y abre la carpeta <code>Projects/cafe-market-analysis/</code> como proyecto. Dile a Claude lo siguiente para iniciar el PM.
         <div class="prompt-box">
           <code>"Quiero iniciar un proyecto nuevo."</code>
           <button type="button" class="copy-btn">Copiar</button>
@@ -599,7 +599,7 @@
           <li>Si la solicitud lo requiere, el PM también incorpora a <code>industry-expert</code> para el contexto específico del sector</li>
           <li>El agente <code>communications-lead</code> da forma a los hallazgos en un informe listo para el cliente</li>
         </ul>
-        El PM informa del progreso a medida que cada especialista termina su parte. El archivo <code>project_state.json</code> se actualiza automáticamente durante todo el proceso.
+        El PM informa del progreso a medida que cada especialista termina su parte.
       </li>
       <li>
         <strong>Revisa el progreso y da retroalimentación</strong><br>
@@ -646,7 +646,7 @@
   <p>Consulta informes en <code>deliverables/reports/</code>, investigación en <code>deliverables/research/</code> y fuentes en <code>deliverables/references/</code>. Los nombres dependen del trabajo.</p>
 
   <div class="prompt-box">
-    <code>Projects/co-consult/deliverables/reports/</code>
+    <code>Projects/cafe-market-analysis/deliverables/reports/</code>
     <button type="button" class="copy-btn">Copiar</button>
   </div>
 
@@ -662,29 +662,24 @@
     </thead>
     <tbody>
       <tr>
-        <td><code>findings_*.md</code></td>
-        <td>Research findings, market/competitive data, and sources collected during analysis</td>
-        <td><code>strategy-analyst</code> / <code>industry-expert</code></td>
+        <td><code>{topic}-{report-type}-{YYYY-MM-DD}_ko.md</code></td>
+        <td>Resultados de investigación y análisis en <code>deliverables/research/</code> (datos de mercado y competencia, análisis de datos)</td>
+        <td><code>strategy-analyst</code> / <code>industry-expert</code> / <code>data-analyst</code></td>
       </tr>
       <tr>
-        <td><code>analysis_*.md</code></td>
-        <td>Individual analysis results from other specialist agents involved (e.g. <code>sme</code>, <code>data-analyst</code>)</td>
-        <td>relevant specialist</td>
+        <td><code>{topic}-change-assessment-{YYYY-MM-DD}_ko.md</code>, etc.</td>
+        <td>Resultados de análisis individuales de otros especialistas implicados (p. ej. <code>change-management-partner</code>, <code>sme</code>)</td>
+        <td>especialista correspondiente</td>
       </tr>
       <tr>
-        <td><code>narrative_framework.md</code></td>
-        <td>Overall report structure and section-level narrative design</td>
+        <td><code>{deliverable-type}-{YYYY-MM-DD}_ko.md</code></td>
+        <td>El informe final para el cliente en <code>deliverables/reports/</code></td>
         <td><code>communications-lead</code></td>
       </tr>
       <tr>
-        <td><code>report.html</code></td>
-        <td>Final analysis report in HTML format</td>
+        <td><code>*.docx</code> / <code>*.pdf</code></td>
+        <td>Copia de distribución convertida del informe Markdown con <code>bun scripts/co-consult/md-to-report.ts &lt;archivo.md&gt;</code> (se crea junto al archivo original)</td>
         <td><code>communications-lead</code></td>
-      </tr>
-      <tr>
-        <td><code>report.pdf</code></td>
-        <td>Final analysis report in PDF format</td>
-        <td>PM (finalization)</td>
       </tr>
     </tbody>
   </table>
@@ -695,40 +690,32 @@
     <ol>
       <li>
         <strong>Abre la carpeta del proyecto</strong><br>
-        Navega al directorio <code>Projects/co-consult/deliverables/reports/</code> en tu terminal.
+        Navega al directorio <code>Projects/cafe-market-analysis/deliverables/reports/</code> en tu terminal.
         <div class="prompt-box">
-          <code>cd Projects/co-consult/deliverables/reports/</code><br>
+          <code>cd Projects/cafe-market-analysis/deliverables/reports/</code><br>
           <code>ls</code>
           <button type="button" class="copy-btn">Copiar</button>
         </div>
       </li>
       <li>
-        <strong>Revisa el documento de hallazgos</strong><br>
-        Revisa los resultados de la investigación. Contiene las fuentes recopiladas, los datos clave y los enlaces de referencia.
+        <strong>Revisa los documentos de investigación</strong><br>
+        Revisa los resultados de la investigación. Contienen las fuentes recopiladas, los datos clave y los enlaces de referencia.
         <div class="prompt-box">
           <code>ls ../research</code><br>
           <code>ls ../references</code>
           <button type="button" class="copy-btn">Copiar</button>
         </div>
-        O ábrelo en VS Code.
+        O ábrelos en VS Code.
       </li>
       <li>
-        <strong>Revisa el informe HTML</strong><br>
-        Abre el archivo <code>report.html</code> en un navegador para ver el informe completado. Es un formato interactivo que incluye gráficos, tablas y diagramas.
-        <div class="prompt-box">
-          <code>open report.html</code>
-          <button type="button" class="copy-btn">Copiar</button>
-        </div>
+        <strong>Revisa el informe final</strong><br>
+        Abre el informe final de <code>deliverables/reports/</code> (<code>{deliverable-type}-{YYYY-MM-DD}_ko.md</code>) en un editor como VS Code y comprueba la estructura de secciones y las fuentes citadas.
       </li>
-      <li> 
-         <strong>Revisa el PDF</strong><br> 
-         Abre el archivo <code>report.pdf</code> para ver el informe listo para imprimir. Este formato es adecuado para compartir o archivar. 
-</li>
       <li>
-        <strong>Revisa project_state.json</strong><br>
-        Puedes ver el progreso general del proyecto. Registra qué especialistas se han despachado, qué han producido y si el PM se ha puesto en contacto contigo en cada punto de revisión.
+        <strong>Convierte una copia de distribución (opcional)</strong><br>
+        Desde la raíz del proyecto puedes convertir el informe a DOCX/PDF. El resultado se crea en la misma carpeta que el Markdown original.
         <div class="prompt-box">
-          <code>cat ../../project_state.json</code>
+          <code>bun scripts/co-consult/md-to-report.ts deliverables/reports/&lt;informe&gt;_ko.md</code>
           <button type="button" class="copy-btn">Copiar</button>
         </div>
       </li>
@@ -740,28 +727,30 @@
   <div class="flow-box">
     <div class="code-block">
 <pre><code>co-consult/
-  agents/                    # Agent definition files
+  agents/                    # Archivos de definición de agentes
     pm.md
     strategy-analyst.md
     industry-expert.md
     communications-lead.md
     ...
   deliverables/
-    reports/
-      [report file]    # Ejemplo de informe final; el nombre real depende del trabajo.
-      narrative_framework.md # communications-lead output
-      report.html            # communications-lead output
-      report.pdf              # PM finalization
-  project_state.json        # Project progress status
-  consult-profile.md        # Project settings
-  memory/                   # Session logs
+    reports/                 # Informes finales para el cliente
+    research/                # Resultados de investigación y análisis
+    references/              # Fuentes y material de referencia
+    drafts/                  # Trabajo en curso
+    presentations/           # Presentaciones
+  docs/
+    context.md               # Contexto del proyecto
+    co-consult.context.md    # Configuración de la variante y reglas de salida
+  variant.json               # Metadatos de la variante
+  memory/                    # Registros de sesión
     YYYY-MM-DD.md</code></pre>
 <button type="button" class="copy-btn">Copiar</button>
 </div>
   </div>
 
   <div class="note"> 
-     Los entregables también pueden verse en los Artifacts de Claude Desktop App. Los archivos y diagramas generados por Claude pueden previsualizarse directamente en la pantalla de conversación. Además, <code>project_state.json</code> te permite comprobar en tiempo real en qué Phase se encuentra actualmente el proyecto. 
+     Los entregables también pueden verse en los Artifacts de Claude Desktop App. Los archivos y diagramas generados por Claude pueden previsualizarse directamente en la pantalla de conversación.
    </div>
 
   <div class="tip-box"> 

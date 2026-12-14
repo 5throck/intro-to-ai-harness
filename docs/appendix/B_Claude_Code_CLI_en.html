@@ -166,7 +166,7 @@
 
   <h3>Prerequisites</h3>
   <ul>
-    <li><strong>Node.js 18 or later</strong> &mdash; the Claude Code CLI runs on Node.js</li>
+    <li><strong>Node.js 18 or later</strong> &mdash; not needed by the native installer; required only for the npm install path</li>
     <li><strong>Supported authentication</strong> &mdash; Use an eligible paid plan, organization account, Console, or a supported cloud provider. <a href="https://code.claude.com/docs/en/setup#authenticate" target="_blank" rel="noopener noreferrer">Claude Code authentication</a></li>
     <li><strong>A terminal app</strong> &mdash; macOS Terminal, Windows PowerShell, Linux Bash, etc.</li>
   </ul>
@@ -204,7 +204,7 @@
 <pre><code>claude --version</code></pre>
 <button type="button" class="copy-btn">Copy</button>
 </div>
-        <p><strong>Expected result:</strong> the Claude Code version number is printed (e.g., <code>1.0.x</code>). If you get an error, retry step 2.</p>
+        <p><strong>Expected result:</strong> the Claude Code version number is printed (2.x.x or later, or whatever this install reports). If you get an error, retry step 2.</p>
       </div>
     </div>
 
@@ -421,7 +421,7 @@ Ctrl + C</code></pre>
         <tr>
           <td><code>/model</code></td>
           <td>Change the model in use</td>
-          <td><code>/model claude-sonnet-5</code></td>
+          <td><code>/model sonnet</code></td>
         </tr>
         <tr>
           <td><code>/cost</code></td>
@@ -457,10 +457,10 @@ Ctrl + C</code></pre>
   <p>Changes the Claude model used in the current session. The available model list depends on your Claude subscription level:</p>
   <div class="code-block">
 <pre><code># Switch to the Sonnet model (fast and cost-efficient)
-/model claude-sonnet-5
+/model sonnet
 
-# Switch to the Opus model (most powerful, higher cost)
-/model claude-opus-5</code></pre>
+# Switch to the Opus model (higher tier, higher cost)
+/model opus</code></pre>
 <button type="button" class="copy-btn">Copy</button>
 </div>
 
@@ -531,7 +531,7 @@ Ctrl + C</code></pre>
         <div class="prompt-box">
           <div class="prompt-text">Generate the design_spec.md for this project</div>
         </div>
-        <p>Claude Code dispatches the <code>design</code> agent through the PM gateway and carries out the task.</p>
+        <p>Claude Code dispatches the <code>design</code> agent through the PM gateway &mdash; that agent belongs to a variant project such as co-deck and does not exist in the root workspace <code>agents/</code>.</p>
       </div>
     </div>
   </div>

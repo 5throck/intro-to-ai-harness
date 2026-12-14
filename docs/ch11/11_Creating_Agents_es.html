@@ -529,7 +529,7 @@ Output must include:
       <!-- Detalle Paso 5 -->
       <circle cx="350" cy="182" r="10" fill="var(--accent-green)" stroke="none"/>
       <text x="350" y="186" text-anchor="middle" font-size="9" font-weight="bold" fill="var(--text-inverse)">5</text>
-      <text x="368" y="186" font-size="10" style="fill:var(--text)"><tspan font-weight="bold">Validación:</tspan> ejecuta bun scripts/agent-lifecycle-audit.ts</text>
+      <text x="368" y="186" font-size="10" style="fill:var(--text)"><tspan font-weight="bold">Validación:</tspan> ejecuta bun scripts/validate-agents.ts</text>
 
       <!-- Insignia de aprobado -->
       <rect x="368" y="210" width="120" height="22" rx="6" fill="var(--bg-success)" stroke="var(--accent-green)" stroke-width="1"/>
@@ -673,7 +673,7 @@ bun scripts/agent-verify.ts</code></pre>
       </li>
       <li>
         <strong>Ejecuta el script de verificación</strong><br>
-        Ejecuta <code>bun scripts/agent-lifecycle-audit.ts</code> en tu terminal y comprueba que no haya errores.
+        Ejecuta <code>bun scripts/validate-agents.ts</code> en tu terminal y comprueba que no haya errores, incluido el registro de gobernanza.
       </li>
       <li>
         <strong>Pruébalo vía PM</strong><br>
@@ -685,6 +685,8 @@ bun scripts/agent-verify.ts</code></pre>
   <h3>Ejemplo del archivo completo</h3>
 
   <p>Este es el contenido íntegro de <code>agents/summarizer.md</code>. Úsalo tal cual o adáptalo a tus necesidades.</p>
+
+  <p><strong>Comprueba los nombres de handoff:</strong> en <code>handoff_to</code>/<code>handoff_from</code> indica solo agentes que existan en el mismo proyecto. <code>research</code> y <code>source-verifier</code> del ejemplo son de co-deck; <code>data-analyst</code> solo existe en co-consult. Al llevar el ejemplo a otra variante, cambia los nombres por los agentes de ese proyecto; un nombre inexistente genera un error de referencia colgante en la comprobación 13 de <code>scripts/agent-lifecycle-audit.ts</code>.</p>
 
   <div class="code-block">
 <pre><code>---
@@ -712,9 +714,9 @@ handoff_to:
   - html-build
 handoff_from:
   - research
-  - data-analyst
+  - source-verifier
 lifecycle:
-  phase: review
+  phase: development
   created: "2026-08-24"
   last_updated: "2026-08-24"
   governance: docs/lifecycle/agents/summarizer.md

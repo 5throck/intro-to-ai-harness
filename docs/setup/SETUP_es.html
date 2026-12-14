@@ -93,17 +93,21 @@ cd setup</pre>
     <button class="copy-btn">Copiar</button>
   </div>
 
+  <div class="note">
+    <strong>Verifique el script antes de ejecutarlo</strong> &mdash; los scripts de instalación cambian la configuración del sistema con privilegios de administrador. Lea cada script en el <a href="https://github.com/5throck/setup" target="_blank">repositorio 5throck/setup</a> y, si el distribuidor publica una suma de verificación, compare el SHA-256 del archivo descargado. macOS: <code>shasum -a 256 setup-mac.sh</code>; Linux: <code>sha256sum setup-linux.sh</code>; Windows: <code>Get-FileHash .\setup-windows.ps1 -Algorithm SHA256</code>. Si un valor no coincide, no ejecute el script y consulte en la fuente. El aviso de seguridad y las incidencias están en ese mismo repositorio.
+  </div>
+
   <h2 id="step1">Paso 1 — Complete la lista de verificación</h2>
   <p>Antes de ejecutar el script, lea y complete primero la <a href="SETUP_CHECKLIST_es.html">Lista de verificación de preinstalación</a>.</p>
   <p><strong>Elementos clave a confirmar</strong></p>
   <ul>
-    <li>Suscripción activa a <strong>Claude Pro/Max</strong>, <strong>ChatGPT Plus/Pro</strong> (para Codex) y <strong>Gemini Advanced</strong> (un plan de suscripción, no una clave API)</li>
+    <li>Suscripción activa a <strong>Claude</strong> Pro/Max, Team o Enterprise, o una cuenta de <strong>Claude Console</strong> (API); <strong>ChatGPT Plus/Pro</strong> (para Codex); y <strong>Gemini Advanced</strong></li>
     <li>Una <strong>cuenta de GitHub</strong> creada, lista para <code>gh auth login</code></li>
     <li>Al menos <strong>5 GB</strong> de espacio libre en disco y <strong>privilegios de administrador/sudo</strong> confirmados</li>
   </ul>
 
   <h2 id="step2">Paso 2 — Ejecute el script específico del sistema operativo</h2>
-  <p>Abra una terminal con privilegios de administrador / sudo y ejecute el script para su sistema operativo.</p>
+  <p>Abra una terminal con privilegios de administrador / sudo y ejecute el script para su sistema operativo. Antes, complete la verificación de seguridad del Paso 0 (leer el script y comparar su SHA-256).</p>
 
   <h3>macOS</h3>
   <div style="position:relative">

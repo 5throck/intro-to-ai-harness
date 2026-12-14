@@ -1,5 +1,13 @@
 ## [Unreleased]
 
+### Changed
+- Chapters, appendices, setup pages and the lecture guide now share one opening contract and tone: eyebrow → title → 2–3 sentence overview → one-line source → what the page covers (ko/en/es/ja).
+
+### Fixed
+- Installation points at the official setup scripts so the verification step no longer asks for tools the manual steps never install; the non-existent `/team-builder` command was replaced by the skill trigger; chapter references and language ranges were corrected.
+- Appendix and setup facts: ECOS sample URL (`1/10`), NoMachine subscription requirement, GLM and DeepSeek model claims, Antigravity plan requirements, disk guidance (5 GB minimum, 10 GB recommended), and the KOGL license link.
+- Diagrams render in dark mode (SVG text uses `fill`), appendix E links to appendix F, and the chapter 11 field tables no longer squeeze field names.
+
 ## Unreleased
 
 - Make handbook navigation and content readable on phones with an accessible sidebar drawer.
